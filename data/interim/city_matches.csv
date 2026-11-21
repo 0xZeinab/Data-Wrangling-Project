@@ -14,12 +14,12 @@ wiki_rank,wiki_city,country_code,geonameid,geo_name,matched_variant,variant_sour
 13,Sanaa,YE,71137,Sanaa,Sanaa,name,100.0,auto_accept,sanaa_YE.json,3.7,True
 14,Dammam,SA,110336,Dammam,Dammam,name,100.0,auto_accept,dammam_SA.json,4.2,True
 15,Tunis,TN,2464470,Tunis,Tunis,name,100.0,auto_accept,tunis_TN.json,2.0,True
-16,Mecca,SA,104515,Makkah,Mecca,alternatenames,100.0,auto_accept,mecca_SA.json,68.9,False
+16,Mecca,SA,104515,Makkah,Mecca,alternatenames,100.0,auto_accept,mecca_SA.json,4.0,True
 17,Doha,QA,290030,Doha,Doha,name,100.0,auto_accept,doha_QA.json,4.0,True
 18,Mogadishu,SO,53654,Mogadishu,Mogadishu,name,100.0,auto_accept,mogadishu_SO.json,4.7,True
 19,Rabat,MA,2538475,Rabat,Rabat,name,100.0,auto_accept,rabat_MA.json,3.3,True
 20,Aleppo,SY,170063,Aleppo,Aleppo,name,100.0,auto_accept,aleppo_SY.json,3.7,True
-21,Gaza City,PS,281133,Gaza,Gaza,name,100.0,auto_accept,gaza_city_PS.json,76.3,False
+21,Gaza City,PS,281133,Gaza,Gaza,name,100.0,auto_accept,gaza_city_PS.json,3.4,True
 22,Beirut,LB,276781,Beirut,Beirut,name,100.0,auto_accept,beirut_LB.json,5.6,True
 23,Abu Dhabi,AE,292968,Abu Dhabi,Abu Dhabi,name,100.0,auto_accept,abu_dhabi_AE.json,4.1,True
 24,Tripoli,LY,2210247,Tripoli,Tripoli,name,100.0,auto_accept,tripoli_LY.json,3.9,True
@@ -28,11 +28,11 @@ wiki_rank,wiki_city,country_code,geonameid,geo_name,matched_variant,variant_sour
 27,Oran,DZ,2485926,Oran,Oran,name,100.0,auto_accept,oran_DZ.json,5.7,True
 28,Manama,BH,290340,Manama,Manama,name,100.0,auto_accept,manama_BH.json,7.5,True
 29,Mosul,IQ,99072,Mosul,Mosul,name,100.0,auto_accept,mosul_IQ.json,2.9,True
-30,Medina,SA,109223,Madinah,Al Medina,alternatenames,100.0,auto_accept,medina_SA.json,335.9,False
+30,Medina,SA,109223,Madinah,Al Medina,alternatenames,100.0,auto_accept,medina_SA.json,3.4,True
 31,Nouakchott,MR,2377450,Nouakchott,Nouakchott,name,100.0,auto_accept,nouakchott_MR.json,3.6,True
 32,Tangier,MA,2530335,Tangier,Tangier,name,100.0,auto_accept,tangier_MA.json,2.3,True
 33,Hargeisa,SO,57289,Hargeysa,Hargeisa,alternatenames,100.0,auto_accept,hargeisa_SO.json,4.0,True
-34,Fez,MA,2548885,Fes,Fez,alternatenames,100.0,auto_accept,fez_MA.json,244.2,False
+34,Fez,MA,2548885,Fes,Fez,alternatenames,100.0,auto_accept,fez_MA.json,5.5,True
 35,Agadir,MA,2561668,Agadir,Agadir,name,100.0,auto_accept,agadir_MA.json,9.6,True
 36,Taiz,YE,70225,Taiz,Taiz,name,100.0,auto_accept,taiz_YE.json,6.2,True
 37,Erbil,IQ,95446,Erbil,Erbil,name,100.0,auto_accept,erbil_IQ.json,5.3,True
@@ -40,7 +40,7 @@ wiki_rank,wiki_city,country_code,geonameid,geo_name,matched_variant,variant_sour
 39,Kirkuk,IQ,94787,Kirkuk,Kirkuk,name,100.0,auto_accept,kirkuk_IQ.json,2.8,True
 40,Marrakesh,MA,2542997,Marrakesh,Marrakesh,name,100.0,auto_accept,marrakesh_MA.json,4.2,True
 41,Irbid,JO,248946,Irbid,Irbid,name,100.0,auto_accept,irbid_JO.json,3.1,True
-42,Hofuf,SA,109571,Al Hufūf,Al Hofuf,alternatenames,100.0,auto_accept,hofuf_SA.json,1147.7,False
+42,Hofuf,SA,109571,Al Hufūf,Al Hofuf,alternatenames,100.0,auto_accept,hofuf_SA.json,2.6,True
 43,Najaf,IQ,98860,Najaf,Najaf,name,100.0,auto_accept,najaf_IQ.json,4.9,True
 44,Al Ain,AE,292913,Al Ain City,Al Ain City,name,100.0,auto_accept,al_ain_AE.json,4.9,True
 45,Khamis Mushait,SA,105072,Khamis Mushait,Khamis Mushait,name,100.0,auto_accept,khamis_mushait_SA.json,2.4,True

@@ -33,6 +33,9 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from city_match import match_city  # noqa: E402  (shared with integrate.py)
+
 # ── Paths ──────────────────────────────────────────────────────────────────────
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR        = ROOT / "data" / "raw"
@@ -137,42 +140,37 @@ def load_geonames() -> pd.DataFrame:
 def find_geonames_row(wiki_city: str, wiki_country: str,
                       geo_df: pd.DataFrame) -> pd.Series | None:
     """
-    Return the best-matching GeoNames row for a Wikipedia city within the
-    same country.  Matching priority:
-      1. Exact ASCII name match (case-insensitive)
-      2. Exact name match
-      3. Highest-population city in that country (fallback, flagged)
+    Return the GeoNames row for a Wikipedia city in the same country, using the
+    shared matcher in city_match.py (the same one integrate.py uses).
+    Returns None when there is no match. There is no "largest city" fallback:
+    that fallback used to give Mecca, Medina and Hofuf Jeddah's weather,
+    Gaza City East Jerusalem's and Fez Casablanca's.
     """
     iso = ARAB_ISO.get(wiki_country)
     if iso is None:
         log.warning("Unknown country: %s", wiki_country)
         return None
-
-    subset = geo_df[geo_df["country_code"] == iso].copy()
-    if subset.empty:
-        log.warning("No GeoNames rows for country %s", iso)
+    row, score, match_type = match_city(wiki_city, iso, geo_df)
+    if row is None:
+        log.warning("No GeoNames match for '%s' (%s) — city skipped", wiki_city, iso)
         return None
+    log.info("Matched %s -> %s (%s, score=%s)", wiki_city, row["name"], match_type, score)
+    return row
 
-    city_lower = wiki_city.strip().lower()
 
-    # 1. Exact ASCII match
-    mask = subset["asciiname"].str.lower() == city_lower
-    if mask.any():
-        return subset[mask].sort_values("population", ascending=False).iloc[0]
+# Open-Meteo snaps coordinates to its model grid, so a correct response is
+# within a few hundredths of a degree of the request. Anything further away
+# means the cached file belongs to another place.
+MAX_GRID_DISTANCE_DEG = 0.25
 
-    # 2. Exact name match
-    mask = subset["name"].str.lower() == city_lower
-    if mask.any():
-        return subset[mask].sort_values("population", ascending=False).iloc[0]
 
-    # 3. Partial / contains match
-    mask = subset["asciiname"].str.lower().str.contains(city_lower[:5], na=False)
-    if mask.any():
-        return subset[mask].sort_values("population", ascending=False).iloc[0]
-
-    # 4. Fallback: largest city in country
-    log.warning("No name match for '%s' (%s) — using largest city fallback", wiki_city, iso)
-    return subset.sort_values("population", ascending=False).iloc[0]
+def cached_response_matches(data: dict, lat: float, lon: float) -> bool:
+    """True when a cached response was requested for these coordinates."""
+    try:
+        return (abs(float(data["latitude"]) - lat) <= MAX_GRID_DISTANCE_DEG and
+                abs(float(data["longitude"]) - lon) <= MAX_GRID_DISTANCE_DEG)
+    except (KeyError, TypeError, ValueError):
+        return False
 
 
 # ── Fetch single city weather ──────────────────────────────────────────────────
@@ -189,9 +187,14 @@ def fetch_city_weather(session: requests.Session,
 
     # Skip if already downloaded (re-run safety)
     if out_path.exists():
-        log.info("Cache hit: %s", out_path.name)
         with open(out_path, encoding="utf-8") as fh:
-            return json.load(fh)
+            cached = json.load(fh)
+        if cached_response_matches(cached, lat, lon):
+            log.info("Cache hit: %s", out_path.name)
+            return cached
+        log.warning("Cached %s is for (%s, %s), not %s (%s, %s) — re-fetching",
+                    out_path.name, cached.get("latitude"), cached.get("longitude"),
+                    city, lat, lon)
 
     url = "https://archive-api.open-meteo.com/v1/archive"
     params = {
