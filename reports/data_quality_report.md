@@ -250,3 +250,139 @@ The initial profiling stage successfully evaluated the GeoNames dataset and iden
 The original dataset contains 34,248 records and 19 columns. After filtering by the 22 Arab-country codes, 1,618 records were retained for the project's initial Arab-world subset.
 
 The findings provide a documented foundation for the upcoming cleaning, transformation, and integration stages.
+13. Wikipedia Dataset — Initial Data Quality Assessment
+
+13.1 Dataset Overview
+
+The Wikipedia page "List of largest cities in the Arab world" was selected as the secondary source for city population information.
+
+The page was accessed successfully using an HTTP request, and the HTML snapshot was saved for reproducibility.
+
+Initial Dataset Statistics
+
+| Metric | Value |
+|---|---:|
+| Total Rows | 46 |
+| Total Columns | 6 |
+| Unique Cities | 46 |
+| Unique Countries | 20 |
+| Duplicate Rows | 0 |
+| Duplicate City Names | 0 |
+| Duplicate Country-City Pairs | 0 |
+
+The extracted table contains six columns: Rank, Country, City, Population, Founding date, and Image.
+
+13.2 Missing Values Analysis
+
+Missing values were calculated for all six columns.
+
+Missing Values Summary
+
+| Column | Missing Count | Missing Percentage |
+|---|---:|---:|
+| Image | 46 | 100.00% |
+| Rank | 0 | 0.00% |
+| Country | 0 | 0.00% |
+| City | 0 | 0.00% |
+| Population | 0 | 0.00% |
+| Founding date | 0 | 0.00% |
+
+Missing Values Observations
+
+The Image column is completely empty and does not contribute to the project's required analysis.
+
+The Founding date column is populated but is not required for the project's main objectives.
+
+No missing values were detected in the City, Country, or Population columns.
+
+13.3 Population Analysis
+
+The descriptive analysis of the Population column revealed the following:
+
+| Statistic | Value |
+|---|---:|
+| Count | 46 |
+| Mean | 3,171,152 |
+| Standard Deviation | 3,618,946 |
+| Minimum | 1,021,000 |
+| Median | 1,945,000 |
+| Maximum | 23,200,000 |
+
+All 46 population values are positive.
+
+The population values are sorted in descending order according to the Rank column.
+
+The Rank column contains sequential values, with no missing ranks.
+
+13.4 Country Distribution
+
+The dataset represents 20 countries.
+
+Cities per Country — Top Five
+
+| Country | Number of Cities |
+|---|---:|
+| Saudi Arabia | 7 |
+| Iraq | 6 |
+| Morocco | 6 |
+| United Arab Emirates | 3 |
+| Yemen | 3 |
+
+Saudi Arabia has the largest number of listed cities, followed by Iraq and Morocco.
+
+13.5 Data Quality Observations
+
+The initial profiling revealed the following observations:
+
+- The dataset has a consistent tabular structure.
+- No duplicate rows or duplicate city names were detected.
+- The Image column contains 100% missing values.
+- Population estimates may refer to different years.
+- Population definitions may differ between cities and sources, such as city proper, urban area, or metropolitan area.
+- City names and country labels may differ from their GeoNames representations.
+
+Population values should therefore be evaluated carefully before being used in direct comparisons with GeoNames.
+
+13.6 Recommended Actions
+
+| Issue | Recommended Action | Pipeline Stage |
+|---|---|---|
+| Empty Image column | Exclude from the analytical dataset | Cleaning |
+| Founding date column | Retain in raw snapshot and exclude if unnecessary | Cleaning |
+| Different population definitions or years | Document source context | Integration / Validation |
+| Different city-name spellings | Normalize names and match within the same country | Integration |
+| Population values | Preserve original values and verify before comparison | Validation |
+
+13.7 Raw Data Preservation
+
+The original Wikipedia HTML snapshot was saved separately in the raw data directory.
+
+The extracted table was saved as an interim CSV file.
+
+The raw HTML snapshot was not modified, and all extraction and profiling operations were performed separately.
+
+14. Multi-Source Data Quality Considerations
+
+The two sources provide complementary information:
+
+GeoNames provides geographic identifiers, coordinates, country codes, population, elevation, and time zones.
+
+Wikipedia provides a list of selected large Arab-world cities and their reported population estimates.
+
+The sources differ in coverage, structure, and population definitions.
+
+GeoNames contains 1,618 records after filtering by the 22 Arab-country codes, whereas the extracted Wikipedia table contains 46 city records from 20 countries.
+
+These record counts should not be interpreted as directly comparable measures of city coverage.
+
+The integration stage will require country-aware city-name matching, careful handling of population differences, and documentation of unmatched records.
+
+15. Updated Conclusion
+
+The initial profiling stage evaluated two complementary data sources for the Arab World Cities project.
+
+GeoNames provides the primary geographic dataset, containing 34,248 original records and 19 columns. Filtering by the 22 Arab-country codes produced an initial subset of 1,618 records.
+
+Wikipedia provides a secondary dataset containing 46 selected city records across 20 countries, with population information.
+
+Both sources were successfully retrieved and profiled. Their structural characteristics, missing values, duplicate records, and
