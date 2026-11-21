@@ -1,0 +1,404 @@
+2026-11-21T14:59:15 UTC INFO ============================================================
+2026-11-21T14:59:15 UTC INFO api_weather.py — START
+2026-11-21T14:59:15 UTC INFO Date range: 2025-01-01 to 2025-12-31
+2026-11-21T14:59:15 UTC INFO Loading GeoNames from C:\Users\Omar\Data-Wrangling-Project\data\raw\cities15000.zip
+2026-11-21T14:59:15 UTC INFO GeoNames Arab subset: 1618 rows
+2026-11-21T14:59:15 UTC INFO Cities to process: 46
+2026-11-21T14:59:15 UTC INFO [1/46] Processing: Cairo, Egypt
+2026-11-21T14:59:18 UTC INFO Saved raw JSON → cairo_EG.json
+2026-11-21T14:59:19 UTC INFO [2/46] Processing: Baghdad, Iraq
+2026-11-21T14:59:20 UTC INFO Saved raw JSON → baghdad_IQ.json
+2026-11-21T14:59:21 UTC INFO [3/46] Processing: Riyadh, Saudi Arabia
+2026-11-21T14:59:22 UTC INFO Saved raw JSON → riyadh_SA.json
+2026-11-21T14:59:23 UTC INFO [4/46] Processing: Khartoum, Sudan
+2026-11-21T14:59:24 UTC INFO Saved raw JSON → khartoum_SD.json
+2026-11-21T14:59:25 UTC INFO [5/46] Processing: Dubai, United Arab Emirates
+2026-11-21T14:59:27 UTC INFO Saved raw JSON → dubai_AE.json
+2026-11-21T14:59:28 UTC INFO [6/46] Processing: Alexandria, Egypt
+2026-11-21T14:59:28 UTC INFO Saved raw JSON → alexandria_EG.json
+2026-11-21T14:59:29 UTC INFO [7/46] Processing: Amman, Jordan
+2026-11-21T14:59:30 UTC INFO Saved raw JSON → amman_JO.json
+2026-11-21T14:59:31 UTC INFO [8/46] Processing: Kuwait City, Kuwait
+2026-11-21T14:59:32 UTC INFO Saved raw JSON → kuwait_city_KW.json
+2026-11-21T14:59:33 UTC INFO [9/46] Processing: Casablanca, Morocco
+2026-11-21T14:59:34 UTC INFO Saved raw JSON → casablanca_MA.json
+2026-11-21T14:59:35 UTC INFO [10/46] Processing: Algiers, Algeria
+2026-11-21T14:59:36 UTC INFO Saved raw JSON → algiers_DZ.json
+2026-11-21T14:59:37 UTC INFO [11/46] Processing: Damascus, Syria
+2026-11-21T14:59:38 UTC INFO Saved raw JSON → damascus_SY.json
+2026-11-21T14:59:39 UTC INFO [12/46] Processing: Jeddah, Saudi Arabia
+2026-11-21T14:59:39 UTC INFO Saved raw JSON → jeddah_SA.json
+2026-11-21T14:59:41 UTC INFO [13/46] Processing: Sanaa, Yemen
+2026-11-21T14:59:41 UTC INFO Saved raw JSON → sanaa_YE.json
+2026-11-21T14:59:43 UTC INFO [14/46] Processing: Dammam, Saudi Arabia
+2026-11-21T14:59:43 UTC INFO Saved raw JSON → dammam_SA.json
+2026-11-21T14:59:44 UTC INFO [15/46] Processing: Tunis, Tunisia
+2026-11-21T14:59:45 UTC INFO Saved raw JSON → tunis_TN.json
+2026-11-21T14:59:46 UTC INFO [16/46] Processing: Mecca, Saudi Arabia
+2026-11-21T14:59:46 UTC WARNING No name match for 'Mecca' (SA) — using largest city fallback
+2026-11-21T14:59:48 UTC INFO Saved raw JSON → mecca_SA.json
+2026-11-21T14:59:49 UTC INFO [17/46] Processing: Doha, Qatar
+2026-11-21T14:59:50 UTC INFO Saved raw JSON → doha_QA.json
+2026-11-21T14:59:51 UTC INFO [18/46] Processing: Mogadishu, Somalia
+2026-11-21T14:59:52 UTC INFO Saved raw JSON → mogadishu_SO.json
+2026-11-21T14:59:53 UTC INFO [19/46] Processing: Rabat, Morocco
+2026-11-21T14:59:56 UTC INFO Saved raw JSON → rabat_MA.json
+2026-11-21T14:59:57 UTC INFO [20/46] Processing: Aleppo, Syria
+2026-11-21T14:59:58 UTC INFO Saved raw JSON → aleppo_SY.json
+2026-11-21T14:59:59 UTC INFO [21/46] Processing: Gaza City, Palestine
+2026-11-21T14:59:59 UTC WARNING No name match for 'Gaza City' (PS) — using largest city fallback
+2026-11-21T14:59:59 UTC INFO Saved raw JSON → gaza_city_PS.json
+2026-11-21T15:00:01 UTC INFO [22/46] Processing: Beirut, Lebanon
+2026-11-21T15:00:01 UTC INFO Saved raw JSON → beirut_LB.json
+2026-11-21T15:00:02 UTC INFO [23/46] Processing: Abu Dhabi, United Arab Emirates
+2026-11-21T15:00:03 UTC INFO Saved raw JSON → abu_dhabi_AE.json
+2026-11-21T15:00:04 UTC INFO [24/46] Processing: Tripoli, Libya
+2026-11-21T15:00:06 UTC INFO Saved raw JSON → tripoli_LY.json
+2026-11-21T15:00:07 UTC INFO [25/46] Processing: Basra, Iraq
+2026-11-21T15:00:08 UTC INFO Saved raw JSON → basra_IQ.json
+2026-11-21T15:00:09 UTC INFO [26/46] Processing: Muscat, Oman
+2026-11-21T15:00:10 UTC INFO Saved raw JSON → muscat_OM.json
+2026-11-21T15:00:11 UTC INFO [27/46] Processing: Oran, Algeria
+2026-11-21T15:00:14 UTC INFO Saved raw JSON → oran_DZ.json
+2026-11-21T15:00:15 UTC INFO [28/46] Processing: Manama, Bahrain
+2026-11-21T15:00:16 UTC INFO Saved raw JSON → manama_BH.json
+2026-11-21T15:00:17 UTC INFO [29/46] Processing: Mosul, Iraq
+2026-11-21T15:00:18 UTC INFO Saved raw JSON → mosul_IQ.json
+2026-11-21T15:00:19 UTC INFO [30/46] Processing: Medina, Saudi Arabia
+2026-11-21T15:00:19 UTC WARNING No name match for 'Medina' (SA) — using largest city fallback
+2026-11-21T15:00:19 UTC INFO Saved raw JSON → medina_SA.json
+2026-11-21T15:00:21 UTC INFO [31/46] Processing: Nouakchott, Mauritania
+2026-11-21T15:00:21 UTC INFO Saved raw JSON → nouakchott_MR.json
+2026-11-21T15:00:22 UTC INFO [32/46] Processing: Tangier, Morocco
+2026-11-21T15:00:23 UTC INFO Saved raw JSON → tangier_MA.json
+2026-11-21T15:00:24 UTC INFO [33/46] Processing: Hargeisa, Somalia
+2026-11-21T15:00:25 UTC INFO Saved raw JSON → hargeisa_SO.json
+2026-11-21T15:00:26 UTC INFO [34/46] Processing: Fez, Morocco
+2026-11-21T15:00:26 UTC WARNING No name match for 'Fez' (MA) — using largest city fallback
+2026-11-21T15:00:27 UTC INFO Saved raw JSON → fez_MA.json
+2026-11-21T15:00:28 UTC INFO [35/46] Processing: Agadir, Morocco
+2026-11-21T15:00:29 UTC INFO Saved raw JSON → agadir_MA.json
+2026-11-21T15:00:30 UTC INFO [36/46] Processing: Taiz, Yemen
+2026-11-21T15:00:31 UTC INFO Saved raw JSON → taiz_YE.json
+2026-11-21T15:00:32 UTC INFO [37/46] Processing: Erbil, Iraq
+2026-11-21T15:00:32 UTC INFO Saved raw JSON → erbil_IQ.json
+2026-11-21T15:00:34 UTC INFO [38/46] Processing: Sousse, Tunisia
+2026-11-21T15:00:34 UTC INFO Saved raw JSON → sousse_TN.json
+2026-11-21T15:00:35 UTC INFO [39/46] Processing: Kirkuk, Iraq
+2026-11-21T15:00:36 UTC INFO Saved raw JSON → kirkuk_IQ.json
+2026-11-21T15:00:37 UTC INFO [40/46] Processing: Marrakesh, Morocco
+2026-11-21T15:00:38 UTC INFO Saved raw JSON → marrakesh_MA.json
+2026-11-21T15:00:39 UTC INFO [41/46] Processing: Irbid, Jordan
+2026-11-21T15:00:40 UTC INFO Saved raw JSON → irbid_JO.json
+2026-11-21T15:00:41 UTC INFO [42/46] Processing: Hofuf, Saudi Arabia
+2026-11-21T15:00:41 UTC WARNING No name match for 'Hofuf' (SA) — using largest city fallback
+2026-11-21T15:00:42 UTC INFO Saved raw JSON → hofuf_SA.json
+2026-11-21T15:00:43 UTC INFO [43/46] Processing: Najaf, Iraq
+2026-11-21T15:00:44 UTC INFO Saved raw JSON → najaf_IQ.json
+2026-11-21T15:00:45 UTC INFO [44/46] Processing: Al Ain, United Arab Emirates
+2026-11-21T15:00:46 UTC INFO Saved raw JSON → al_ain_AE.json
+2026-11-21T15:00:47 UTC INFO [45/46] Processing: Khamis Mushait, Saudi Arabia
+2026-11-21T15:00:48 UTC INFO Saved raw JSON → khamis_mushait_SA.json
+2026-11-21T15:00:49 UTC INFO [46/46] Processing: Aden, Yemen
+2026-11-21T15:00:50 UTC INFO Saved raw JSON → aden_YE.json
+2026-11-21T15:00:51 UTC INFO Saved weather_processed.csv: 16790 rows × 12 cols
+2026-11-21T15:00:51 UTC INFO Saved weather_city_meta.csv: 46 cities
+2026-11-21T15:00:51 UTC INFO ------------------------------------------------------------
+2026-11-21T15:00:51 UTC INFO SUMMARY
+2026-11-21T15:00:51 UTC INFO   Total cities attempted : 46
+2026-11-21T15:00:51 UTC INFO   Successfully fetched   : 46
+2026-11-21T15:00:51 UTC INFO   Failed                 : 0
+2026-11-21T15:00:51 UTC INFO api_weather.py — END
+2026-11-21T15:00:51 UTC INFO ============================================================
+2026-11-21T15:02:45 UTC INFO ============================================================
+2026-11-21T15:02:45 UTC INFO integrate.py — START
+2026-11-21T15:02:45 UTC INFO Loading GeoNames ZIP …
+2026-11-21T15:02:45 UTC INFO GeoNames Arab subset loaded: 1618 rows
+2026-11-21T15:02:45 UTC INFO Loading Wikipedia cities CSV …
+2026-11-21T15:02:45 UTC INFO Wikipedia cities loaded: 46 rows
+2026-11-21T15:02:45 UTC INFO ==================================================
+2026-11-21T15:02:45 UTC INFO MERGE 1: GeoNames ← Wikipedia
+2026-11-21T15:02:45 UTC INFO   GeoNames rows  : 1618
+2026-11-21T15:02:45 UTC INFO   Wikipedia rows : 46
+2026-11-21T15:02:45 UTC INFO   Cairo                → Cairo                (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Baghdad              → Baghdad              (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Riyadh               → Riyadh               (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Khartoum             → Khartoum             (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Dubai                → Dubai                (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Alexandria           → Alexandria           (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Amman                → Amman                (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Kuwait City          → Kuwait City          (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Casablanca           → Casablanca           (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Algiers              → Algiers              (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Damascus             → Damascus             (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Jeddah               → Jeddah               (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Sanaa                → Sanaa                (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Dammam               → Dammam               (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Tunis                → Tunis                (score=100, exact)
+2026-11-21T15:02:45 UTC WARNING No fuzzy match for 'Mecca' (SA) — appending unmatched
+2026-11-21T15:02:45 UTC INFO   Doha                 → Doha                 (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Mogadishu            → Mogadishu            (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Rabat                → Rabat                (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Aleppo               → Aleppo               (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Gaza City            → Gaza                 (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Beirut               → Beirut               (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Abu Dhabi            → Abu Dhabi            (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Tripoli              → Tripoli              (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Basra                → Basrah               (score=90, fuzzy)
+2026-11-21T15:02:45 UTC INFO   Muscat               → Muscat               (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Oran                 → Oran                 (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Manama               → Manama               (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Mosul                → Mosul                (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Medina               → Madinah              (score=83, fuzzy)
+2026-11-21T15:02:45 UTC INFO   Nouakchott           → Nouakchott           (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Tangier              → Tangier              (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Hargeisa             → Hargeysa             (score=87, fuzzy)
+2026-11-21T15:02:45 UTC INFO   Fez                  → Fès al Bali          (score=80, fuzzy)
+2026-11-21T15:02:45 UTC INFO   Agadir               → Agadir               (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Taiz                 → Taiz                 (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Erbil                → Erbil                (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Sousse               → Sousse               (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Kirkuk               → Kirkuk               (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Marrakesh            → Marrakesh            (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Irbid                → Irbid                (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Hofuf                → Al Hufūf             (score=80, fuzzy)
+2026-11-21T15:02:45 UTC INFO   Najaf                → Najaf                (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Al Ain               → Al Ain City          (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Khamis Mushait       → Khamis Mushait       (score=100, exact)
+2026-11-21T15:02:45 UTC INFO   Aden                 → Aden                 (score=100, exact)
+2026-11-21T15:02:45 UTC INFO MERGE 1 RESULT  matched=45  unmatched=1  total_out=46
+2026-11-21T15:02:45 UTC INFO ==================================================
+2026-11-21T15:02:45 UTC INFO MERGE 2: Cities ← Weather
+2026-11-21T15:02:45 UTC INFO Weather meta loaded: 46 cities
+2026-11-21T15:02:46 UTC INFO Annual weather summary: 46 rows
+2026-11-21T15:02:46 UTC INFO MERGE 2 RESULT  with_weather=45  no_weather=1  total_out=46
+2026-11-21T15:02:46 UTC INFO ==================================================
+2026-11-21T15:02:46 UTC INFO MERGE 3: Final integrated dataset
+2026-11-21T15:02:46 UTC INFO MERGE 3 RESULT  rows=46  cols=26  with_geonames=45  with_weather=45
+2026-11-21T15:02:46 UTC INFO Writing integration_report.md …
+2026-11-21T15:02:46 UTC INFO integration_report.md written → C:\Users\Omar\Data-Wrangling-Project\reports\integration_report.md
+2026-11-21T15:02:46 UTC INFO ------------------------------------------------------------
+2026-11-21T15:02:46 UTC INFO integrate.py — END  |  final rows: 46  |  output: C:\Users\Omar\Data-Wrangling-Project\data\processed\integrated_cities.csv
+2026-11-21T15:02:46 UTC INFO ============================================================
+2026-11-21T15:10:51 UTC INFO ============================================================
+2026-11-21T15:10:51 UTC INFO integrate.py — START
+2026-11-21T15:10:51 UTC INFO Loading GeoNames ZIP …
+2026-11-21T15:10:51 UTC INFO GeoNames Arab subset loaded: 1618 rows
+2026-11-21T15:10:51 UTC INFO Loading Wikipedia cities CSV …
+2026-11-21T15:10:51 UTC INFO Wikipedia cities loaded: 46 rows
+2026-11-21T15:10:51 UTC INFO ==================================================
+2026-11-21T15:10:51 UTC INFO MERGE 1: GeoNames <- Wikipedia
+2026-11-21T15:10:51 UTC INFO   GeoNames rows  : 1618
+2026-11-21T15:10:51 UTC INFO   Wikipedia rows : 46
+2026-11-21T15:10:51 UTC INFO   Cairo                -> Cairo                (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Baghdad              -> Baghdad              (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Riyadh               -> Riyadh               (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Khartoum             -> Khartoum             (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Dubai                -> Dubai                (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Alexandria           -> Alexandria           (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Amman                -> Amman                (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Kuwait City          -> Kuwait City          (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Casablanca           -> Casablanca           (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Algiers              -> Algiers              (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Damascus             -> Damascus             (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Jeddah               -> Jeddah               (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Sanaa                -> Sanaa                (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Dammam               -> Dammam               (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Tunis                -> Tunis                (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Mecca                -> Makkah               (alias match)
+2026-11-21T15:10:51 UTC INFO   Mecca                -> Makkah               (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Doha                 -> Doha                 (alias match)
+2026-11-21T15:10:51 UTC INFO   Doha                 -> Doha                 (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Mogadishu            -> Mogadishu            (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Rabat                -> Rabat                (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Aleppo               -> Aleppo               (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Gaza City            -> Gaza                 (alias match)
+2026-11-21T15:10:51 UTC INFO   Gaza City            -> Gaza                 (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Beirut               -> Beirut               (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Abu Dhabi            -> Abu Dhabi            (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Tripoli              -> Tripoli              (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Basra                -> Basrah               (score=90, fuzzy)
+2026-11-21T15:10:51 UTC INFO   Muscat               -> Muscat               (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Oran                 -> Oran                 (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Manama               -> Manama               (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Mosul                -> Mosul                (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Medina               -> Madinah              (score=83, fuzzy)
+2026-11-21T15:10:51 UTC INFO   Nouakchott           -> Nouakchott           (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Tangier              -> Tangier              (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Hargeisa             -> Hargeysa             (score=87, fuzzy)
+2026-11-21T15:10:51 UTC INFO   Fez                  -> Fès al Bali          (score=80, fuzzy)
+2026-11-21T15:10:51 UTC INFO   Agadir               -> Agadir               (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Taiz                 -> Taiz                 (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Erbil                -> Erbil                (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Sousse               -> Sousse               (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Kirkuk               -> Kirkuk               (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Marrakesh            -> Marrakesh            (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Irbid                -> Irbid                (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Hofuf                -> Al Hufūf             (score=80, fuzzy)
+2026-11-21T15:10:51 UTC INFO   Najaf                -> Najaf                (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Al Ain               -> Al Ain City          (alias match)
+2026-11-21T15:10:51 UTC INFO   Al Ain               -> Al Ain City          (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Khamis Mushait       -> Khamis Mushait       (score=100, exact)
+2026-11-21T15:10:51 UTC INFO   Aden                 -> Aden                 (score=100, exact)
+2026-11-21T15:10:51 UTC INFO MERGE 1 RESULT  matched=46  unmatched=0  total_out=46
+2026-11-21T15:10:51 UTC INFO ==================================================
+2026-11-21T15:10:51 UTC INFO MERGE 2: Cities <- Weather
+2026-11-21T15:10:51 UTC INFO Weather meta loaded: 46 cities
+2026-11-21T15:10:51 UTC INFO Annual weather summary: 46 rows
+2026-11-21T15:10:51 UTC INFO MERGE 2 RESULT  with_weather=46  no_weather=0  total_out=46
+2026-11-21T15:10:51 UTC INFO ==================================================
+2026-11-21T15:10:51 UTC INFO MERGE 3: Final integrated dataset
+2026-11-21T15:10:51 UTC INFO MERGE 3 RESULT  rows=46  cols=26  with_geonames=46  with_weather=46
+2026-11-21T15:10:51 UTC INFO Writing integration_report.md …
+2026-11-21T15:10:51 UTC INFO integration_report.md written -> C:\Users\Omar\Data-Wrangling-Project\reports\integration_report.md
+2026-11-21T15:10:51 UTC INFO ------------------------------------------------------------
+2026-11-21T15:10:51 UTC INFO integrate.py — END  |  final rows: 46  |  output: C:\Users\Omar\Data-Wrangling-Project\data\processed\integrated_cities.csv
+2026-11-21T15:10:51 UTC INFO ============================================================
+2026-11-21T15:59:19 UTC INFO ============================================================
+2026-11-21T15:59:19 UTC INFO integrate.py — START
+2026-11-21T15:59:19 UTC INFO Loading GeoNames ZIP …
+2026-11-21T15:59:19 UTC INFO GeoNames Arab subset loaded: 1618 rows
+2026-11-21T15:59:19 UTC INFO Loading Wikipedia cities CSV …
+2026-11-21T15:59:19 UTC INFO Wikipedia cities loaded: 46 rows
+2026-11-21T15:59:19 UTC INFO ==================================================
+2026-11-21T15:59:19 UTC INFO MERGE 1: GeoNames <- Wikipedia
+2026-11-21T15:59:19 UTC INFO   GeoNames rows  : 1618
+2026-11-21T15:59:19 UTC INFO   Wikipedia rows : 46
+2026-11-21T15:59:19 UTC INFO   Cairo                -> Cairo                (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Baghdad              -> Baghdad              (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Riyadh               -> Riyadh               (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Khartoum             -> Khartoum             (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Dubai                -> Dubai                (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Alexandria           -> Alexandria           (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Amman                -> Amman                (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Kuwait City          -> Kuwait City          (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Casablanca           -> Casablanca           (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Algiers              -> Algiers              (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Damascus             -> Damascus             (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Jeddah               -> Jeddah               (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Sanaa                -> Sanaa                (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Dammam               -> Dammam               (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Tunis                -> Tunis                (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Mecca                -> Makkah               (alias match)
+2026-11-21T15:59:19 UTC INFO   Mecca                -> Makkah               (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Doha                 -> Doha                 (alias match)
+2026-11-21T15:59:19 UTC INFO   Doha                 -> Doha                 (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Mogadishu            -> Mogadishu            (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Rabat                -> Rabat                (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Aleppo               -> Aleppo               (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Gaza City            -> Gaza                 (alias match)
+2026-11-21T15:59:19 UTC INFO   Gaza City            -> Gaza                 (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Beirut               -> Beirut               (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Abu Dhabi            -> Abu Dhabi            (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Tripoli              -> Tripoli              (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Basra                -> Basrah               (score=90, fuzzy)
+2026-11-21T15:59:19 UTC INFO   Muscat               -> Muscat               (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Oran                 -> Oran                 (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Manama               -> Manama               (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Mosul                -> Mosul                (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Medina               -> Madinah              (score=83, fuzzy)
+2026-11-21T15:59:19 UTC INFO   Nouakchott           -> Nouakchott           (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Tangier              -> Tangier              (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Hargeisa             -> Hargeysa             (score=87, fuzzy)
+2026-11-21T15:59:19 UTC INFO   Fez                  -> Fès al Bali          (score=80, fuzzy)
+2026-11-21T15:59:19 UTC INFO   Agadir               -> Agadir               (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Taiz                 -> Taiz                 (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Erbil                -> Erbil                (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Sousse               -> Sousse               (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Kirkuk               -> Kirkuk               (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Marrakesh            -> Marrakesh            (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Irbid                -> Irbid                (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Hofuf                -> Al Hufūf             (score=80, fuzzy)
+2026-11-21T15:59:19 UTC INFO   Najaf                -> Najaf                (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Al Ain               -> Al Ain City          (alias match)
+2026-11-21T15:59:19 UTC INFO   Al Ain               -> Al Ain City          (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Khamis Mushait       -> Khamis Mushait       (score=100, exact)
+2026-11-21T15:59:19 UTC INFO   Aden                 -> Aden                 (score=100, exact)
+2026-11-21T15:59:19 UTC INFO MERGE 1 RESULT  matched=46  unmatched=0  total_out=46
+2026-11-21T15:59:19 UTC INFO ==================================================
+2026-11-21T15:59:19 UTC INFO MERGE 2: Cities <- Weather
+2026-11-21T15:59:19 UTC INFO Weather meta loaded: 46 cities
+2026-11-21T15:59:19 UTC INFO Annual weather summary: 46 rows
+2026-11-21T15:59:19 UTC INFO MERGE 2 RESULT  with_weather=46  no_weather=0  total_out=46
+2026-11-21T15:59:19 UTC INFO ==================================================
+2026-11-21T15:59:19 UTC INFO MERGE 3: Final integrated dataset
+2026-11-21T15:59:19 UTC INFO MERGE 3 RESULT  rows=46  cols=26  with_geonames=46  with_weather=46
+2026-11-21T15:59:19 UTC INFO Writing integration_report.md …
+2026-11-21T15:59:19 UTC INFO integration_report.md written -> C:\Users\Omar\Data-Wrangling-Project\reports\integration_report.md
+2026-11-21T15:59:19 UTC INFO ------------------------------------------------------------
+2026-11-21T15:59:19 UTC INFO integrate.py — END  |  final rows: 46  |  output: C:\Users\Omar\Data-Wrangling-Project\data\processed\integrated_cities.csv
+2026-11-21T15:59:19 UTC INFO ============================================================
+2026-11-21T15:59:57 UTC INFO ============================================================
+2026-11-21T15:59:57 UTC INFO integrate.py — START
+2026-11-21T15:59:57 UTC INFO Loading GeoNames ZIP …
+2026-11-21T15:59:57 UTC INFO GeoNames Arab subset loaded: 1618 rows
+2026-11-21T15:59:57 UTC INFO Loading Wikipedia cities CSV …
+2026-11-21T15:59:57 UTC INFO Wikipedia cities loaded: 46 rows
+2026-11-21T15:59:57 UTC INFO ==================================================
+2026-11-21T15:59:57 UTC INFO MERGE 1: GeoNames <- Wikipedia
+2026-11-21T15:59:57 UTC INFO   GeoNames rows  : 1618
+2026-11-21T15:59:57 UTC INFO   Wikipedia rows : 46
+2026-11-21T15:59:57 UTC INFO   Cairo                -> Cairo                (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Baghdad              -> Baghdad              (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Riyadh               -> Riyadh               (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Khartoum             -> Khartoum             (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Dubai                -> Dubai                (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Alexandria           -> Alexandria           (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Amman                -> Amman                (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Kuwait City          -> Kuwait City          (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Casablanca           -> Casablanca           (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Algiers              -> Algiers              (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Damascus             -> Damascus             (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Jeddah               -> Jeddah               (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Sanaa                -> Sanaa                (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Dammam               -> Dammam               (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Tunis                -> Tunis                (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Mecca                -> Makkah               (alias match)
+2026-11-21T15:59:57 UTC INFO   Mecca                -> Makkah               (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Doha                 -> Doha                 (alias match)
+2026-11-21T15:59:57 UTC INFO   Doha                 -> Doha                 (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Mogadishu            -> Mogadishu            (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Rabat                -> Rabat                (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Aleppo               -> Aleppo               (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Gaza City            -> Gaza                 (alias match)
+2026-11-21T15:59:57 UTC INFO   Gaza City            -> Gaza                 (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Beirut               -> Beirut               (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Abu Dhabi            -> Abu Dhabi            (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Tripoli              -> Tripoli              (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Basra                -> Basrah               (score=90, fuzzy)
+2026-11-21T15:59:57 UTC INFO   Muscat               -> Muscat               (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Oran                 -> Oran                 (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Manama               -> Manama               (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Mosul                -> Mosul                (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Medina               -> Madinah              (score=83, fuzzy)
+2026-11-21T15:59:57 UTC INFO   Nouakchott           -> Nouakchott           (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Tangier              -> Tangier              (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Hargeisa             -> Hargeysa             (score=87, fuzzy)
+2026-11-21T15:59:57 UTC INFO   Fez                  -> Fès al Bali          (score=80, fuzzy)
+2026-11-21T15:59:57 UTC INFO   Agadir               -> Agadir               (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Taiz                 -> Taiz                 (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Erbil                -> Erbil                (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Sousse               -> Sousse               (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Kirkuk               -> Kirkuk               (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Marrakesh            -> Marrakesh            (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Irbid                -> Irbid                (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Hofuf                -> Al Hufūf             (score=80, fuzzy)
+2026-11-21T15:59:57 UTC INFO   Najaf                -> Najaf                (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Al Ain               -> Al Ain City          (alias match)
+2026-11-21T15:59:57 UTC INFO   Al Ain               -> Al Ain City          (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Khamis Mushait       -> Khamis Mushait       (score=100, exact)
+2026-11-21T15:59:57 UTC INFO   Aden                 -> Aden                 (score=100, exact)
+2026-11-21T15:59:57 UTC INFO MERGE 1 RESULT  matched=46  unmatched=0  total_out=46
+2026-11-21T15:59:57 UTC INFO ==================================================
+2026-11-21T15:59:57 UTC INFO MERGE 2: Cities <- Weather
+2026-11-21T15:59:57 UTC INFO Weather meta loaded: 46 cities
+2026-11-21T15:59:57 UTC INFO Annual weather summary: 46 rows
+2026-11-21T15:59:58 UTC INFO MERGE 2 RESULT  with_weather=46  no_weather=0  total_out=46
+2026-11-21T15:59:58 UTC INFO ==================================================
+2026-11-21T15:59:58 UTC INFO MERGE 3: Final integrated dataset
+2026-11-21T15:59:58 UTC INFO MERGE 3 RESULT  rows=46  cols=26  with_geonames=46  with_weather=46
+2026-11-21T15:59:58 UTC INFO Writing integration_report.md …
+2026-11-21T15:59:58 UTC INFO integration_report.md written -> C:\Users\Omar\Data-Wrangling-Project\reports\integration_report.md
+2026-11-21T15:59:58 UTC INFO ------------------------------------------------------------
+2026-11-21T15:59:58 UTC INFO integrate.py — END  |  final rows: 46  |  output: C:\Users\Omar\Data-Wrangling-Project\data\processed\integrated_cities.csv
+2026-11-21T15:59:58 UTC INFO ============================================================

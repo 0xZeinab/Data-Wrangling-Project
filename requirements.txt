@@ -1,0 +1,17 @@
+# requirements.txt — Project 13: Arab World Cities Dataset
+# Pin exact versions used during development for reproducibility.
+# Install with: pip install -r requirements.txt
+
+# HTTP requests with retry/timeout support
+requests==2.34.2
+urllib3==2.8.0
+
+# Data manipulation
+pandas==3.0.6
+numpy==2.5.2
+
+# Fuzzy string matching (Wikipedia <-> GeoNames city-name matching)
+rapidfuzz==3.14.6
+
+# YAML config reading
+PyYAML>=6.0

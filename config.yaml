@@ -1,0 +1,81 @@
+# config.yaml — Project 13: Arab World Cities Dataset
+# Edit this file to change API parameters, paths, or thresholds.
+# All pipeline stages read their settings from here.
+
+# ── Date range for weather data ────────────────────────────────────────────────
+weather:
+  start_date: "2025-01-01"
+  end_date:   "2025-12-31"
+  variables:
+    - temperature_2m_mean
+    - temperature_2m_max
+    - temperature_2m_min
+    - precipitation_sum
+
+# ── Open-Meteo API ─────────────────────────────────────────────────────────────
+api:
+  base_url:       "https://archive-api.open-meteo.com/v1/archive"
+  timeout_sec:    30
+  max_retries:    3
+  backoff_factor: 1.0          # exponential back-off: 1 s, 2 s, 4 s
+  sleep_sec:      1.1          # minimum wait between requests (ethics)
+  retry_on_status: [429, 500, 502, 503, 504]
+
+# ── Fuzzy matching ─────────────────────────────────────────────────────────────
+matching:
+  fuzzy_threshold:    80       # minimum rapidfuzz score (0-100) for a match
+  fallback_threshold: 70       # partial_ratio fallback threshold
+
+# ── Arab League country codes ──────────────────────────────────────────────────
+arab_iso_codes:
+  Algeria:              DZ
+  Bahrain:              BH
+  Comoros:              KM
+  Djibouti:             DJ
+  Egypt:                EG
+  Iraq:                 IQ
+  Jordan:               JO
+  Kuwait:               KW
+  Lebanon:              LB
+  Libya:                LY
+  Mauritania:           MR
+  Morocco:              MA
+  Oman:                 OM
+  Palestine:            PS
+  Qatar:                QA
+  Saudi Arabia:         SA
+  Somalia:              SO
+  Sudan:                SD
+  Syria:                SY
+  Tunisia:              TN
+  United Arab Emirates: AE
+  Yemen:                YE
+
+# ── Paths ──────────────────────────────────────────────────────────────────────
+paths:
+  raw:              data/raw
+  weather_raw:      data/raw/weather
+  interim:          data/interim
+  processed:        data/processed
+  rejected:         data/rejected
+  final:            data/final
+  reports:          reports
+  logs:             logs
+  src:              src
+  notebooks:        notebooks
+
+# ── Source files ───────────────────────────────────────────────────────────────
+sources:
+  geonames_zip:    data/raw/cities15000.zip
+  wikipedia_html:  data/raw/wikipedia_arab_cities.html
+  wikipedia_csv:   data/raw/wikipedia_cities_extracted.csv
+  weather_sample:  data/raw/openmeteo_cairo_2025.json
+  manifest:        data/raw/MANIFEST.csv
+
+# ── Output files ───────────────────────────────────────────────────────────────
+outputs:
+  weather_processed:   data/processed/weather_processed.csv
+  weather_meta:        data/processed/weather_city_meta.csv
+  integrated_cities:   data/processed/integrated_cities.csv
+  integration_report:  reports/integration_report.md
+  pipeline_log:        logs/pipeline.log

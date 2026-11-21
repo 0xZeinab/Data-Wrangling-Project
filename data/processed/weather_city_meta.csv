@@ -1,0 +1,47 @@
+wiki_city,wiki_country,geonameid,geo_name,country_code,latitude,longitude,timezone,weather_file,records
+Cairo,Egypt,360630,Cairo,EG,30.06263,31.24967,Africa/Cairo,cairo_EG.json,365
+Baghdad,Iraq,98182,Baghdad,IQ,33.34058,44.40088,Asia/Baghdad,baghdad_IQ.json,365
+Riyadh,Saudi Arabia,108410,Riyadh,SA,24.68773,46.72185,Asia/Riyadh,riyadh_SA.json,365
+Khartoum,Sudan,379252,Khartoum,SD,15.55177,32.53241,Africa/Khartoum,khartoum_SD.json,365
+Dubai,United Arab Emirates,292223,Dubai,AE,25.07725,55.30927,Asia/Dubai,dubai_AE.json,365
+Alexandria,Egypt,361058,Alexandria,EG,31.20176,29.91582,Africa/Cairo,alexandria_EG.json,365
+Amman,Jordan,250441,Amman,JO,31.95522,35.94503,Asia/Amman,amman_JO.json,365
+Kuwait City,Kuwait,285787,Kuwait City,KW,29.367,47.97429,Asia/Kuwait,kuwait_city_KW.json,365
+Casablanca,Morocco,2553604,Casablanca,MA,33.58831,-7.61138,Africa/Casablanca,casablanca_MA.json,365
+Algiers,Algeria,2507480,Algiers,DZ,36.73225,3.08746,Africa/Algiers,algiers_DZ.json,365
+Damascus,Syria,170654,Damascus,SY,33.5102,36.29128,Asia/Damascus,damascus_SY.json,365
+Jeddah,Saudi Arabia,105343,Jeddah,SA,21.49012,39.18624,Asia/Riyadh,jeddah_SA.json,365
+Sanaa,Yemen,71137,Sanaa,YE,15.35452,44.20646,Asia/Aden,sanaa_YE.json,365
+Dammam,Saudi Arabia,110336,Dammam,SA,26.43442,50.10326,Asia/Riyadh,dammam_SA.json,365
+Tunis,Tunisia,2464470,Tunis,TN,36.81897,10.16579,Africa/Tunis,tunis_TN.json,365
+Mecca,Saudi Arabia,105343,Jeddah,SA,21.49012,39.18624,Asia/Riyadh,mecca_SA.json,365
+Doha,Qatar,290030,Doha,QA,25.28545,51.53096,Asia/Qatar,doha_QA.json,365
+Mogadishu,Somalia,53654,Mogadishu,SO,2.03711,45.34375,Africa/Mogadishu,mogadishu_SO.json,365
+Rabat,Morocco,2538475,Rabat,MA,34.01325,-6.83255,Africa/Casablanca,rabat_MA.json,365
+Aleppo,Syria,170063,Aleppo,SY,36.20124,37.16117,Asia/Damascus,aleppo_SY.json,365
+Gaza City,Palestine,7303419,East Jerusalem,PS,31.78336,35.23388,Asia/Hebron,gaza_city_PS.json,365
+Beirut,Lebanon,276781,Beirut,LB,33.89332,35.50157,Asia/Beirut,beirut_LB.json,365
+Abu Dhabi,United Arab Emirates,292968,Abu Dhabi,AE,24.45118,54.39696,Asia/Dubai,abu_dhabi_AE.json,365
+Tripoli,Libya,2210247,Tripoli,LY,32.88743,13.18733,Africa/Tripoli,tripoli_LY.json,365
+Basra,Iraq,99532,Basrah,IQ,30.50852,47.7804,Asia/Baghdad,basra_IQ.json,365
+Muscat,Oman,287286,Muscat,OM,23.58413,58.40778,Asia/Muscat,muscat_OM.json,365
+Oran,Algeria,2485926,Oran,DZ,35.69906,-0.63588,Africa/Algiers,oran_DZ.json,365
+Manama,Bahrain,290340,Manama,BH,26.22787,50.58565,Asia/Bahrain,manama_BH.json,365
+Mosul,Iraq,99072,Mosul,IQ,36.335,43.11889,Asia/Baghdad,mosul_IQ.json,365
+Medina,Saudi Arabia,105343,Jeddah,SA,21.49012,39.18624,Asia/Riyadh,medina_SA.json,365
+Nouakchott,Mauritania,2377450,Nouakchott,MR,18.08581,-15.9785,Africa/Nouakchott,nouakchott_MR.json,365
+Tangier,Morocco,2530335,Tangier,MA,35.76727,-5.79975,Africa/Casablanca,tangier_MA.json,365
+Hargeisa,Somalia,57289,Hargeysa,SO,9.56,44.065,Africa/Mogadishu,hargeisa_SO.json,365
+Fez,Morocco,2553604,Casablanca,MA,33.58831,-7.61138,Africa/Casablanca,fez_MA.json,365
+Agadir,Morocco,2561668,Agadir,MA,30.42018,-9.59815,Africa/Casablanca,agadir_MA.json,365
+Taiz,Yemen,70225,Taiz,YE,13.57952,44.02091,Asia/Aden,taiz_YE.json,365
+Erbil,Iraq,95446,Erbil,IQ,36.19117,44.00943,Asia/Baghdad,erbil_IQ.json,365
+Sousse,Tunisia,2464915,Sousse,TN,35.82539,10.63699,Africa/Tunis,sousse_TN.json,365
+Kirkuk,Iraq,94787,Kirkuk,IQ,35.46806,44.39222,Asia/Baghdad,kirkuk_IQ.json,365
+Marrakesh,Morocco,2542997,Marrakesh,MA,31.63416,-7.99994,Africa/Casablanca,marrakesh_MA.json,365
+Irbid,Jordan,248946,Irbid,JO,32.55556,35.85,Asia/Amman,irbid_JO.json,365
+Hofuf,Saudi Arabia,105343,Jeddah,SA,21.49012,39.18624,Asia/Riyadh,hofuf_SA.json,365
+Najaf,Iraq,98860,Najaf,IQ,32.02594,44.34625,Asia/Baghdad,najaf_IQ.json,365
+Al Ain,United Arab Emirates,292913,Al Ain City,AE,24.19167,55.76056,Asia/Dubai,al_ain_AE.json,365
+Khamis Mushait,Saudi Arabia,105072,Khamis Mushait,SA,18.3,42.73333,Asia/Riyadh,khamis_mushait_SA.json,365
+Aden,Yemen,415189,Aden,YE,12.77957,45.03852,Asia/Aden,aden_YE.json,365
