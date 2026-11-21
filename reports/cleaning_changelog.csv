@@ -34,4 +34,4 @@ WX4,weather,temperature_*/precipitation_sum,"outside [-30,60] C or [0,500] mm ->
 WX5,weather,temperature_2m_min/max,min > max on the same day -> rejected,0,,
 M2,wikipedia,geonameid,two Wikipedia cities -> same GeoNames id: keep higher score,0,,
 M1,wikipedia,City,"within-country fuzzy match on name+alternatenames: auto>=90, review>=80; auto=46, review=0, rejected=0",46,"Mecca -> Taymā’ (40, asciiname only)",Makkah via 'Mecca' (100)
-M3,weather,latitude/longitude,weather API point more than 25 km from the matched city -> flagged weather_location_ok=False (needs re-fetch by API lead),5,"Mecca: fetched at 21.48,39.16",69 km away
+M3,weather,latitude/longitude,weather API point more than 25 km from the matched city -> flagged weather_location_ok=False (needs re-fetch by API lead),0,,

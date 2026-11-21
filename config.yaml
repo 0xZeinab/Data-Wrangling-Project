@@ -85,6 +85,7 @@ paths:
   rejected:         data/rejected
   final:            data/final
   reports:          reports
+  figures:          reports/figures
   logs:             logs
   src:              src
   notebooks:        notebooks
@@ -104,3 +105,26 @@ outputs:
   integrated_cities:   data/processed/integrated_cities.csv
   integration_report:  reports/integration_report.md
   pipeline_log:        logs/pipeline.log
+  # Role 5: dates, transformation, figures
+  weather_dates:          data/processed/weather_dates.csv
+  rejected_dates:         data/rejected/weather_rejected_dates.csv
+  dst_summary:            data/processed/dst_summary.csv
+  dst_report:             reports/dst_report.md
+  monthly_climate:        data/processed/monthly_climate.csv
+  city_month_temperature: data/processed/city_month_temperature.csv
+  city_climate_year:      data/processed/city_climate_year.csv
+  visualization_notes:    reports/visualization_notes.md
+
+# ── Inputs from other stages ──────────────────────────────────────────────────
+inputs:
+  # Role 4 outputs (src/clean.py) that the Role 5 stages read
+  cleaned_geonames:  data/interim/geonames_clean.csv    # time zones, figures 4-6
+  cleaned_weather:   data/interim/weather_clean.csv     # daily weather for dates.py
+  cleaned_wikipedia: data/interim/wikipedia_clean.csv   # country names
+  city_matches:      data/interim/city_matches.csv      # weather_file -> geonameid
+  missingness:       reports/missingness_before_after.csv  # figure 4
+
+# ── Figures ───────────────────────────────────────────────────────────────────
+figures:
+  # one city per region for the monthly temperature line chart
+  line_cities: [Cairo, Riyadh, Baghdad, Casablanca, Khartoum, Beirut]

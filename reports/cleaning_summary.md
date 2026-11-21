@@ -53,11 +53,7 @@ These must be re-fetched by the API lead with the coordinates from `data/interim
 
 | City | File | API point | Matched city | Distance km |
 |---|---|---|---|---:|
-| Mecca | mecca_SA.json | 21.476, 39.162 | 21.427, 39.826 | 69 |
-| Gaza City | gaza_city_PS.json | 31.740, 35.222 | 31.502, 34.467 | 76 |
-| Medina | medina_SA.json | 21.476, 39.162 | 24.469, 39.614 | 336 |
-| Fez | fez_MA.json | 33.568, -7.584 | 34.033, -5.000 | 244 |
-| Hofuf | hofuf_SA.json | 21.476, 39.162 | 25.365, 49.588 | 1148 |
+| — | — | — | — | — |
 
 ## Row reconciliation (raw = clean + rejected)
 

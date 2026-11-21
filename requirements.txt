@@ -21,3 +21,9 @@ lxml==6.1.3
 
 # Unit tests (tests/test_clean.py)
 pytest>=8.0
+
+# Plotting with pandas (.plot uses matplotlib) — Role 5 figures
+matplotlib==3.10.7
+
+# IANA time zone database for zoneinfo (Windows has none built in) — Role 5 dates
+tzdata==2025.2

@@ -1,0 +1,21 @@
+timezone,countries,cities,offsets_seen,changes_clock,dst_days,dst_first_day,dst_last_day,clock_change_days,api_static_offset,days_api_offset_wrong
+Africa/Cairo,EG,2,"UTC+2, UTC+3",True,189,2025-04-25,2025-10-30,"2025-04-25, 2025-10-31",UTC+2,189
+Africa/Casablanca,MA,6,"UTC+0, UTC+1",True,42,2025-02-23,2025-04-05,"2025-02-23, 2025-04-06",UTC+0,323
+Asia/Beirut,LB,1,"UTC+2, UTC+3",True,210,2025-03-30,2025-10-25,"2025-03-30, 2025-10-26",UTC+2,210
+Asia/Gaza,PS,1,"UTC+2, UTC+3",True,196,2025-04-12,2025-10-24,"2025-04-12, 2025-10-25",UTC+2,196
+Africa/Algiers,DZ,2,UTC+1,False,0,,,,UTC+1,0
+Africa/Khartoum,SD,1,UTC+2,False,0,,,,UTC+2,0
+Africa/Mogadishu,SO,2,UTC+3,False,0,,,,UTC+3,0
+Africa/Nouakchott,MR,1,UTC+0,False,0,,,,UTC+0,0
+Africa/Tripoli,LY,1,UTC+2,False,0,,,,UTC+2,0
+Africa/Tunis,TN,2,UTC+1,False,0,,,,UTC+1,0
+Asia/Aden,YE,3,UTC+3,False,0,,,,UTC+3,0
+Asia/Amman,JO,2,UTC+3,False,0,,,,UTC+3,0
+Asia/Baghdad,IQ,6,UTC+3,False,0,,,,UTC+3,0
+Asia/Bahrain,BH,1,UTC+3,False,0,,,,UTC+3,0
+Asia/Damascus,SY,2,UTC+3,False,0,,,,UTC+3,0
+Asia/Dubai,AE,3,UTC+4,False,0,,,,UTC+4,0
+Asia/Kuwait,KW,1,UTC+3,False,0,,,,UTC+3,0
+Asia/Muscat,OM,1,UTC+4,False,0,,,,UTC+4,0
+Asia/Qatar,QA,1,UTC+3,False,0,,,,UTC+3,0
+Asia/Riyadh,SA,7,UTC+3,False,0,,,,UTC+3,0

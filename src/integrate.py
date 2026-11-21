@@ -28,7 +28,9 @@ import zipfile
 from pathlib import Path
 
 import pandas as pd
-from rapidfuzz import fuzz, process
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from city_match import match_city  # noqa: E402  (shared with api_weather.py)
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 ROOT         = Path(__file__).resolve().parents[1]
@@ -78,16 +80,6 @@ ARAB_ISO = {
 }
 
 FUZZY_THRESHOLD = 80   # minimum score (0-100) for a fuzzy name match
-
-# Known Wikipedia name -> GeoNames asciiname aliases (within same country)
-# Used when fuzzy matching score falls below threshold
-CITY_ALIASES = {
-    "mecca":      "makkah",
-    "al ain":     "al ain city",
-    "doha":       "doha",
-    "kuwait city":"kuwait",
-    "gaza city":  "gaza",
-}
 
 GEONAMES_COLS = [
     "geonameid", "name", "asciiname", "alternatenames",
@@ -187,56 +179,23 @@ def merge1_geonames_wikipedia(geo_df: pd.DataFrame,
                              "match_score": 0, "match_type": "unmatched"})
             continue
 
-        # Build candidate list: asciiname normalised
-        candidates  = subset["asciiname"].apply(normalize_name).tolist()
-        geo_indices = subset.index.tolist()
+        # Shared matcher (same one api_weather.py uses): alias, exact name,
+        # GeoNames alternate names, then fuzzy — all within the same country.
+        geo_row, score, mtype = match_city(wrow["City"], iso, geo_df,
+                                           threshold=FUZZY_THRESHOLD)
 
-        # 0. Alias lookup (known Wikipedia <-> GeoNames name mismatches)
-        alias_target = CITY_ALIASES.get(wcity)
-        if alias_target:
-            alias_mask = subset["asciiname"].apply(normalize_name) == alias_target
-            if alias_mask.any():
-                alias_row = subset[alias_mask].sort_values("population", ascending=False).iloc[0]
-                pos   = geo_indices.index(alias_row.name)
-                best  = (candidates[pos], 100, pos)
-                log.info("  %-20s -> %-20s (alias match)", wrow["City"], alias_row["name"])
-            else:
-                best = None
-        else:
-            best = None
-
-        # 1. Fuzzy token sort ratio
-        if best is None:
-            best = process.extractOne(
-                wcity, candidates,
-                scorer=fuzz.token_sort_ratio,
-                score_cutoff=FUZZY_THRESHOLD,
-            )
-
-        # 2. Fallback: partial ratio
-        if best is None:
-            best = process.extractOne(
-                wcity, candidates,
-                scorer=fuzz.partial_ratio,
-                score_cutoff=70,
-            )
-
-        if best is None:
-            log.warning("No fuzzy match for '%s' (%s) — appending unmatched",
+        if geo_row is None:
+            log.warning("No match for '%s' (%s) — appending unmatched",
                         wrow["City"], iso)
             unmatched.append({"wiki_city": wrow["City"],
                                "wiki_country": wrow["Country"],
-                               "reason": f"no_fuzzy_match_above_threshold_{FUZZY_THRESHOLD}"})
+                               "reason": f"no_match_above_threshold_{FUZZY_THRESHOLD}"})
             results.append({**wrow.to_dict(),
                              "geonameid": None, "geo_name": None,
                              "match_score": 0, "match_type": "unmatched"})
             continue
 
-        matched_name, score, pos = best
-        geo_row  = subset.loc[geo_indices[pos]]
-        mtype    = "exact" if score == 100 else "fuzzy"
-
-        log.info("  %-20s -> %-20s (score=%d, %s)",
+        log.info("  %-20s -> %-20s (score=%s, %s)",
                  wrow["City"], geo_row["name"], score, mtype)
 
         merged_row = {
@@ -330,14 +289,31 @@ def merge2_attach_weather(merged_df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
 
     # Merge meta onto the cities (key: wiki_city + country_code)
     result = merged_df.merge(
-        meta_df[["wiki_city", "country_code", "weather_file", "records"]],
+        meta_df[["wiki_city", "country_code", "geonameid", "weather_file", "records"]]
+            .rename(columns={"geonameid": "weather_geonameid"}),
         left_on  = ["wiki_city", "country_code"],
         right_on = ["wiki_city", "country_code"],
         how="left",
     )
 
+    # Safety check: the weather must have been fetched for the same GeoNames
+    # place this merge matched. Otherwise drop it instead of attaching
+    # another city's climate.
+    as_id = lambda col: pd.to_numeric(result[col], errors="coerce").astype("Int64")
+    wrong = (result["weather_file"].notna() &
+             (as_id("weather_geonameid") != as_id("geonameid")).fillna(True))
+    for _, r in result[wrong].iterrows():
+        log.warning("Weather for %s was fetched for geonameid %s, not %s — dropped",
+                    r["wiki_city"], r["weather_geonameid"], r["geonameid"])
+    result.loc[wrong, ["weather_file", "records"]] = None
+    weather_ok = result.loc[~wrong & result["weather_file"].notna(),
+                            ["wiki_city", "country_code"]]
+    result = result.drop(columns=["weather_geonameid"])
+
     # Attach annual summary
     if not annual.empty:
+        annual = annual.merge(weather_ok, left_on=["city", "country_code"],
+                              right_on=["wiki_city", "country_code"]).drop(columns=["wiki_city"])
         result = result.merge(
             annual,
             left_on  = ["wiki_city", "country_code"],
