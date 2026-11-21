@@ -35,3 +35,20 @@ python src/wikipedia_scraping.py --download --contact-email you@example.org --ht
 ```
 
 Run the stage checks with `python -m unittest discover -s tests`.
+
+## --------------------------------------------
+
+## Cleaning stage (member 4 — `src/clean.py`)
+
+Run: `python src/clean.py` (reads only `data/raw/`, writes `data/interim/`, `data/rejected/`, `reports/`).
+Tests: `python -m pytest tests -q`.
+
+Key cleaning decisions (details and numbers in `reports/cleaning_summary.md`):
+
+1. **Population 0 -> missing.** Every city in `cities15000` has 15 000+ people by definition, so 0 means "unknown". It becomes NaN with a `population_missing` flag and is never imputed.
+2. **Elevation from DEM.** `elevation` is ~98% empty for Arab cities; it is filled from the SRTM `dem` column (`-9999` -> NaN first) and `elevation_source` records which one was used.
+3. **City sections are not cities.** Feature codes PPLX/PPLW/PPLQ/PPLH (neighbourhoods, destroyed/abandoned places) are rejected; this is what stopped "Fez" matching "Fès al Bali".
+4. **Fuzzy matching only within the same country**, on normalised names plus the exploded `alternatenames` cell. rapidfuzz `token_sort_ratio`: >= 90 accept, 80–89 accept + review, < 80 reject. Review file: `reports/city_match_review.csv`.
+5. **Duplicates** (exact rows, repeated ids, same name+admin1+population, same city/date) are rejected, not deleted.
+6. **Weather values are never invented**: missing days stay NaN; impossible values are rejected.
+7. **Nothing is deleted**: every dropped row is in `data/rejected/` with `reject_reason`, and raw = clean + rejected is asserted per source.

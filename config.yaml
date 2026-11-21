@@ -26,6 +26,31 @@ matching:
   fuzzy_threshold:    80       # minimum rapidfuzz score (0-100) for a match
   fallback_threshold: 70       # partial_ratio fallback threshold
 
+  # ── Cleaning (member 4 — src/clean.py) ────────────────────────────────────────
+cleaning:
+  # Fuzzy-match decision bands (rapidfuzz token_sort_ratio on normalised names)
+  auto_accept_score:   90      # >= 90  -> accepted automatically
+  review_score:        80      # 80-89  -> accepted but flagged "needs_review"
+                               # <  80  -> rejected (city reported as unmatched)
+  top_n_candidates:    3       # candidates written to the match review file
+  # GeoNames feature codes that are NOT cities (sections / destroyed places)
+  non_city_feature_codes: [PPLX, PPLW, PPLQ, PPLH]
+  # Columns dropped because >90% empty AND not used anywhere downstream
+  drop_mostly_empty_cols: [cc2, admin4_code]
+  dem_sentinel: -9999          # GeoNames "no DEM value" code
+  # Physically plausible ranges for daily weather values
+  temp_min_c:   -30
+  temp_max_c:    60
+  precip_min_mm:  0
+  precip_max_mm: 500
+  # Weather is flagged if it was fetched further than this from the matched city
+  weather_location_tolerance_km: 25
+  # Manual decisions that override the fuzzy matcher. Keep empty unless a
+  # reviewer looked at reports/city_match_review.csv and decided otherwise.
+  # Format:  "City|CC": geonameid   (+ a comment with the reason)
+  manual_overrides: {}
+  
+
 # ── Arab League country codes ──────────────────────────────────────────────────
 arab_iso_codes:
   Algeria:              DZ
