@@ -1,3 +1,5 @@
 
 file,source_url,retrieved_at_utc,sha256,rows,notes
 wikipedia_arab_cities.html,https://en.wikipedia.org/wiki/List_of_largest_cities_in_the_Arab_world,,35a475de79f2f5ee6d9609846a1b19411b062ac20d1312b3b2e2125ed46920c0,46,"HTML snapshot; extracted cities table contains 46 records"
+
+openmeteo_cairo_2025.json,https://archive-api.open-meteo.com/v1/archive,,e5e1c5df8e50c21fc265dae8ddfb93e3b536b70f5057bd6d7d2b0caba7944900,365,"Open-Meteo historical daily weather data for Cairo, 2025; 365 records"
