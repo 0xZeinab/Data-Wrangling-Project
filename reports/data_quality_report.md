@@ -386,3 +386,182 @@ GeoNames provides the primary geographic dataset, containing 34,248 original rec
 Wikipedia provides a secondary dataset containing 46 selected city records across 20 countries, with population information.
 
 Both sources were successfully retrieved and profiled. Their structural characteristics, missing values, duplicate records, and
+
+16. Open-Meteo Historical Weather API — Initial Data Quality Assessment
+
+16.1 Dataset Overview
+
+The Open-Meteo Historical Weather API was selected as the third data source to provide historical daily weather information for cities in the Arab world.
+
+An initial API request was performed using Cairo, Egypt, as a test location for the year 2025.
+
+The request returned a successful HTTP response (Status Code: 200).
+
+Initial Dataset Statistics
+
+| Metric | Value |
+|---|---:|
+| Total Rows | 365 |
+| Total Columns | 5 |
+| Date Range | 2025-01-01 to 2025-12-31 |
+| Missing Values | 0 |
+| Duplicate Rows | 0 |
+| Duplicate Dates | 0 |
+| File Format | JSON |
+| File Size | 12,461 bytes |
+
+The extracted daily dataset contains the following columns:
+
+- time
+- temperature_2m_mean
+- temperature_2m_max
+- temperature_2m_min
+- precipitation_sum
+
+16.2 Data Types Analysis
+
+The initial data types were identified as follows:
+
+| Column | Data Type |
+|---|---|
+| time | object |
+| temperature_2m_mean | float64 |
+| temperature_2m_max | float64 |
+| temperature_2m_min | float64 |
+| precipitation_sum | float64 |
+
+The time column will be converted to datetime during the transformation stage. The original API response will remain unchanged.
+
+16.3 Descriptive Statistics
+
+The descriptive analysis revealed the following observations:
+
+| Statistic | Mean Temperature (°C) | Maximum Temperature (°C) | Minimum Temperature (°C) | Precipitation (mm) |
+|---|---:|---:|---:|---:|
+| Count | 365 | 365 | 365 | 365 |
+| Mean | 24.20 | 30.75 | 17.88 | 0.039 |
+| Standard Deviation | 6.10 | 7.10 | 5.22 | 0.224 |
+| Minimum | 12.10 | 16.00 | 6.80 | 0.00 |
+| Median | 24.80 | 31.60 | 18.40 | 0.00 |
+| Maximum | 35.40 | 44.40 | 27.40 | 2.70 |
+
+These statistics describe the daily weather observations returned for the Cairo test location during 2025.
+
+16.4 Missing Values Analysis
+
+Missing values were checked for all five columns.
+
+| Column | Missing Count | Missing Percentage |
+|---|---:|---:|
+| time | 0 | 0.00% |
+| temperature_2m_mean | 0 | 0.00% |
+| temperature_2m_max | 0 | 0.00% |
+| temperature_2m_min | 0 | 0.00% |
+| precipitation_sum | 0 | 0.00% |
+
+No missing values were detected in the retrieved dataset.
+
+16.5 Duplicate Records Analysis
+
+Two duplicate checks were performed:
+
+| Check | Result |
+|---|---:|
+| Fully duplicated rows | 0 |
+| Duplicated dates | 0 |
+
+No duplicate records or dates were detected.
+
+16.6 Data Consistency Validation
+
+Additional validation checks were performed to evaluate the consistency of the weather variables.
+
+| Validation Check | Result |
+|---|---|
+| Date range starts on 2025-01-01 | True |
+| Date range ends on 2025-12-31 | True |
+| Expected number of records | 365 |
+| Actual number of records | 365 |
+| Minimum temperature ≤ Mean temperature | True |
+| Mean temperature ≤ Maximum temperature | True |
+| Negative precipitation values | 0 |
+
+All performed consistency checks passed successfully.
+
+16.7 Location and Time Zone Information
+
+The API request used the following parameters:
+
+| Parameter | Value |
+|---|---|
+| City | Cairo, Egypt |
+| Requested Latitude | 30.0444 |
+| Requested Longitude | 31.2357 |
+| Returned Latitude | 30.052723 |
+| Returned Longitude | 31.190199 |
+| Requested Time Zone | Africa/Cairo |
+| Year | 2025 |
+
+The returned coordinates differ slightly from the requested coordinates because the API provides weather information for the selected grid location.
+
+The returned location and time zone information should be preserved for traceability.
+
+16.8 Data Quality Observations
+
+The initial profiling revealed the following observations:
+
+- The API returned a successful response.
+- The dataset contains 365 daily records covering the complete year 2025.
+- No missing values or duplicate dates were detected.
+- Temperature measurements passed the basic consistency checks.
+- No negative precipitation values were detected.
+- The time column requires conversion to datetime during transformation.
+- The current profiling results represent a single test location and do not establish the quality or completeness of weather data for all project cities.
+
+16.9 Raw Data Preservation
+
+The original API response was saved in JSON format in the raw data directory.
+
+File name: openmeteo_cairo_2025.json
+
+File size: 12,461 bytes.
+
+SHA-256:
+
+e5e1c5df8e50c21fc265dae8ddfb93e3b536b70f5057bd6d7d2b0caba7944900
+
+The original JSON response was preserved without modification. A separate DataFrame was created for profiling and analysis.
+
+16.10 Recommended Actions
+
+| Issue | Recommended Action | Pipeline Stage |
+|---|---|---|
+| Time stored as object | Convert to datetime in the processed dataset | Transformation |
+| Multiple city requests | Retrieve weather data using each city's coordinates | Ingestion |
+| Different time zones | Preserve the requested time zone and document date handling | Transformation |
+| API response structure | Validate daily arrays and their lengths | Validation |
+| Raw response integrity | Preserve original JSON responses and their hashes | Publishing / Documentation |
+
+16.11 Scope and Limitations
+
+The current Open-Meteo profiling was performed using Cairo as a test location.
+
+The results confirm that the API request and initial profiling process work successfully for this location.
+
+Further requests are required to collect historical weather data for the remaining selected Arab-world cities.
+
+The Cairo test dataset should not be treated as the final weather dataset for the entire project.
+
+17. Updated Overall Conclusion
+
+The initial profiling stage evaluated three complementary data sources for the Arab World Cities project.
+
+GeoNames provides the primary geographic dataset, Wikipedia provides supplementary city population information, and Open-Meteo provides historical daily weather observations.
+
+The initial profiling identified the structure, completeness, uniqueness, and potential quality issues of each source.
+
+The Open-Meteo API was successfully tested using Cairo for the year 2025, producing 365 daily records with no missing values or duplicate dates.
+
+The findings provide a documented foundation for the subsequent ingestion, cleaning, transformation, integration, and validation stages.
+
+All original source data is preserved separately from extracted and processed datasets.
