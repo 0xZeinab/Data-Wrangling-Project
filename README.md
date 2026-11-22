@@ -36,6 +36,17 @@ python src/wikipedia_scraping.py --download --contact-email you@example.org --ht
 
 Run the stage checks with `python -m unittest discover -s tests`.
 
+### Arabic alternate names (Role 3)
+
+Run `python src/arabic_aliases.py` to read the saved GeoNames archive and write
+`data/interim/geonames_arabic_aliases.csv`. Each row keeps the GeoNames ID,
+country code, original alternate name and a normalized comparison key.
+For example, the Egyptian city alias `الإسكندرية` produces `الاسكندرية`.
+The key folds common alef variants and final alif maqsura, removes tatweel
+and vowel marks, and standardizes whitespace. Source spellings stay available
+for review. The filter detects Arabic script, which several languages use.
+Use these keys within the same country and review ambiguous city matches.
+
 ## --------------------------------------------
 
 ## Cleaning stage (member 4 — `src/clean.py`)
