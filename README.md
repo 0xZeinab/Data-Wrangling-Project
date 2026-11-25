@@ -1,222 +1,170 @@
-# Arab World Cities Dataset
-
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![Pipeline Status](https://img.shields.io/badge/pipeline-passing-brightgreen.svg)](file:///c:/Users/ASUS/Desktop/DW-project/pipeline.py)
-[![Data Quality Checks](https://img.shields.io/badge/assertions-18%2F18%20passed-success.svg)](file:///c:/Users/ASUS/Desktop/DW-project/reports/validation_report.md)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-An end-to-end, multi-source data engineering and data wrangling project that integrates geographic, demographic, and meteorological data for the largest cities in the Arab world into a clean, canonical analytical dataset.
+# Arab World Cities Dataset — Project 13 Report
 
 ---
 
-## 1. Project Overview
+## 1. Question
 
-The **Arab World Cities Dataset** combines three heterogeneous data sources covering 22 Arab League nations:
-1. **GeoNames Gazetteer (`cities15000.zip`)**: Global geographic repository providing geographical coordinates, elevation, SRTM digital elevation models, IANA time zones, administrative subdivisions, and alternate Arabic names.
-2. **Wikipedia English Snapshot (`wikipedia_arab_cities.html`)**: Demographic rankings, official census counts, and historical founding dates for the largest urban centers across the Arab world.
-3. **Open-Meteo Historical Weather API**: High-resolution daily surface reanalysis records for the entire calendar year 2025 (mean/max/min temperatures, precipitation sums, and API grid elevations).
-
-The canonical published dataset is located at [`data/final/arab_world_cities.csv`](file:///c:/Users/ASUS/Desktop/DW-project/data/final/arab_world_cities.csv) (46 rows × 26 columns) with a complete data dictionary at [`data_dictionary.csv`](file:///c:/Users/ASUS/Desktop/DW-project/data_dictionary.csv).
+How do climatic extremes (temperature and precipitation) correlate with urban population scale and geographical elevation across the primary metropolitan centers of the Arab world?
+This dataset provides a unified, verified baseline combining geographic gazetteers, municipal census demographics, and 2025 daily meteorological reanalysis for 46 major Arab cities across 20 countries.
 
 ---
 
-## 2. Team Roles & Responsibilities
+## 2. Sources
 
-| Role | Responsibility | Primary Code Assets | Deliverables & Artifacts |
-| :--- | :--- | :--- | :--- |
-| **Role 1 (M1)** | **Files & Profiling** | [`src/profiling.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/profiling.py) | [`data/raw/MANIFEST.csv`](file:///c:/Users/ASUS/Desktop/DW-project/data/raw/MANIFEST.csv), hash verification, GeoNames profiling. |
-| **Role 2 (M2)** | **API & Integration** | [`src/api_weather.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/api_weather.py), [`src/integrate.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/integrate.py) | Open-Meteo ingestion, 3-way join, [`reports/integration_report.md`](file:///c:/Users/ASUS/Desktop/DW-project/reports/integration_report.md). |
-| **Role 3 (M3)** | **Scraping & Text** | [`src/wikipedia_scraping.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/wikipedia_scraping.py), [`src/arabic_aliases.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/arabic_aliases.py) | Wikipedia HTML extraction, Arabic text normalization, alias lookup keys. |
-| **Role 4 (M4)** | **Cleaning & Matching** | [`src/clean.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/clean.py), [`src/city_match.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/city_match.py) | Fuzzy candidate scoring, rejection tracking, [`reports/cleaning_summary.md`](file:///c:/Users/ASUS/Desktop/DW-project/reports/cleaning_summary.md). |
-| **Role 5 (M5)** | **Dates & Transform** | [`src/dates.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/dates.py), [`src/transform.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/transform.py), [`src/figures.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/figures.py) | IANA timezones, monthly climate (552 rows), 6 analytical figures in [`reports/figures/`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/). |
-| **Role 6 (M6)** | **Validation & Pub.** | [`pipeline.py`](file:///c:/Users/ASUS/Desktop/DW-project/pipeline.py), [`src/validate.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/validate.py) | Master orchestrator, [`data_dictionary.csv`](file:///c:/Users/ASUS/Desktop/DW-project/data_dictionary.csv), [`schedule.md`](file:///c:/Users/ASUS/Desktop/DW-project/schedule.md), [`reports/validation_report.md`](file:///c:/Users/ASUS/Desktop/DW-project/reports/validation_report.md). |
+The dataset integrates three distinct data sources, each evaluated and verified byte-for-byte in [`data/raw/MANIFEST.csv`](file:///c:/Users/ASUS/Desktop/DW-project/data/raw/MANIFEST.csv) (see detailed evaluation in [`reports/integration_report.md`](file:///c:/Users/ASUS/Desktop/DW-project/reports/integration_report.md)):
 
----
+1. **GeoNames Gazetteer (`cities15000.zip` / `cities15000.txt`)**
+   - *Contents:* Global tabular database containing 34,248 cities with populations $\ge 15,000$. It provides geographic coordinates (latitude, longitude), administrative divisions (admin1–4), IANA timezones, ground elevation, SRTM3 Digital Elevation Model (DEM), and comma-delimited alternate names across multiple scripts.
+   - *Main Defects:* The official `elevation` attribute is ~98% missing for Arab cities; the SRTM3 `dem` column contains unphysical `-9999` sentinel values for missing points; population records use `0` as an unknown indicator; non-city entities (neighbourhoods, suburban districts, and abandoned historical sites under feature codes `PPLX`, `PPLW`, `PPLQ`, `PPLH`) are mixed into the populated place class; and fields such as `cc2` and `admin4_code` are $>99.8\%$ empty.
 
-## 3. Data Pipeline Architecture
+2. **Wikipedia English Snapshot (`data/raw/wikipedia_arab_cities.html`)**
+   - *Contents:* Scraped HTML snapshot of the official table of the largest metropolitan areas in the Arab world, containing 46 cities across 20 Arab League nations, along with official census population figures, estimated population years, and founding dates.
+   - *Main Defects:* Inconsistent text formatting with comma digit separators and bracketed citation markers (e.g., `[1]`, `[a]`); complete absence of census estimate years in current population cells; naming discrepancies with international gazetteers (e.g., "Mecca" vs. "Makkah", "Fez" vs. "Fes", "Gaza City" vs. "Gaza"); and lack of geographic coordinates or administrative codes.
 
-```mermaid
-flowchart TD
-    subgraph Raw Data Layer
-        A1["GeoNames Archive (cities15000.zip)"]
-        A2["Wikipedia Snapshot (HTML)"]
-        A3["Open-Meteo Weather JSON (46 files)"]
-        A4["data/raw/MANIFEST.csv (49 SHA-256 Hashes)"]
-    end
-
-    subgraph Cleaning & Extraction
-        A1 --> B1["src/arabic_aliases.py"]
-        A2 --> B2["src/wikipedia_scraping.py"]
-        A1 & A2 & A3 --> C1["src/clean.py"]
-        C1 --> D1["data/interim/geonames_clean.csv"]
-        C1 --> D2["data/interim/wikipedia_clean.csv"]
-        C1 --> D3["data/interim/weather_clean.csv"]
-        C1 --> D4["data/rejected/* (audit log)"]
-        C1 --> D5["data/interim/city_matches.csv"]
-    end
-
-    subgraph Integration & Transformation
-        D1 & D2 & D5 --> E1["src/integrate.py"]
-        D3 & D5 --> E2["src/dates.py"]
-        E2 --> F1["src/transform.py"]
-        F1 --> G1["data/processed/monthly_climate.csv (552 rows)"]
-        F1 --> G2["data/processed/city_month_temperature.csv"]
-        E1 & G1 --> H1["src/figures.py (6 Visualizations)"]
-    end
-
-    subgraph Validation & Publishing
-        E1 --> V1["src/validate.py"]
-        V1 --> PUB1["data/final/arab_world_cities.csv (46 x 26)"]
-        V1 --> PUB2["data_dictionary.csv"]
-        V1 --> PUB3["reports/validation_report.md (18/18 PASS)"]
-    end
-```
+3. **Open-Meteo Historical Weather API (`data/raw/weather/*.json`)**
+   - *Contents:* 46 pre-cached JSON files providing 365 daily observations for the complete calendar year 2025 per city, including daily mean temperature ($2\text{ m}$), daily maximum/minimum temperatures, daily precipitation sums, API grid elevations, and reported UTC offsets.
+   - *Main Defects:* Daily time series returned as parallel JSON lists susceptible to length desynchronization; grid coordinates snap to reanalysis model cells (up to $0.25^\circ$ or ~25 km away from true city coordinates); reported `utc_offset_seconds` is static and ignores Daylight Saving Time (DST) clock changes during the year (e.g., in Egypt, Lebanon, Palestine, and Morocco); and remote APIs require rate limiting and network availability.
 
 ---
 
-## 4. Row Count Conservation & Reconciliation
+## 3. How to Run
 
-A core tenet of this pipeline is that **no row is silently dropped**. Every excluded record is categorized in `data/rejected/` with a specific rule code and explanation:
+### Installation
+The project requires Python 3.11 or newer. Setup a virtual environment and install the required scientific libraries:
 
-$$\text{Raw Records} = \text{Cleaned Interim Records} + \text{Rejected Records}$$
-
-| Data Source | Raw Rows | Cleaned Rows | Rejected Rows | Conservation Status | Primary Rejection Reasons |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **GeoNames Gazetteer** | 34,248 | 1,538 | 32,710 | **Conserved (100%)** | Non-Arab country codes (32,630), PPLX/neighbourhoods (79), duplicates (1). |
-| **Wikipedia Cities** | 46 | 46 | 0 | **Conserved (100%)** | All 46 cities matched within their respective countries. |
-| **Open-Meteo Daily Weather** | 16,790 | 16,790 | 0 | **Conserved (100%)** | 46 cities × 365 calendar days (2025). |
-| **Integrated Master** | 46 | 46 | 0 | **Conserved (100%)** | 1:1 join across GeoNames, Wikipedia, and Weather. |
-| **Monthly Climate Aggregation** | — | 552 | 0 | **Conserved (100%)** | 46 cities × 12 local calendar months. |
-
----
-
-## 5. Key Design Decisions
-
-1. **Elevation via SRTM3 DEM Fallback:**
-   The raw GeoNames `elevation` column is ~98% missing for Arab cities. The pipeline extracts ground elevation from the SRTM3 digital elevation model (`dem` column), maps the `-9999` sentinel to `NaN`, and flags the provenance via `elevation_source` (`dem` vs `elevation`).
-2. **Within-Country Fuzzy Matching:**
-   To prevent incorrect cross-border matches (e.g., Tripoli in Lebanon vs. Tripoli in Libya), fuzzy matching (`rapidfuzz.fuzz.token_sort_ratio`) operates strictly within the matching ISO country code. Thresholds: $\ge 90$ auto-accepted, $80\text{--}89$ flagged for manual review, $<80$ rejected.
-3. **Local Calendar Days with UTC Intervals:**
-   Open-Meteo daily weather represents local calendar days. To avoid timezone distortion across the Arab world (UTC+0 to UTC+4), daily observations preserve `date_local` while calculating exact UTC start/end timestamps, daylight saving status, and day lengths (23, 24, or 25 hours).
-4. **Offline Evaluation Guarantee:**
-   The entire pipeline can execute without network access by defaulting to `--skip-download` and utilizing the 49 validated raw files in `data/raw/`.
-
----
-
-## 6. Quickstart & Installation
-
-### Requirements
-- Python 3.11, 3.12, 3.13, or 3.14
-- Standard scientific stack (`pandas`, `requests`, `matplotlib`, `pyyaml`, `rapidfuzz`)
-
-### Setup
 ```sh
-# Clone the repository
+# Clone repository and enter directory
 git clone https://github.com/0xZeinab/DW-project.git
 cd DW-project
 
 # Create and activate virtual environment
 python -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv/bin/activate       # On Windows: .venv\Scripts\activate
 
-# Install dependencies
+# Install pinned dependencies
 python -m pip install -r requirements.txt
 ```
 
----
+### API Keys
+**No API keys are required.** The Open-Meteo Historical Weather archive is open-access and requires no credentials. Furthermore, all 46 city JSON weather files are pre-cached in `data/raw/weather/` and validated against [`data/raw/MANIFEST.csv`](file:///c:/Users/ASUS/Desktop/DW-project/data/raw/MANIFEST.csv), enabling **100% offline, reproducible execution**.
 
-## 7. Execution Guide
-
-### 7.1 Single-Command Pipeline Execution
-Run all 9 pipeline stages end-to-end completely offline:
+### One Command That Runs Everything
+To execute all 9 stages of the end-to-end pipeline (profiling, scraping, Arabic normalization, cleaning, integration, dates/DST, climate transformation, visualization, and quality validation):
 
 ```sh
 python pipeline.py
 ```
 
-*Example Output:*
-```text
-================================================================================
-                    PIPELINE EXECUTION SUMMARY REPORT
-================================================================================
-#   Stage Name                Role                     Status    Time (s)  Output
---------------------------------------------------------------------------------
-1   verification_profiling    Role 1 (Files & Profili  ✓ SUCCESS 1.18      data/raw/MANIFEST.csv
-2   wikipedia_extraction      Role 3 (Scraping)        ✓ SUCCESS 0.04      data/interim/wikipedia_cities.csv
-3   arabic_normalization      Role 3 (Text Processing  ✓ SUCCESS 0.27      data/interim/geonames_arabic_aliases.csv
-4   cleaning_matching         Role 4 (Cleaning)        ✓ SUCCESS 1.85      data/interim/geonames_clean.csv
-5   weather_integration       Role 2 (API & Integrati  ✓ SUCCESS 1.22      data/processed/weather_processed.csv
-6   dates_timezones           Role 5 (Dates)           ✓ SUCCESS 0.70      data/processed/weather_dates.csv
-7   reshaping_aggregation     Role 5 (Transform)       ✓ SUCCESS 0.14      data/processed/monthly_climate.csv
-8   visualizations            Role 5 (Figures)         ✓ SUCCESS 1.92      reports/figures/fig1_monthly_temperature_6_cities.png
-9   validation_publishing     Role 6 (Validation & Pu  ✓ SUCCESS 0.14      data/final/arab_world_cities.csv
---------------------------------------------------------------------------------
-Total Stages Executed: 9 | Elapsed Time: 7.47 s | Status: PIPELINE COMPLETED SUCCESSFULLY
-================================================================================
+*The complete offline pipeline runs in ~7.5 seconds and terminates with exit code 0.*
+
+### Verification & Testing
+To run only the manifest verification and the 18 automated quality assertions:
+```sh
+python pipeline.py --verify-only
 ```
 
-### 7.2 CLI Options
-- **Verification only** (Stage 1 & Stage 9):
-  ```sh
-  python pipeline.py --verify-only
-  ```
-- **Run a single stage**:
-  ```sh
-  python pipeline.py --stage 4          # by number
-  python pipeline.py --stage validate   # by name
-  ```
-- **Allow live asset downloads** (if raw files are absent):
-  ```sh
-  python pipeline.py --download
-  ```
-
-### 7.3 Running Tests
-Run the comprehensive unit test suite:
+To run the complete test suite (22 unit tests):
 ```sh
 python -m unittest discover tests
 ```
 
 ---
 
-## 8. Repository Layout
+## 4. Row Counts
 
-```text
-├── data/
-│   ├── raw/                 # 49 raw assets & MANIFEST.csv (SHA-256 verified)
-│   ├── interim/             # Cleaned single-source tables & match maps
-│   ├── rejected/            # Full audit logs for all excluded records
-│   ├── processed/           # Multi-source integrated & transformed tables
-│   └── final/               # Canonical published dataset (arab_world_cities.csv)
-├── logs/
-│   └── pipeline.log         # UTC-timestamped execution log
-├── reports/
-│   ├── figures/             # 6 analytical charts (PNG)
-│   ├── cleaning_summary.md  # Data cleaning methodology & change logs
-│   ├── integration_report.md# Merge statistics & cardinality
-│   ├── dst_report.md        # Daylight saving analysis
-│   └── validation_report.md # 18/18 automated quality assertions
-├── src/
-│   ├── profiling.py         # M1: Raw verification & profiling
-│   ├── api_weather.py       # M2: Open-Meteo API ingestion
-│   ├── integrate.py         # M2: 3-way dataset integration
-│   ├── wikipedia_scraping.py# M3: Wikipedia scraping
-│   ├── arabic_aliases.py    # M3: Arabic script normalization
-│   ├── city_match.py        # M4: Shared fuzzy matcher
-│   ├── clean.py             # M4: Cleaning & reconciliation
-│   ├── dates.py             # M5: IANA time zones & DST
-│   ├── transform.py         # M5: Monthly climate aggregations
-│   ├── figures.py           # M5: Analytical visualizations
-│   └── validate.py          # M6: Quality assertions & publishing
-├── tests/                   # Complete unit test suite (17+ tests)
-├── data_dictionary.csv      # Complete column documentation (26 cols)
-├── pipeline.py              # Master offline orchestrator
-├── schedule.md              # Production automation guide
-├── config.yaml              # Project parameters & bounds
-└── requirements.txt         # Pinned runtime dependencies
-```
+Every pipeline stage satisfies strict row conservation:
+
+$$\text{Raw Records} = \text{Clean Interim Records} + \text{Rejected Records}$$
+
+| Data Source | Raw Rows | Cleaned Rows | Rejected Rows | Conservation Status | Primary Rejection Reasons |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **GeoNames Gazetteer** | 34,248 | 1,538 | 32,710 | **Conserved (100%)** | 32,630 non-Arab countries (`G1`), 79 non-city feature codes (`PPLX`/suburbs, `G8`), 1 duplicate entity (`G11`). |
+| **Wikipedia Cities** | 46 | 46 | 0 | **Conserved (100%)** | All 46 cities matched within their respective countries (`W1`–`W3`). |
+| **Open-Meteo Daily Weather** | 16,790 | 16,790 | 0 | **Conserved (100%)** | 46 cities × 365 calendar days for year 2025 (`WX1`–`WX5`). |
+| **Integration (Merge 1: Geo + Wiki)** | 46 | 46 | 0 | **Conserved (100%)** | 46 Wikipedia cities matched to 46 GeoNames entities (0 unmatched). |
+| **Integration (Merge 2: Cities + Wx)** | 46 | 46 | 0 | **Conserved (100%)** | 46 cities joined to 46 weather summaries (0 missing weather). |
+| **Transformation (Monthly Climate)** | — | 552 | 0 | **Conserved (100%)** | 46 cities × 12 local calendar months (`data/processed/monthly_climate.csv`). |
+| **Final Canonical Dataset** | 46 | **46** | 0 | **Conserved (100%)** | Published canonical dataset: [`data/final/arab_world_cities.csv`](file:///c:/Users/ASUS/Desktop/DW-project/data/final/arab_world_cities.csv) (46 × 26). |
+
+*Full audit trails and rejection reasons are documented in [`reports/cleaning_summary.md`](file:///c:/Users/ASUS/Desktop/DW-project/reports/cleaning_summary.md) and [`reports/validation_report.md`](file:///c:/Users/ASUS/Desktop/DW-project/reports/validation_report.md).*
 
 ---
 
-## 9. License
+## 5. Key Cleaning Decisions
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+1. **SRTM3 DEM Fallback for Elevation (`G4`, `G5`):**  
+   The raw GeoNames `elevation` column is 98.3% missing for Arab cities. Instead of dropping the attribute or imputing arbitrary means, ground elevation was extracted from the satellite SRTM3 digital elevation model (`dem` column) after replacing the `-9999` sentinel with `NaN`. Provenance is tracked in `elevation_source` (`dem` vs. `elevation`), reducing missingness to 0%.
+
+2. **Population Zero Treated as Missing (`G3`):**  
+   Every populated place in `cities15000` has 15,000+ residents by definition. Therefore, a population value of `0` represents an unrecorded placeholder ("unknown") rather than a ghost city. These were converted to `NaN` with a `population_missing=True` flag and never artificially imputed.
+
+3. **Rejection of Non-City Administrative Entities (`G8`):**  
+   GeoNames feature codes `PPLX` (city section/subdivision), `PPLW` (destroyed place), `PPLQ` (abandoned place), and `PPLH` (historical site) were systematically rejected (79 rows). This prevented erroneous matches, such as Wikipedia's "Fez" matching the historical quarter "Fès al Bali" instead of the municipality of Fez.
+
+4. **Strict Within-Country Fuzzy Matching (`C4`):**  
+   Fuzzy string matching using `rapidfuzz.fuzz.token_sort_ratio` was strictly bounded to candidates within the same ISO country code. Decision bands: score $\ge 90$ auto-accepted, $80\text{--}89$ accepted with manual audit flag, $< 80$ rejected. This eliminated cross-country false positives, notably distinguishing Tripoli (Libya) from Tripoli (Lebanon).
+
+5. **Arabic Script and Alternate Names Normalization (`M3`):**  
+   GeoNames comma-delimited `alternatenames` were exploded and normalized by folding alef variants (`أ/إ/آ/ٱ` $\rightarrow$ `ا`), converting alif maqsura (`ى` $\rightarrow$ `ي`), and stripping tatweel and harakat (diacritics). This expanded matching candidate coverage and resolved 26% of cities that failed on asciiname alone (e.g., Al Hufūf, Makkah, Al Ain City).
+
+6. **Local Calendar Day Preservation with Exact UTC Intervals (`D1`–`D4`):**  
+   Daily weather observations represent local calendar days without clock times. Rather than naively forcing timezone conversions that alter date boundaries, `date_local` was preserved while computing the exact UTC interval (`utc_start`, `utc_end`), real DST status, and variable day lengths (23, 24, or 25 hours on clock change days).
+
+7. **Zero Silent Deletions (`R1`):**  
+   No row was silently deleted. All 32,710 out-of-scope or duplicate records were routed to gzip-compressed files in `data/rejected/` with structured columns (`reject_reason`, `reject_rule`, `source`), guaranteeing full row reconciliation.
+
+---
+
+## 6. Figures
+
+The 6 analytical figures in [`reports/figures/`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/) reveal key empirical findings (detailed in [`reports/visualization_notes.md`](file:///c:/Users/ASUS/Desktop/DW-project/reports/visualization_notes.md)):
+
+1. **Figure 1: Monthly Temperature Profiles for 6 Representative Cities ([`fig1_monthly_temperature_6_cities.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig1_monthly_temperature_6_cities.png))**  
+   *Finding:* Inland desert metropolises (Riyadh, Baghdad) exhibit extreme continental seasonality with summer monthly means exceeding $38^\circ\text{C}$ and thermal amplitudes $>24^\circ\text{C}$, whereas coastal Atlantic/Mediterranean cities (Casablanca, Alexandria) demonstrate maritime moderation with seasonal ranges $<13^\circ\text{C}$.
+
+2. **Figure 2: Top 20 Arab World Cities by Population ([`fig2_population_top20.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig2_population_top20.png))**  
+   *Finding:* Cairo is the unchallenged megacity of the Arab world ($>23$ million metropolitan population), displaying significant divergence between metropolitan census figures (Wikipedia) and core municipal administrative boundaries in GeoNames (~9.6 million).
+
+3. **Figure 3: Annual Mean Temperature vs. Elevation ([`fig3_elevation_vs_temperature.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig3_elevation_vs_temperature.png))**  
+   *Finding:* A pronounced environmental lapse rate governs regional climate: high-altitude cities (Sanaa at 2,250 m and Khamis Mushait at 2,000 m) record annual mean temperatures around $19\text{--}20^\circ\text{C}$, whereas sea-level cities at identical latitudes exceed $29\text{--}31^\circ\text{C}$.
+
+4. **Figure 4: Missingness Rates Before and After Cleaning ([`fig4_missing_before_after.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig4_missing_before_after.png))**  
+   *Finding:* Data cleaning eliminated all missingness in geographic coordinates, administrative codes, and timezones ($0.0\%$ post-cleaning), while the SRTM3 DEM integration reduced elevation missingness from $98.3\%$ down to $0.0\%$.
+
+5. **Figure 5: DEM Values Before and After Sentinel Removal ([`fig5_dem_before_after.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig5_dem_before_after.png))**  
+   *Finding:* Purging the `-9999` sentinel eliminated severe artificial negative distortion in topographic distributions, exposing a clean bimodal hypsometric profile (coastal lowlands $0\text{--}150\text{ m}$ vs. interior plateaus $500\text{--}2,250\text{ m}$).
+
+6. **Figure 6: Match Quality Distribution & Method Breakdown ([`fig6_main_merge_match.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig6_main_merge_match.png))**  
+   *Finding:* 100% of Wikipedia cities achieved match scores $\ge 80$ (mean score $98.5$), with normalized alternate Arabic and Latin alias expansion successfully resolving 12 ambiguous cities (26%) that failed under naive asciiname matching.
+
+---
+
+## 7. Limitations
+
+1. **Census Year Heterogeneity:**  
+   Wikipedia census figures reflect differing national census enumeration years across countries (e.g., Egypt 2024 vs. Yemen 2004 vs. Sudan 2008). Direct demographic comparisons between cities reflect varying temporal baselines.
+
+2. **Metropolitan Agglomeration vs. Municipal Boundary Variance:**  
+   Population definitions differ by jurisdiction: some country sources report metropolitan urban agglomerations (e.g., Greater Cairo), while GeoNames often indexes municipal administrative boundaries (e.g., Cairo Governorate).
+
+3. **Weather Reanalysis Grid Resolution:**  
+   Open-Meteo historical reanalysis data snaps coordinates to a $0.25^\circ \times 0.25^\circ$ model grid (~25 km resolution). Reported temperatures reflect regional grid averages rather than localized urban heat island (UHI) microclimates.
+
+4. **Single-Year Meteorological Window (2025):**  
+   The weather dataset covers only the 365 calendar days of 2025. While valuable for contemporary cross-sectional analysis, it does not constitute a 30-year climatological normal baseline.
+
+5. **Gazetteer City Threshold:**  
+   The dataset is intentionally restricted to the 46 primary metropolitan cities catalogued in the Wikipedia Arab World list; secondary cities and rural settlements are outside its analytical scope.
+
+---
+
+## 8. Team Roles & Owned Files
+
+| Member | Focus Role | Owned Code & Test Files | Primary Deliverables |
+| :--- | :--- | :--- | :--- |
+| **Member 1** | **Files & Profiling** | [`src/profiling.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/profiling.py)<br>[`tests/test_profiling.py`](file:///c:/Users/ASUS/Desktop/DW-project/tests/test_profiling.py) | [`data/raw/MANIFEST.csv`](file:///c:/Users/ASUS/Desktop/DW-project/data/raw/MANIFEST.csv) (49 SHA-256 hashes), raw data acquisition, GeoNames profiling report. |
+| **Member 2** | **API & Integration** | [`src/api_weather.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/api_weather.py)<br>[`src/integrate.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/integrate.py) | Open-Meteo API ingestion, 3-way dataset merge, [`reports/integration_report.md`](file:///c:/Users/ASUS/Desktop/DW-project/reports/integration_report.md). |
+| **Member 3** | **Scraping & Text** | [`src/wikipedia_scraping.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/wikipedia_scraping.py)<br>[`src/arabic_aliases.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/arabic_aliases.py)<br>[`tests/test_wikipedia_scraping.py`](file:///c:/Users/ASUS/Desktop/DW-project/tests/test_wikipedia_scraping.py)<br>[`tests/test_arabic_aliases.py`](file:///c:/Users/ASUS/Desktop/DW-project/tests/test_arabic_aliases.py) | Wikipedia HTML scraping, Arabic script normalization, 2,139 alternate name comparison keys. |
+| **Member 4** | **Cleaning & Matching** | [`src/clean.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/clean.py)<br>[`src/city_match.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/city_match.py)<br>[`tests/test_clean.py`](file:///c:/Users/ASUS/Desktop/DW-project/tests/test_clean.py) | Multi-source cleaning, rejection routing (`data/rejected/`), [`reports/cleaning_summary.md`](file:///c:/Users/ASUS/Desktop/DW-project/reports/cleaning_summary.md), [`reports/city_match_review.csv`](file:///c:/Users/ASUS/Desktop/DW-project/reports/city_match_review.csv). |
+| **Member 5** | **Dates & Transform** | [`src/dates.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/dates.py)<br>[`src/transform.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/transform.py)<br>[`src/figures.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/figures.py)<br>[`tests/test_role5.py`](file:///c:/Users/ASUS/Desktop/DW-project/tests/test_role5.py) | IANA timezones, DST intervals, 552-row monthly climate aggregation, 6 figures in [`reports/figures/`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/), [`reports/visualization_notes.md`](file:///c:/Users/ASUS/Desktop/DW-project/reports/visualization_notes.md). |
+| **Member 6** | **Validation & Publishing** | [`pipeline.py`](file:///c:/Users/ASUS/Desktop/DW-project/pipeline.py)<br>[`src/validate.py`](file:///c:/Users/ASUS/Desktop/DW-project/src/validate.py)<br>[`tests/test_role6.py`](file:///c:/Users/ASUS/Desktop/DW-project/tests/test_role6.py) | Master offline orchestrator, canonical published dataset [`data/final/arab_world_cities.csv`](file:///c:/Users/ASUS/Desktop/DW-project/data/final/arab_world_cities.csv), [`data_dictionary.csv`](file:///c:/Users/ASUS/Desktop/DW-project/data_dictionary.csv), [`schedule.md`](file:///c:/Users/ASUS/Desktop/DW-project/schedule.md), [`reports/validation_report.md`](file:///c:/Users/ASUS/Desktop/DW-project/reports/validation_report.md). |
