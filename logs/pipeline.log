@@ -402,3 +402,25 @@
 2026-11-21T15:59:58 UTC INFO ------------------------------------------------------------
 2026-11-21T15:59:58 UTC INFO integrate.py — END  |  final rows: 46  |  output: C:\Users\Omar\Data-Wrangling-Project\data\processed\integrated_cities.csv
 2026-11-21T15:59:58 UTC INFO ============================================================
+2026-11-25T10:19:41 UTC WARNING 1 weather rows have no matched city: ['ghost_XX.json']
+2026-11-25T10:19:41 UTC WARNING Rejected 1 weather rows: unknown_timezone
+2026-11-25T10:19:41 UTC INFO Dates parsed with format %Y-%m-%d: 2 valid, 1 rejected
+2026-11-25T10:19:41 UTC WARNING Rejected 1 weather rows: invalid_date_format
+2026-11-25T10:19:41 UTC WARNING Rejected 1 weather rows: unknown_timezone
+2026-11-25T10:19:41 UTC WARNING Rejected 1 weather rows: outside_date_window
+2026-11-25T10:19:41 UTC INFO Dates parsed with format %Y-%m-%d: 1 valid, 3 rejected
+2026-11-25T10:19:41 UTC INFO Dates parsed with format %Y-%m-%d: 2 valid, 0 rejected
+2026-11-25T10:19:41 UTC INFO Dates parsed with format %Y-%m-%d: 1 valid, 0 rejected
+2026-11-25T10:19:41 UTC INFO Dates parsed with format %Y-%m-%d: 2 valid, 0 rejected
+2026-11-25T10:19:41 UTC WARNING 4 city-months have missing days
+2026-11-25T10:35:50 UTC WARNING 1 weather rows have no matched city: ['ghost_XX.json']
+2026-11-25T10:35:50 UTC WARNING Rejected 1 weather rows: unknown_timezone
+2026-11-25T10:35:50 UTC INFO Dates parsed with format %Y-%m-%d: 2 valid, 1 rejected
+2026-11-25T10:35:50 UTC WARNING Rejected 1 weather rows: invalid_date_format
+2026-11-25T10:35:50 UTC WARNING Rejected 1 weather rows: unknown_timezone
+2026-11-25T10:35:50 UTC WARNING Rejected 1 weather rows: outside_date_window
+2026-11-25T10:35:50 UTC INFO Dates parsed with format %Y-%m-%d: 1 valid, 3 rejected
+2026-11-25T10:35:50 UTC INFO Dates parsed with format %Y-%m-%d: 2 valid, 0 rejected
+2026-11-25T10:35:50 UTC INFO Dates parsed with format %Y-%m-%d: 1 valid, 0 rejected
+2026-11-25T10:35:50 UTC INFO Dates parsed with format %Y-%m-%d: 2 valid, 0 rejected
+2026-11-25T10:35:50 UTC WARNING 4 city-months have missing days

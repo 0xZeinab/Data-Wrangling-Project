@@ -54,8 +54,9 @@ def download_if_missing(path, contact_email):
         staged.write_bytes(page.content)
         extract_cities(staged)  # Keep error pages out of the raw cache.
         try:
-            os.link(staged, path)  # Publish a complete snapshot without replacing one.
-        except FileExistsError:
+            if not path.exists():
+                staged.replace(path)  # Publish a complete snapshot without replacing one.
+        except OSError:
             pass
     finally:
         staged.unlink(missing_ok=True)

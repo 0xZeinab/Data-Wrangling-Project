@@ -1,7 +1,7 @@
 file,source_url,retrieved_at_utc,sha256,rows,notes
-cities15000.zip,https://download.geonames.org/export/dump/cities15000.zip,,df53bb7aade75a0fa2160a98405e5e1d014fe4c6f4b0db1d6078b9fd7b50486b,34248,GeoNames cities15000 raw ZIP archive; 34248 records
-wikipedia_arab_cities.html,https://en.wikipedia.org/wiki/List_of_largest_cities_in_the_Arab_world,,35a475de79f2f5ee6d9609846a1b19411b062ac20d1312b3b2e2125ed46920c0,46,HTML snapshot; extracted cities table contains 46 records
-openmeteo_cairo_2025.json,https://archive-api.open-meteo.com/v1/archive,,e5e1c5df8e50c21fc265dae8ddfb93e3b536b70f5057bd6d7d2b0caba7944900,365,"Open-Meteo historical daily weather data for Cairo, 2025; 365 records"
+cities15000.zip,https://download.geonames.org/export/dump/cities15000.zip,2026-11-21T06:57:27Z,df53bb7aade75a0fa2160a98405e5e1d014fe4c6f4b0db1d6078b9fd7b50486b,34248,GeoNames cities15000 raw ZIP archive; 34248 records
+wikipedia_arab_cities.html,https://en.wikipedia.org/wiki/List_of_largest_cities_in_the_Arab_world,2026-11-21T08:06:13Z,35a475de79f2f5ee6d9609846a1b19411b062ac20d1312b3b2e2125ed46920c0,46,HTML snapshot; extracted cities table contains 46 records
+openmeteo_cairo_2025.json,https://archive-api.open-meteo.com/v1/archive,2026-11-21T08:20:48Z,e5e1c5df8e50c21fc265dae8ddfb93e3b536b70f5057bd6d7d2b0caba7944900,365,"Open-Meteo historical daily weather data for Cairo, 2025; 365 records"
 weather/abu_dhabi_AE.json,https://archive-api.open-meteo.com/v1/archive,2026-11-21T16:02:27Z,157565a9b4bb0127aa6a33d814a3b3147d8183194e952aac00f0809eefa949f3,365,Open-Meteo daily weather 2025 for Abu Dhabi (AE); 365 records
 weather/aden_YE.json,https://archive-api.open-meteo.com/v1/archive,2026-11-21T16:02:27Z,269d2a7168d444802544efd46cb40f520a4de69283c6b094b4705375833e6c80,365,Open-Meteo daily weather 2025 for Aden (YE); 365 records
 weather/agadir_MA.json,https://archive-api.open-meteo.com/v1/archive,2026-11-21T16:02:27Z,66197fd3e69c70cb1cc77855c8f07c2c50d9da6075a90c05d6d2467abc31cc35,365,Open-Meteo daily weather 2025 for Agadir (MA); 365 records
