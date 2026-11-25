@@ -1,6 +1,6 @@
 # Data Validation Report — Arab World Cities Dataset
 
-Generated automatically by `src/validate.py` on 2026-11-25 12:09:18 UTC.
+Generated automatically by `src/validate.py` on 2026-11-25 13:32:41 UTC.
 
 ## 1. Executive Summary
 
@@ -54,9 +54,10 @@ All data validation rules, integrity constraints, and physical plausibility boun
 | **Cleaning (Interim)** | `data/interim/wikipedia_clean.csv` | 46 | 100% preserved Wikipedia cities |
 | **Cleaning (Interim)** | `data/interim/city_matches.csv` | 46 | 46 / 46 cities matched (0 unmatched) |
 | **Cleaning (Interim)** | `data/interim/weather_clean.csv` | 16,790 | 46 cities × 365 daily observations |
-| **Transformation** | `data/processed/weather_dates.csv` | 16,790 | Local to UTC intervals & DST metadata |
-| **Transformation** | `data/processed/monthly_climate.csv` | 552 | 46 cities × 12 local calendar months |
-| **Integration** | `data/processed/integrated_cities.csv` | 46 | Clean 3-way integrated dataset |
+| **Transformation (Interim)** | `data/interim/weather_dates.csv` | 16,790 | Local to UTC intervals & DST metadata |
+| **Transformation (Final)** | `data/final/monthly_climate.csv` | 552 | 46 cities × 12 local calendar months |
+| **Transformation (Final)** | `data/final/city_month_temperature.csv` | 46 | City × month temperature grid |
+| **Integration (Interim)** | `data/interim/integrated_cities.csv` | 46 | Clean 3-way integrated dataset |
 | **Final Publication** | `data/final/arab_world_cities.csv` | **46** | Certified final delivery dataset |
 
 > **Conservation of Records:** Throughout all stages, no cities were dropped silently. Every raw record was accounted for in either interim clean datasets or rejected files with documented reasons.

@@ -142,7 +142,7 @@ def stage_6_dates() -> bool:
     """Stage 6: Dates, Timezones, and DST Windows (Role 5)."""
     import dates
     dates.main()
-    out = ROOT / "data" / "processed" / "weather_dates.csv"
+    out = ROOT / "data" / "interim" / "weather_dates.csv"
     return out.exists() and out.stat().st_size > 0
 
 
@@ -150,7 +150,7 @@ def stage_7_transform() -> bool:
     """Stage 7: Reshaping & Monthly Climate Aggregation (Role 5)."""
     import transform
     transform.main()
-    out = ROOT / "data" / "processed" / "monthly_climate.csv"
+    out = ROOT / "data" / "final" / "monthly_climate.csv"
     return out.exists() and out.stat().st_size > 0
 
 
@@ -220,8 +220,8 @@ def build_stages(allow_download: bool = False) -> list[Stage]:
             role="Role 2 (API & Integration)",
             entry_point=stage_5_weather_and_integration,
             outputs=[
-                "data/processed/weather_processed.csv",
-                "data/processed/integrated_cities.csv",
+                "data/interim/weather_processed.csv",
+                "data/interim/integrated_cities.csv",
                 "reports/integration_report.md",
             ],
         ),
@@ -232,8 +232,8 @@ def build_stages(allow_download: bool = False) -> list[Stage]:
             role="Role 5 (Dates)",
             entry_point=stage_6_dates,
             outputs=[
-                "data/processed/weather_dates.csv",
-                "data/processed/dst_summary.csv",
+                "data/interim/weather_dates.csv",
+                "data/interim/dst_summary.csv",
                 "reports/dst_report.md",
             ],
         ),
@@ -244,9 +244,9 @@ def build_stages(allow_download: bool = False) -> list[Stage]:
             role="Role 5 (Transform)",
             entry_point=stage_7_transform,
             outputs=[
-                "data/processed/monthly_climate.csv",
-                "data/processed/city_month_temperature.csv",
-                "data/processed/city_climate_year.csv",
+                "data/final/monthly_climate.csv",
+                "data/final/city_month_temperature.csv",
+                "data/interim/city_climate_year.csv",
             ],
         ),
         Stage(

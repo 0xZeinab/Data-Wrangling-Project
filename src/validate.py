@@ -24,13 +24,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 FINAL_DIR = ROOT / "data" / "final"
-PROCESSED_DIR = ROOT / "data" / "processed"
 INTERIM_DIR = ROOT / "data" / "interim"
 RAW_DIR = ROOT / "data" / "raw"
 REPORTS_DIR = ROOT / "reports"
 
 FINAL_CSV = FINAL_DIR / "arab_world_cities.csv"
-INTEGRATED_CSV = PROCESSED_DIR / "integrated_cities.csv"
+INTEGRATED_CSV = INTERIM_DIR / "integrated_cities.csv"
 VALIDATION_REPORT = REPORTS_DIR / "validation_report.md"
 
 log = logging.getLogger("validate")
@@ -182,12 +181,16 @@ def get_reconciliation_stats() -> dict:
         fpath = INTERIM_DIR / name
         stats[key] = len(pd.read_csv(fpath)) if fpath.exists() else 0
 
-    # Stage 3 / Processed & Final
-    for name, key in [("integrated_cities.csv", "processed_integrated_cities"),
-                      ("weather_dates.csv", "processed_weather_dates"),
-                      ("monthly_climate.csv", "processed_monthly_climate"),
-                      ("city_month_temperature.csv", "processed_city_month_temp")]:
-        fpath = PROCESSED_DIR / name
+    # Stage 3 / Interim & Final
+    for name, key in [("integrated_cities.csv", "interim_integrated_cities"),
+                      ("weather_dates.csv", "interim_weather_dates"),
+                      ("city_climate_year.csv", "interim_city_climate_year")]:
+        fpath = INTERIM_DIR / name
+        stats[key] = len(pd.read_csv(fpath)) if fpath.exists() else 0
+
+    for name, key in [("monthly_climate.csv", "final_monthly_climate"),
+                      ("city_month_temperature.csv", "final_city_month_temp")]:
+        fpath = FINAL_DIR / name
         stats[key] = len(pd.read_csv(fpath)) if fpath.exists() else 0
 
     final_path = FINAL_DIR / "arab_world_cities.csv"
@@ -247,9 +250,10 @@ All data validation rules, integrity constraints, and physical plausibility boun
 | **Cleaning (Interim)** | `data/interim/wikipedia_clean.csv` | {recon.get('interim_wikipedia_clean', 46)} | 100% preserved Wikipedia cities |
 | **Cleaning (Interim)** | `data/interim/city_matches.csv` | {recon.get('interim_city_matches', 46)} | 46 / 46 cities matched (0 unmatched) |
 | **Cleaning (Interim)** | `data/interim/weather_clean.csv` | {recon.get('interim_weather_clean', 16790):,} | 46 cities × 365 daily observations |
-| **Transformation** | `data/processed/weather_dates.csv` | {recon.get('processed_weather_dates', 16790):,} | Local to UTC intervals & DST metadata |
-| **Transformation** | `data/processed/monthly_climate.csv` | {recon.get('processed_monthly_climate', 552)} | 46 cities × 12 local calendar months |
-| **Integration** | `data/processed/integrated_cities.csv` | {recon.get('processed_integrated_cities', 46)} | Clean 3-way integrated dataset |
+| **Transformation (Interim)** | `data/interim/weather_dates.csv` | {recon.get('interim_weather_dates', 16790):,} | Local to UTC intervals & DST metadata |
+| **Transformation (Final)** | `data/final/monthly_climate.csv` | {recon.get('final_monthly_climate', 552)} | 46 cities × 12 local calendar months |
+| **Transformation (Final)** | `data/final/city_month_temperature.csv` | {recon.get('final_city_month_temp', 46)} | City × month temperature grid |
+| **Integration (Interim)** | `data/interim/integrated_cities.csv` | {recon.get('interim_integrated_cities', 46)} | Clean 3-way integrated dataset |
 | **Final Publication** | `data/final/arab_world_cities.csv` | **{recon.get('final_dataset_rows', 46)}** | Certified final delivery dataset |
 
 > **Conservation of Records:** Throughout all stages, no cities were dropped silently. Every raw record was accounted for in either interim clean datasets or rejected files with documented reasons.

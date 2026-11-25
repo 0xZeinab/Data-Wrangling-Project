@@ -8,7 +8,7 @@ for every city in the Wikipedia Arab cities list, with:
   - Timeouts and retries with exponential back-off
   - Rate limiting (≥1 s between requests)
   - Raw JSON saved untouched in data/raw/weather/
-  - Structured CSV saved in data/processed/weather_processed.csv
+  - Structured CSV saved in data/interim/weather_processed.csv
   - Failed requests logged and recorded
 
 Usage:
@@ -16,7 +16,7 @@ Usage:
 
 Outputs:
     data/raw/weather/<asciiname>_<country_code>.json  — one file per city
-    data/processed/weather_processed.csv              — all cities combined
+    data/interim/weather_processed.csv                — all cities combined
     logs/pipeline.log                                 — UTC-stamped log
 """
 
@@ -40,13 +40,13 @@ from city_match import match_city  # noqa: E402  (shared with integrate.py)
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR        = ROOT / "data" / "raw"
 WEATHER_DIR    = RAW_DIR / "weather"
-PROCESSED_DIR  = ROOT / "data" / "processed"
+INTERIM_DIR    = ROOT / "data" / "interim"
 LOG_DIR        = ROOT / "logs"
 WIKI_CSV       = RAW_DIR / "wikipedia_cities_extracted.csv"
 GEONAMES_ZIP   = RAW_DIR / "cities15000.zip"
-WEATHER_OUT    = PROCESSED_DIR / "weather_processed.csv"
+WEATHER_OUT    = INTERIM_DIR / "weather_processed.csv"
 
-for d in [WEATHER_DIR, PROCESSED_DIR, LOG_DIR]:
+for d in [WEATHER_DIR, INTERIM_DIR, LOG_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
 # ── Logging ────────────────────────────────────────────────────────────────────
@@ -355,7 +355,7 @@ def main():
         log.error("No weather data collected — weather_processed.csv not written")
 
     # ── Save city match metadata (for integrate.py) ────────────────────────────
-    meta_path = PROCESSED_DIR / "weather_city_meta.csv"
+    meta_path = INTERIM_DIR / "weather_city_meta.csv"
     pd.DataFrame(matched_meta).to_csv(meta_path, index=False, encoding="utf-8")
     log.info("Saved weather_city_meta.csv: %d cities", len(matched_meta))
 

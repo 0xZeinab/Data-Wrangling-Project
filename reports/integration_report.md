@@ -70,7 +70,7 @@ Population rule: use Wikipedia figure where available; fall back to GeoNames.
 | Cities with weather data | 46 |
 | Cities with elevation data | 46 |
 
-Output: `data/processed/integrated_cities.csv`
+Output: `data/interim/integrated_cities.csv`
 
 ---
 

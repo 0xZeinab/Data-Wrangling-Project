@@ -32,8 +32,8 @@ Inputs (Role 4 cleaning outputs, config: inputs.*):
           data/interim/geonames_clean.csv   IANA time zone and coordinates
           data/interim/wikipedia_clean.csv  country name
           data/raw/weather/*.json (read only, for the API offset)
-Outputs:  data/processed/weather_dates.csv
-          data/processed/dst_summary.csv
+Outputs:  data/interim/weather_dates.csv
+          data/interim/dst_summary.csv
           data/rejected/weather_rejected_dates.csv
           reports/dst_report.md
 """

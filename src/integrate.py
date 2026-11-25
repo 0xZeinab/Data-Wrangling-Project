@@ -10,14 +10,14 @@ Performs all three merges between the three sources:
   Merge 3: Produces the final integrated_cities.csv
 
 Outputs:
-  data/processed/integrated_cities.csv   — one row per city
+  data/interim/integrated_cities.csv     — one row per city
   reports/integration_report.md          — merge stats, cardinality, unmatched
   logs/pipeline.log                      — UTC-stamped log entries
 
 Usage:
     python src/integrate.py
-    (Run AFTER api_weather.py has populated data/processed/weather_city_meta.csv
-     and data/processed/weather_processed.csv)
+    (Run AFTER api_weather.py has populated data/interim/weather_city_meta.csv
+     and data/interim/weather_processed.csv)
 """
 
 import logging
@@ -36,7 +36,6 @@ from city_match import match_city  # noqa: E402  (shared with api_weather.py)
 ROOT         = Path(__file__).resolve().parents[1]
 RAW_DIR      = ROOT / "data" / "raw"
 INTERIM_DIR  = ROOT / "data" / "interim"
-PROCESSED    = ROOT / "data" / "processed"
 REPORTS      = ROOT / "reports"
 LOG_DIR      = ROOT / "logs"
 
@@ -46,13 +45,13 @@ WIKI_CLEAN   = INTERIM_DIR / "wikipedia_clean.csv"
 GEONAMES_CLEAN = INTERIM_DIR / "geonames_clean.csv"
 CITY_MATCHES   = INTERIM_DIR / "city_matches.csv"
 
-WEATHER_CSV  = PROCESSED / "weather_processed.csv"
-META_CSV     = PROCESSED / "weather_city_meta.csv"
+WEATHER_CSV  = INTERIM_DIR / "weather_processed.csv"
+META_CSV     = INTERIM_DIR / "weather_city_meta.csv"
 
-INTEGRATED_OUT      = PROCESSED / "integrated_cities.csv"
+INTEGRATED_OUT      = INTERIM_DIR / "integrated_cities.csv"
 INTEGRATION_REPORT  = REPORTS   / "integration_report.md"
 
-for d in [PROCESSED, REPORTS, LOG_DIR]:
+for d in [INTERIM_DIR, REPORTS, LOG_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
 # ── Logging ────────────────────────────────────────────────────────────────────
@@ -507,7 +506,7 @@ Population rule: use Wikipedia figure where available; fall back to GeoNames.
 | Cities with weather data | {s3['with_weather']:,} |
 | Cities with elevation data | {s3['with_elevation']:,} |
 
-Output: `data/processed/integrated_cities.csv`
+Output: `data/interim/integrated_cities.csv`
 
 ---
 

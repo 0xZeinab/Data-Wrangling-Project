@@ -81,7 +81,6 @@ paths:
   raw:              data/raw
   weather_raw:      data/raw/weather
   interim:          data/interim
-  processed:        data/processed
   rejected:         data/rejected
   final:            data/final
   reports:          reports
@@ -100,19 +99,19 @@ sources:
 
 # ── Output files ───────────────────────────────────────────────────────────────
 outputs:
-  weather_processed:   data/processed/weather_processed.csv
-  weather_meta:        data/processed/weather_city_meta.csv
-  integrated_cities:   data/processed/integrated_cities.csv
+  weather_processed:   data/interim/weather_processed.csv
+  weather_meta:        data/interim/weather_city_meta.csv
+  integrated_cities:   data/interim/integrated_cities.csv
   integration_report:  reports/integration_report.md
   pipeline_log:        logs/pipeline.log
   # Role 5: dates, transformation, figures
-  weather_dates:          data/processed/weather_dates.csv
+  weather_dates:          data/interim/weather_dates.csv
   rejected_dates:         data/rejected/weather_rejected_dates.csv
-  dst_summary:            data/processed/dst_summary.csv
+  dst_summary:            data/interim/dst_summary.csv
   dst_report:             reports/dst_report.md
-  monthly_climate:        data/processed/monthly_climate.csv
-  city_month_temperature: data/processed/city_month_temperature.csv
-  city_climate_year:      data/processed/city_climate_year.csv
+  monthly_climate:        data/final/monthly_climate.csv
+  city_month_temperature: data/final/city_month_temperature.csv
+  city_climate_year:      data/interim/city_climate_year.csv
   visualization_notes:    reports/visualization_notes.md
 
 # ── Inputs from other stages ──────────────────────────────────────────────────
