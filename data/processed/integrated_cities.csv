@@ -1,47 +1,47 @@
 geonameid,wiki_city,geo_name,geo_asciiname,wiki_country,country_code,latitude,longitude,elevation,dem,timezone,population,wiki_population,geo_population,wiki_rank,founding_date,feature_code,admin1_code,annual_temp_mean,annual_temp_max,annual_temp_min,annual_precip_total,weather_records,weather_file,match_score,match_type
-360630,Cairo,Cairo,Cairo,Egypt,EG,30.06263,31.24967,,23.0,Africa/Cairo,23200000,23200000,9606916,1,968 CE[4],PPLC,11,24.04,43.9,7.0,8.8,365,cairo_EG.json,100,exact
-98182,Baghdad,Baghdad,Baghdad,Iraq,IQ,33.34058,44.40088,,41.0,Asia/Baghdad,8000000,8000000,7216000,2,762 CE[5],PPLC,07,26.52,51.1,1.5,136.7,365,baghdad_IQ.json,100,exact
-108410,Riyadh,Riyadh,Riyadh,Saudi Arabia,SA,24.68773,46.72185,,612.0,Asia/Riyadh,7900000,7900000,4205961,3,1746 CE[6],PPLC,10,28.07,46.2,5.5,73.9,365,riyadh_SA.json,100,exact
-379252,Khartoum,Khartoum,Khartoum,Sudan,SD,15.55177,32.53241,,381.0,Africa/Khartoum,7400000,7400000,1974647,4,1824 CE[7],PPLC,29,30.9,45.4,13.4,77.3,365,khartoum_SD.json,100,exact
-292223,Dubai,Dubai,Dubai,United Arab Emirates,AE,25.07725,55.30927,,24.0,Asia/Dubai,6650000,6650000,3790000,5,1833 CE[8],PPLA,03,28.36,47.9,10.2,53.2,365,dubai_AE.json,100,exact
-361058,Alexandria,Alexandria,Alexandria,Egypt,EG,31.20176,29.91582,,9.0,Africa/Cairo,6350000,6350000,5263542,6,332 BCE[9],PPLA,06,21.49,38.1,5.7,76.3,365,alexandria_EG.json,100,exact
-250441,Amman,Amman,Amman,Jordan,JO,31.95522,35.94503,,757.0,Asia/Amman,6300000,6300000,1275857,7,7250 BCE[10][11],PPLC,16,19.28,42.7,-2.4,130.3,365,amman_JO.json,100,exact
-285787,Kuwait City,Kuwait City,Kuwait City,Kuwait,KW,29.367,47.97429,,11.0,Asia/Kuwait,4825000,4825000,60064,8,1613 CE[12],PPLC,02,27.86,48.8,7.5,141.7,365,kuwait_city_KW.json,100,exact
-2553604,Casablanca,Casablanca,Casablanca,Morocco,MA,33.58831,-7.61138,,27.0,Africa/Casablanca,4500000,4500000,3665954,9,7th century[13],PPLA,06,18.88,40.9,4.5,536.8,365,casablanca_MA.json,100,exact
-2507480,Algiers,Algiers,Algiers,Algeria,DZ,36.73225,3.08746,,113.0,Africa/Algiers,4400000,4400000,2364230,10,944 CE[14],PPLC,01,19.4,41.2,3.1,505.4,365,algiers_DZ.json,100,exact
-170654,Damascus,Damascus,Damascus,Syria,SY,33.5102,36.29128,,701.0,Asia/Damascus,4050000,4050000,1569394,11,"~8,000–10,000 BCE[15]",PPLC,13,20.31,44.2,-2.4,77.8,365,damascus_SY.json,100,exact
-105343,Jeddah,Jeddah,Jeddah,Saudi Arabia,SA,21.49012,39.18624,,7.0,Asia/Riyadh,4000000,4000000,4697000,12,522 BCE[16],PPL,14,29.2,43.5,16.4,130.9,365,jeddah_SA.json,100,exact
-71137,Sanaa,Sanaa,Sanaa,Yemen,YE,15.35452,44.20646,,2253.0,Asia/Aden,3400000,3400000,1937451,13,~500 BCE (possibly earlier)[17],PPLC,26,18.77,31.4,3.5,168.6,365,sanaa_YE.json,100,exact
-110336,Dammam,Dammam,Dammam,Saudi Arabia,SA,26.43442,50.10326,,10.0,Asia/Riyadh,3000000,3000000,1252523,14,1923,PPLA,06,27.89,48.4,7.0,149.0,365,dammam_SA.json,100,exact
-2464470,Tunis,Tunis,Tunis,Tunisia,TN,36.81897,10.16579,,23.0,Africa/Tunis,2775000,2775000,693210,15,814 BCE[18],PPLC,36,19.85,46.3,4.7,425.3,365,tunis_TN.json,100,exact
-104515,Mecca,Makkah,Makkah,Saudi Arabia,SA,21.42664,39.82563,,333.0,Asia/Riyadh,2775000,2775000,1578722,16,2nd century CE[19],PPLA,14,29.91,46.0,14.3,143.4,365,mecca_SA.json,100,alias
-290030,Doha,Doha,Doha,Qatar,QA,25.28545,51.53096,,11.0,Asia/Qatar,2700000,2700000,344939,17,1823 CE[20],PPLC,01,28.56,48.3,11.1,110.4,365,doha_QA.json,100,exact
-53654,Mogadishu,Mogadishu,Mogadishu,Somalia,SO,2.03711,45.34375,,12.0,Africa/Mogadishu,2325000,2325000,2587183,18,10th Century[21],PPLC,02,26.8,34.1,21.8,519.7,365,mogadishu_SO.json,100,exact
-2538475,Rabat,Rabat,Rabat,Morocco,MA,34.01325,-6.83255,,46.0,Africa/Casablanca,2150000,2150000,1655753,19,10th century[22],PPLC,04,18.8,39.2,5.1,718.4,365,rabat_MA.json,100,exact
-170063,Aleppo,Aleppo,Aleppo,Syria,SY,36.20124,37.16117,,401.0,Asia/Damascus,2025000,2025000,2098210,20,"~5,000 BCE[23]",PPLA,09,19.77,44.3,-4.0,153.5,365,aleppo_SY.json,100,exact
-281133,Gaza City,Gaza,Gaza,Palestine,PS,31.50161,34.46672,,38.0,Asia/Gaza,1990000,1990000,410000,21,15th century BC,PPLA,GZ,21.54,38.7,3.2,294.6,365,gaza_city_PS.json,100,alias
-276781,Beirut,Beirut,Beirut,Lebanon,LB,33.89332,35.50157,,40.0,Asia/Beirut,1970000,1970000,1916100,22,~3000 BCE (outer estimate)[24],PPLC,04,21.61,37.4,3.2,523.0,365,beirut_LB.json,100,exact
-292968,Abu Dhabi,Abu Dhabi,Abu Dhabi,United Arab Emirates,AE,24.45118,54.39696,,6.0,Asia/Dubai,1960000,1960000,1807000,23,1761 CE[25],PPLC,01,28.74,46.8,13.7,24.6,365,abu_dhabi_AE.json,100,exact
-2210247,Tripoli,Tripoli,Tripoli,Libya,LY,32.88743,13.18733,,15.0,Africa/Tripoli,1930000,1930000,1302947,24,7th century BC,PPLC,77,22.11,42.2,6.7,186.5,365,tripoli_LY.json,100,exact
-99532,Basra,Basrah,Basrah,Iraq,IQ,30.50852,47.7804,,4.0,Asia/Baghdad,1750000,1750000,1326564,25,636 AD,PPLA,02,28.19,50.7,4.1,103.1,365,basra_IQ.json,100,alternate_name
-287286,Muscat,Muscat,Muscat,Oman,OM,23.58413,58.40778,,14.0,Asia/Muscat,1700000,1700000,797000,26,550 BCE,PPLC,06,29.12,46.6,14.3,19.0,365,muscat_OM.json,100,exact
-2485926,Oran,Oran,Oran,Algeria,DZ,35.69906,-0.63588,,118.0,Africa/Algiers,1670000,1670000,803329,27,AD 944,PPLA,09,19.56,40.1,3.8,280.4,365,oran_DZ.json,100,exact
-290340,Manama,Manama,Manama,Bahrain,BH,26.22787,50.58565,,12.0,Asia/Bahrain,1580000,1580000,147074,28,1345 or earlier,PPLC,16,27.67,44.7,10.7,89.1,365,manama_BH.json,100,exact
-99072,Mosul,Mosul,Mosul,Iraq,IQ,36.335,43.11889,,228.0,Asia/Baghdad,1580000,1580000,1683000,29,~700 BCE,PPLA,15,22.75,49.7,-3.0,233.5,365,mosul_IQ.json,100,exact
-109223,Medina,Madinah,Madinah,Saudi Arabia,SA,24.46861,39.61417,,603.0,Asia/Riyadh,1560000,1560000,1300000,30,9th century BC,PPLA,05,28.35,48.2,5.5,60.1,365,medina_SA.json,100,alternate_name
-2377450,Nouakchott,Nouakchott,Nouakchott,Mauritania,MR,18.08581,-15.9785,,10.0,Africa/Nouakchott,1550000,1550000,1184530,31,1903[26],PPLC,,25.89,44.3,12.1,127.5,365,nouakchott_MR.json,100,exact
-2530335,Tangier,Tangier,Tangier,Morocco,MA,35.76727,-5.79975,,20.0,Africa/Casablanca,1460000,1460000,1035141,32,10th century BCE[27][28],PPLA,01,18.75,41.4,3.8,907.1,365,tangier_MA.json,100,exact
-57289,Hargeisa,Hargeysa,Hargeysa,Somalia,SO,9.56,44.065,,1261.0,Africa/Mogadishu,1401000,1401000,477876,33,1860[29][30][31],PPLA,20,22.24,35.9,9.1,184.2,365,hargeisa_SO.json,100,alternate_name
-2548885,Fez,Fes,Fes,Morocco,MA,34.03313,-5.00028,,406.0,Africa/Casablanca,1330000,1330000,1191905,34,789,PPLA,03,19.65,43.8,1.1,616.7,365,fez_MA.json,100,alternate_name
-2561668,Agadir,Agadir,Agadir,Morocco,MA,30.42018,-9.59815,,31.0,Africa/Casablanca,1300000,1300000,698310,35,12th century,PPLA,09,19.26,44.3,7.2,209.2,365,agadir_MA.json,100,exact
-70225,Taiz,Taiz,Taiz,Yemen,YE,13.57952,44.02091,1400.0,1316.0,Asia/Aden,1276000,1276000,940600,36,first half of the 12th century CE[32],PPLA,25,23.34,38.6,11.4,350.3,365,taiz_YE.json,100,exact
-95446,Erbil,Erbil,Erbil,Iraq,IQ,36.19117,44.00943,,429.0,Asia/Baghdad,1240000,1240000,1612700,37,~2300 BCE,PPLA,11,22.34,48.7,-3.8,293.3,365,erbil_IQ.json,100,exact
-2464915,Sousse,Sousse,Sousse,Tunisia,TN,35.82539,10.63699,,24.0,Africa/Tunis,1200000,1200000,221715,38,800–909[33],PPLA,23,20.44,46.1,5.0,354.6,365,sousse_TN.json,100,exact
-94787,Kirkuk,Kirkuk,Kirkuk,Iraq,IQ,35.46806,44.39222,,346.0,Asia/Baghdad,1190000,1190000,1031000,39,2335 BC[34],PPLA,13,23.82,49.3,-2.5,372.3,365,kirkuk_IQ.json,100,exact
-2542997,Marrakesh,Marrakesh,Marrakesh,Morocco,MA,31.63416,-7.99994,,457.0,Africa/Casablanca,1150000,1150000,995871,40,1070,PPLA,07,21.61,45.7,2.7,310.0,365,marrakesh_MA.json,100,exact
-248946,Irbid,Irbid,Irbid,Jordan,JO,32.55556,35.85,,570.0,Asia/Amman,1090000,1090000,569068,41,"~3,200 BCE (possibly earlier)",PPLA,18,19.95,44.0,-1.8,159.2,365,irbid_JO.json,100,exact
-109571,Hofuf,Al Hufūf,Al Hufuf,Saudi Arabia,SA,25.36467,49.58764,,159.0,Asia/Riyadh,1070000,1070000,293179,42,1871[35],PPL,06,28.13,48.6,5.4,99.6,365,hofuf_SA.json,100,alternate_name
-98860,Najaf,Najaf,Najaf,Iraq,IQ,32.02594,44.34625,,41.0,Asia/Baghdad,1070000,1070000,482576,43,791 AD[36],PPLA,17,25.72,49.2,0.3,118.8,365,najaf_IQ.json,100,exact
-292913,Al Ain,Al Ain City,Al Ain City,United Arab Emirates,AE,24.19167,55.76056,,275.0,Asia/Dubai,1060000,1060000,846747,44,985 CE[37],PPL,01,29.2,47.8,8.5,27.3,365,al_ain_AE.json,100,alias
-105072,Khamis Mushait,Khamis Mushait,Khamis Mushait,Saudi Arabia,SA,18.3,42.73333,,1998.0,Asia/Riyadh,1050000,1050000,387553,45,1760s[38][39],PPL,11,19.83,34.9,3.1,88.9,365,khamis_mushait_SA.json,100,exact
-415189,Aden,Aden,Aden,Yemen,YE,12.77957,45.03852,,7.0,Asia/Aden,1021000,1021000,1079670,46,8th century BC[40],PPLA,02,28.58,40.4,19.1,66.0,365,aden_YE.json,100,exact
+360630,Cairo,Cairo,Cairo,Egypt,EG,30.06263,31.24967,23.0,23.0,Africa/Cairo,23200000,23200000,9606916,1,968 CE,PPLC,11,24.04,43.9,7.0,8.8,365,cairo_EG.json,100,exact
+98182,Baghdad,Baghdad,Baghdad,Iraq,IQ,33.34058,44.40088,41.0,41.0,Asia/Baghdad,8000000,8000000,7216000,2,762 CE,PPLC,07,26.52,51.1,1.5,136.7,365,baghdad_IQ.json,100,exact
+108410,Riyadh,Riyadh,Riyadh,Saudi Arabia,SA,24.68773,46.72185,612.0,612.0,Asia/Riyadh,7900000,7900000,4205961,3,1746 CE,PPLC,10,28.07,46.2,5.5,73.9,365,riyadh_SA.json,100,exact
+379252,Khartoum,Khartoum,Khartoum,Sudan,SD,15.55177,32.53241,381.0,381.0,Africa/Khartoum,7400000,7400000,1974647,4,1824 CE,PPLC,29,30.9,45.4,13.4,77.3,365,khartoum_SD.json,100,exact
+292223,Dubai,Dubai,Dubai,United Arab Emirates,AE,25.07725,55.30927,24.0,24.0,Asia/Dubai,6650000,6650000,3790000,5,1833 CE,PPLA,03,28.36,47.9,10.2,53.2,365,dubai_AE.json,100,exact
+361058,Alexandria,Alexandria,Alexandria,Egypt,EG,31.20176,29.91582,9.0,9.0,Africa/Cairo,6350000,6350000,5263542,6,332 BCE,PPLA,06,21.49,38.1,5.7,76.3,365,alexandria_EG.json,100,exact
+250441,Amman,Amman,Amman,Jordan,JO,31.95522,35.94503,757.0,757.0,Asia/Amman,6300000,6300000,1275857,7,7250 BCE,PPLC,16,19.28,42.7,-2.4,130.3,365,amman_JO.json,100,exact
+285787,Kuwait City,Kuwait City,Kuwait City,Kuwait,KW,29.367,47.97429,11.0,11.0,Asia/Kuwait,4825000,4825000,60064,8,1613 CE,PPLC,02,27.86,48.8,7.5,141.7,365,kuwait_city_KW.json,100,exact
+2553604,Casablanca,Casablanca,Casablanca,Morocco,MA,33.58831,-7.61138,27.0,27.0,Africa/Casablanca,4500000,4500000,3665954,9,7th century,PPLA,06,18.88,40.9,4.5,536.8,365,casablanca_MA.json,100,exact
+2507480,Algiers,Algiers,Algiers,Algeria,DZ,36.73225,3.08746,113.0,113.0,Africa/Algiers,4400000,4400000,2364230,10,944 CE,PPLC,01,19.4,41.2,3.1,505.4,365,algiers_DZ.json,100,exact
+170654,Damascus,Damascus,Damascus,Syria,SY,33.5102,36.29128,701.0,701.0,Asia/Damascus,4050000,4050000,1569394,11,"~8,000–10,000 BCE",PPLC,13,20.31,44.2,-2.4,77.8,365,damascus_SY.json,100,exact
+105343,Jeddah,Jeddah,Jeddah,Saudi Arabia,SA,21.49012,39.18624,7.0,7.0,Asia/Riyadh,4000000,4000000,4697000,12,522 BCE,PPL,14,29.2,43.5,16.4,130.9,365,jeddah_SA.json,100,exact
+71137,Sanaa,Sanaa,Sanaa,Yemen,YE,15.35452,44.20646,2253.0,2253.0,Asia/Aden,3400000,3400000,1937451,13,~500 BCE (possibly earlier),PPLC,26,18.77,31.4,3.5,168.6,365,sanaa_YE.json,100,exact
+110336,Dammam,Dammam,Dammam,Saudi Arabia,SA,26.43442,50.10326,10.0,10.0,Asia/Riyadh,3000000,3000000,1252523,14,1923,PPLA,06,27.89,48.4,7.0,149.0,365,dammam_SA.json,100,exact
+2464470,Tunis,Tunis,Tunis,Tunisia,TN,36.81897,10.16579,23.0,23.0,Africa/Tunis,2775000,2775000,693210,15,814 BCE,PPLC,36,19.85,46.3,4.7,425.3,365,tunis_TN.json,100,exact
+104515,Mecca,Makkah,Makkah,Saudi Arabia,SA,21.42664,39.82563,333.0,333.0,Asia/Riyadh,2775000,2775000,1578722,16,2nd century CE,PPLA,14,29.91,46.0,14.3,143.4,365,mecca_SA.json,100,alias
+290030,Doha,Doha,Doha,Qatar,QA,25.28545,51.53096,11.0,11.0,Asia/Qatar,2700000,2700000,344939,17,1823 CE,PPLC,01,28.56,48.3,11.1,110.4,365,doha_QA.json,100,exact
+53654,Mogadishu,Mogadishu,Mogadishu,Somalia,SO,2.03711,45.34375,12.0,12.0,Africa/Mogadishu,2325000,2325000,2587183,18,10th Century,PPLC,02,26.8,34.1,21.8,519.7,365,mogadishu_SO.json,100,exact
+2538475,Rabat,Rabat,Rabat,Morocco,MA,34.01325,-6.83255,46.0,46.0,Africa/Casablanca,2150000,2150000,1655753,19,10th century,PPLC,04,18.8,39.2,5.1,718.4,365,rabat_MA.json,100,exact
+170063,Aleppo,Aleppo,Aleppo,Syria,SY,36.20124,37.16117,401.0,401.0,Asia/Damascus,2025000,2025000,2098210,20,"~5,000 BCE",PPLA,09,19.77,44.3,-4.0,153.5,365,aleppo_SY.json,100,exact
+281133,Gaza City,Gaza,Gaza,Palestine,PS,31.50161,34.46672,38.0,38.0,Asia/Gaza,1990000,1990000,410000,21,15th century BC,PPLA,GZ,21.54,38.7,3.2,294.6,365,gaza_city_PS.json,100,alias
+276781,Beirut,Beirut,Beirut,Lebanon,LB,33.89332,35.50157,40.0,40.0,Asia/Beirut,1970000,1970000,1916100,22,~3000 BCE (outer estimate),PPLC,04,21.61,37.4,3.2,523.0,365,beirut_LB.json,100,exact
+292968,Abu Dhabi,Abu Dhabi,Abu Dhabi,United Arab Emirates,AE,24.45118,54.39696,6.0,6.0,Asia/Dubai,1960000,1960000,1807000,23,1761 CE,PPLC,01,28.74,46.8,13.7,24.6,365,abu_dhabi_AE.json,100,exact
+2210247,Tripoli,Tripoli,Tripoli,Libya,LY,32.88743,13.18733,15.0,15.0,Africa/Tripoli,1930000,1930000,1302947,24,7th century BC,PPLC,77,22.11,42.2,6.7,186.5,365,tripoli_LY.json,100,exact
+99532,Basra,Basrah,Basrah,Iraq,IQ,30.50852,47.7804,4.0,4.0,Asia/Baghdad,1750000,1750000,1326564,25,636 AD,PPLA,02,28.19,50.7,4.1,103.1,365,basra_IQ.json,100,alternate_name
+287286,Muscat,Muscat,Muscat,Oman,OM,23.58413,58.40778,14.0,14.0,Asia/Muscat,1700000,1700000,797000,26,550 BCE,PPLC,06,29.12,46.6,14.3,19.0,365,muscat_OM.json,100,exact
+2485926,Oran,Oran,Oran,Algeria,DZ,35.69906,-0.63588,118.0,118.0,Africa/Algiers,1670000,1670000,803329,27,AD 944,PPLA,09,19.56,40.1,3.8,280.4,365,oran_DZ.json,100,exact
+290340,Manama,Manama,Manama,Bahrain,BH,26.22787,50.58565,12.0,12.0,Asia/Bahrain,1580000,1580000,147074,28,1345 or earlier,PPLC,16,27.67,44.7,10.7,89.1,365,manama_BH.json,100,exact
+99072,Mosul,Mosul,Mosul,Iraq,IQ,36.335,43.11889,228.0,228.0,Asia/Baghdad,1580000,1580000,1683000,29,~700 BCE,PPLA,15,22.75,49.7,-3.0,233.5,365,mosul_IQ.json,100,exact
+109223,Medina,Madinah,Madinah,Saudi Arabia,SA,24.46861,39.61417,603.0,603.0,Asia/Riyadh,1560000,1560000,1300000,30,9th century BC,PPLA,05,28.35,48.2,5.5,60.1,365,medina_SA.json,100,alternate_name
+2377450,Nouakchott,Nouakchott,Nouakchott,Mauritania,MR,18.08581,-15.9785,10.0,10.0,Africa/Nouakchott,1550000,1550000,1184530,31,1903,PPLC,,25.89,44.3,12.1,127.5,365,nouakchott_MR.json,100,exact
+2530335,Tangier,Tangier,Tangier,Morocco,MA,35.76727,-5.79975,20.0,20.0,Africa/Casablanca,1460000,1460000,1035141,32,10th century BCE,PPLA,01,18.75,41.4,3.8,907.1,365,tangier_MA.json,100,exact
+57289,Hargeisa,Hargeysa,Hargeysa,Somalia,SO,9.56,44.065,1261.0,1261.0,Africa/Mogadishu,1401000,1401000,477876,33,1860,PPLA,20,22.24,35.9,9.1,184.2,365,hargeisa_SO.json,100,alternate_name
+2548885,Fez,Fes,Fes,Morocco,MA,34.03313,-5.00028,406.0,406.0,Africa/Casablanca,1330000,1330000,1191905,34,789,PPLA,03,19.65,43.8,1.1,616.7,365,fez_MA.json,100,alternate_name
+2561668,Agadir,Agadir,Agadir,Morocco,MA,30.42018,-9.59815,31.0,31.0,Africa/Casablanca,1300000,1300000,698310,35,12th century,PPLA,09,19.26,44.3,7.2,209.2,365,agadir_MA.json,100,exact
+70225,Taiz,Taiz,Taiz,Yemen,YE,13.57952,44.02091,1400.0,1316.0,Asia/Aden,1276000,1276000,940600,36,first half of the 12th century CE,PPLA,25,23.34,38.6,11.4,350.3,365,taiz_YE.json,100,exact
+95446,Erbil,Erbil,Erbil,Iraq,IQ,36.19117,44.00943,429.0,429.0,Asia/Baghdad,1240000,1240000,1612700,37,~2300 BCE,PPLA,11,22.34,48.7,-3.8,293.3,365,erbil_IQ.json,100,exact
+2464915,Sousse,Sousse,Sousse,Tunisia,TN,35.82539,10.63699,24.0,24.0,Africa/Tunis,1200000,1200000,221715,38,800–909,PPLA,23,20.44,46.1,5.0,354.6,365,sousse_TN.json,100,exact
+94787,Kirkuk,Kirkuk,Kirkuk,Iraq,IQ,35.46806,44.39222,346.0,346.0,Asia/Baghdad,1190000,1190000,1031000,39,2335 BC,PPLA,13,23.82,49.3,-2.5,372.3,365,kirkuk_IQ.json,100,exact
+2542997,Marrakesh,Marrakesh,Marrakesh,Morocco,MA,31.63416,-7.99994,457.0,457.0,Africa/Casablanca,1150000,1150000,995871,40,1070,PPLA,07,21.61,45.7,2.7,310.0,365,marrakesh_MA.json,100,exact
+248946,Irbid,Irbid,Irbid,Jordan,JO,32.55556,35.85,570.0,570.0,Asia/Amman,1090000,1090000,569068,41,"~3,200 BCE (possibly earlier)",PPLA,18,19.95,44.0,-1.8,159.2,365,irbid_JO.json,100,exact
+109571,Hofuf,Al Hufūf,Al Hufuf,Saudi Arabia,SA,25.36467,49.58764,159.0,159.0,Asia/Riyadh,1070000,1070000,293179,42,1871,PPL,06,28.13,48.6,5.4,99.6,365,hofuf_SA.json,100,alternate_name
+98860,Najaf,Najaf,Najaf,Iraq,IQ,32.02594,44.34625,41.0,41.0,Asia/Baghdad,1070000,1070000,482576,43,791 AD,PPLA,17,25.72,49.2,0.3,118.8,365,najaf_IQ.json,100,exact
+292913,Al Ain,Al Ain City,Al Ain City,United Arab Emirates,AE,24.19167,55.76056,275.0,275.0,Asia/Dubai,1060000,1060000,846747,44,985 CE,PPL,01,29.2,47.8,8.5,27.3,365,al_ain_AE.json,100,alias
+105072,Khamis Mushait,Khamis Mushait,Khamis Mushait,Saudi Arabia,SA,18.3,42.73333,1998.0,1998.0,Asia/Riyadh,1050000,1050000,387553,45,1760s,PPL,11,19.83,34.9,3.1,88.9,365,khamis_mushait_SA.json,100,exact
+415189,Aden,Aden,Aden,Yemen,YE,12.77957,45.03852,7.0,7.0,Asia/Aden,1021000,1021000,1079670,46,8th century BC,PPLA,02,28.58,40.4,19.1,66.0,365,aden_YE.json,100,exact

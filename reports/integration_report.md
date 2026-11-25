@@ -10,8 +10,8 @@ Three sources were merged to build the final Arab World Cities dataset:
 
 | Source | Role | Rows in |
 |---|---|---:|
-| GeoNames cities15000 | Primary geographic base | 1,618 (Arab subset) |
-| Wikipedia (largest Arab cities) | City list + population | 46 |
+| GeoNames cities15000 (cleaned interim) | Primary geographic base | 1,538 (Arab subset) |
+| Wikipedia largest Arab cities (cleaned interim) | City list + population | 46 |
 | Open-Meteo weather API | Annual climate summary | 46 cities |
 
 ---
@@ -26,7 +26,7 @@ identifiers to each Wikipedia city entry.
 | Join key | `asciiname` + `country_code` (within-country fuzzy match) |
 | Algorithm | rapidfuzz `token_sort_ratio`, threshold = 80 |
 | Cardinality | many-to-one (GeoNames) : one-to-one (Wikipedia) |
-| GeoNames rows in | 1,618 |
+| GeoNames rows in | 1,538 |
 | Wikipedia rows in | 46 |
 | Matched | 46 |
 | Unmatched Wikipedia cities | 0 |
@@ -68,7 +68,7 @@ Population rule: use Wikipedia figure where available; fall back to GeoNames.
 | Columns | 26 |
 | Cities with GeoNames match | 46 |
 | Cities with weather data | 46 |
-| Cities with elevation data | 1 |
+| Cities with elevation data | 46 |
 
 Output: `data/processed/integrated_cities.csv`
 

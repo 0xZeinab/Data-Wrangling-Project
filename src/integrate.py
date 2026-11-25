@@ -35,12 +35,17 @@ from city_match import match_city  # noqa: E402  (shared with api_weather.py)
 # ── Paths ──────────────────────────────────────────────────────────────────────
 ROOT         = Path(__file__).resolve().parents[1]
 RAW_DIR      = ROOT / "data" / "raw"
+INTERIM_DIR  = ROOT / "data" / "interim"
 PROCESSED    = ROOT / "data" / "processed"
 REPORTS      = ROOT / "reports"
 LOG_DIR      = ROOT / "logs"
 
-WIKI_CSV     = RAW_DIR / "wikipedia_cities_extracted.csv"
+WIKI_RAW     = RAW_DIR / "wikipedia_cities_extracted.csv"
 GEONAMES_ZIP = RAW_DIR / "cities15000.zip"
+WIKI_CLEAN   = INTERIM_DIR / "wikipedia_clean.csv"
+GEONAMES_CLEAN = INTERIM_DIR / "geonames_clean.csv"
+CITY_MATCHES   = INTERIM_DIR / "city_matches.csv"
+
 WEATHER_CSV  = PROCESSED / "weather_processed.csv"
 META_CSV     = PROCESSED / "weather_city_meta.csv"
 
@@ -111,7 +116,17 @@ def clean_population(val) -> int | None:
 
 # ── Load GeoNames ──────────────────────────────────────────────────────────────
 def load_geonames() -> pd.DataFrame:
-    log.info("Loading GeoNames ZIP …")
+    # Prefer cleaned interim data from Stage 3 (clean.py)
+    if GEONAMES_CLEAN.exists():
+        log.info("Loading cleaned GeoNames dataset from %s …", GEONAMES_CLEAN)
+        df = pd.read_csv(GEONAMES_CLEAN, low_memory=False)
+        for col in ["latitude", "longitude", "population", "elevation", "dem"]:
+            if col in df.columns:
+                df[col] = pd.to_numeric(df[col], errors="coerce")
+        log.info("GeoNames cleaned Arab subset loaded: %d rows", len(df))
+        return df
+
+    log.info("Loading GeoNames ZIP from %s …", GEONAMES_ZIP)
     with zipfile.ZipFile(GEONAMES_ZIP) as zf:
         with zf.open("cities15000.txt") as f:
             df = pd.read_csv(f, sep="\t", header=None,
@@ -131,8 +146,20 @@ def load_geonames() -> pd.DataFrame:
 
 # ── Load Wikipedia ─────────────────────────────────────────────────────────────
 def load_wikipedia() -> pd.DataFrame:
-    log.info("Loading Wikipedia cities CSV …")
-    df = pd.read_csv(WIKI_CSV)
+    # Prefer cleaned interim data from Stage 3 (clean.py)
+    if WIKI_CLEAN.exists():
+        log.info("Loading cleaned Wikipedia dataset from %s …", WIKI_CLEAN)
+        df = pd.read_csv(WIKI_CLEAN)
+        df["City"] = df["wiki_city"]
+        df["Country"] = df["wiki_country"]
+        df["Rank"] = df["rank"]
+        df["wiki_city_norm"] = df["city_norm"]
+        df["founding_date_raw"] = df["founding_date"]
+        log.info("Wikipedia cleaned cities loaded: %d rows", len(df))
+        return df
+
+    log.info("Loading Wikipedia cities CSV from %s …", WIKI_RAW)
+    df = pd.read_csv(WIKI_RAW)
     df["country_code"]     = df["Country"].map(ARAB_ISO)
     df["wiki_population"]  = df["Population"].apply(clean_population)
     df["wiki_city_norm"]   = df["City"].apply(normalize_name)
@@ -420,8 +447,8 @@ Three sources were merged to build the final Arab World Cities dataset:
 
 | Source | Role | Rows in |
 |---|---|---:|
-| GeoNames cities15000 | Primary geographic base | {s1['geo_rows_in']:,} (Arab subset) |
-| Wikipedia (largest Arab cities) | City list + population | {s1['wiki_rows_in']:,} |
+| GeoNames cities15000 (cleaned interim) | Primary geographic base | {s1['geo_rows_in']:,} (Arab subset) |
+| Wikipedia largest Arab cities (cleaned interim) | City list + population | {s1['wiki_rows_in']:,} |
 | Open-Meteo weather API | Annual climate summary | {s2['weather_cities']:,} cities |
 
 ---
