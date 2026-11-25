@@ -20,8 +20,12 @@ Usage:
     python src/transform.py        (run after src/dates.py)
 """
 
+import sys
+from pathlib import Path
+
 import pandas as pd
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dates import ROOT, get_logger, load_config, path
 
 log = get_logger("transform")

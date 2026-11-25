@@ -24,6 +24,9 @@ Usage:
 
 import zipfile
 
+import sys
+from pathlib import Path
+
 import matplotlib
 
 matplotlib.use("Agg")  # save files only, never open a window
@@ -31,6 +34,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dates import ROOT, get_logger, load_config, path  # noqa: E402
 
 log = get_logger("figures")
