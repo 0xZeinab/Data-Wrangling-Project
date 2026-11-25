@@ -1,0 +1,5 @@
+# Raw snapshots must stay byte-for-byte identical to the hashes in data/raw/MANIFEST.csv,
+# so git must never rewrite their line endings (core.autocrlf on Windows does).
+data/raw/** -text
+*.zip binary
+*.gz binary
