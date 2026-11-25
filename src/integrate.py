@@ -575,6 +575,7 @@ def main():
     log.info("integrate.py — END  |  final rows: %d  |  output: %s",
              len(final_df), INTEGRATED_OUT)
     log.info("=" * 60)
+    return final_df
 
 
 if __name__ == "__main__":

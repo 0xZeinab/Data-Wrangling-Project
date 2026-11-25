@@ -226,6 +226,7 @@ def fetch_city_weather(session: requests.Session,
         json.dump(data, fh, ensure_ascii=False, indent=2)
 
     log.info("Saved raw JSON -> %s", out_path.name)
+    time.sleep(SLEEP_SEC)
     return data
 
 
@@ -342,8 +343,6 @@ def main():
         else:
             failed.append({"city": wiki_city, "country": wiki_country,
                            "reason": "parse_failure"})
-
-        time.sleep(SLEEP_SEC)
 
     # ── Save weather_processed.csv ─────────────────────────────────────────────
     if all_frames:
