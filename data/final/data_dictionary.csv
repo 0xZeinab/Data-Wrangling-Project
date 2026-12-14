@@ -1,27 +1,54 @@
-column_name,data_type,description,source,nullable,example_value
-geonameid,int64,Unique geographic feature identifier in the GeoNames database,GeoNames,No,360630
-wiki_city,string,City name as listed in Wikipedia List of largest cities in the Arab world,Wikipedia,No,Cairo
-geo_name,string,City name in UTF-8 as recorded in GeoNames,GeoNames,No,Cairo
-geo_asciiname,string,Plain ASCII transliterated city name in GeoNames,GeoNames,No,Cairo
-wiki_country,string,Country name as listed in Wikipedia,Wikipedia,No,Egypt
-country_code,string,Two-letter ISO 3166-1 alpha-2 country code,GeoNames / Wikipedia,No,EG
-latitude,float64,Geographic latitude in decimal degrees (WGS84),GeoNames,No,30.06263
-longitude,float64,Geographic longitude in decimal degrees (WGS84),GeoNames,No,31.24967
-elevation,float64,Elevation in meters above sea level (often missing for Arab cities; filled from DEM),GeoNames,Yes,23.0
-dem,float64,Digital elevation model height in meters (SRTM3 / GTOPO30 with -9999 cleaned),GeoNames,No,23.0
-timezone,string,IANA time zone identifier used for local-to-UTC day calculations,GeoNames,No,Africa/Cairo
-population,int64,Canonical city population (prioritizes Wikipedia; falls back to GeoNames),Integrated,No,23200000
-wiki_population,int64,City population parsed and cleaned from Wikipedia table,Wikipedia,No,23200000
-geo_population,int64,Population estimate from GeoNames cities15000 dump,GeoNames,No,9606916
-wiki_rank,int64,Population rank of the city from Wikipedia list (1 to 46),Wikipedia,No,1
-founding_date,string,Historical founding year or century recorded in Wikipedia,Wikipedia,No,968 CE[4]
-feature_code,string,GeoNames populated-place classification (PPLC=capital; PPLA=first-order admin; PPL=populated place),GeoNames,No,PPLC
-admin1_code,string,First-level administrative subdivision code (governorate/province),GeoNames,No,11
-annual_temp_mean,float64,Annual average daily mean temperature for 2025 in degrees Celsius,Open-Meteo,No,24.04
-annual_temp_max,float64,Maximum daily high temperature recorded during 2025 in degrees Celsius,Open-Meteo,No,43.9
-annual_temp_min,float64,Minimum daily low temperature recorded during 2025 in degrees Celsius,Open-Meteo,No,7.0
-annual_precip_total,float64,Total accumulated precipitation during 2025 in millimeters,Open-Meteo,No,8.8
-weather_records,int64,Number of daily weather observations aggregated for the year 2025,Open-Meteo,No,365
-weather_file,string,Filename of the raw daily weather JSON response stored in data/raw/weather/,Open-Meteo,No,cairo_EG.json
-match_score,float64,Fuzzy match similarity score (0 to 100) between Wikipedia and GeoNames names,Integrated,No,100.0
-match_type,string,Matching resolution method: 'exact' (direct name match); 'alias' (curated variant); or 'alternate_name',Integrated,No,exact
+table,column_name,data_type,description,source,missing_rows,example_value
+arab_world_cities.csv,geonameid,int64,"Unique city id, the key of every table",GeoNames,0,360630
+arab_world_cities.csv,wiki_city,str,English city name in the Wikipedia list,Wikipedia,0,Cairo
+arab_world_cities.csv,geo_name,str,City name in GeoNames,GeoNames,0,Cairo
+arab_world_cities.csv,geo_asciiname,str,City name in plain ASCII letters,GeoNames,0,Cairo
+arab_world_cities.csv,arabic_name,str,Arabic name chosen from the alternate names; corrections are in config.yaml,GeoNames,0,القاهرة
+arab_world_cities.csv,wiki_country,str,Country name,Wikipedia,0,Egypt
+arab_world_cities.csv,country_code,str,Two-letter ISO country code,GeoNames,0,EG
+arab_world_cities.csv,latitude,float64,Latitude in decimal degrees,GeoNames,0,30.06263
+arab_world_cities.csv,longitude,float64,Longitude in decimal degrees,GeoNames,0,31.24967
+arab_world_cities.csv,elevation,float64,"Elevation in metres, filled from dem when empty",GeoNames,0,23.0
+arab_world_cities.csv,dem,float64,"Digital elevation model height in metres, -9999 set to missing",GeoNames,0,23.0
+arab_world_cities.csv,timezone,str,IANA time zone name,GeoNames,0,Africa/Cairo
+arab_world_cities.csv,population,int64,"Wikipedia figure, GeoNames when Wikipedia has none","Wikipedia, GeoNames",0,23200000
+arab_world_cities.csv,wiki_population,int64,Population in the Wikipedia list (city proper or metro),Wikipedia,0,23200000
+arab_world_cities.csv,geo_population,int64,"Population in GeoNames, 0 set to missing",GeoNames,0,9606916
+arab_world_cities.csv,wiki_rank,int64,Rank in the Wikipedia list,Wikipedia,0,1
+arab_world_cities.csv,founding_date,str,"Founding date as text, footnotes removed",Wikipedia,0,968 CE
+arab_world_cities.csv,feature_code,str,"Place type: PPLC capital, PPLA regional seat, PPL populated place",GeoNames,0,PPLC
+arab_world_cities.csv,admin1_code,str,First-level region code,GeoNames,1,11
+arab_world_cities.csv,annual_temp_mean,float64,"Average of the daily mean temperatures, °C",Open-Meteo,0,24.04
+arab_world_cities.csv,annual_temp_max,float64,"Highest daily maximum of the year, °C",Open-Meteo,0,43.9
+arab_world_cities.csv,annual_temp_min,float64,"Lowest daily minimum of the year, °C",Open-Meteo,0,7.0
+arab_world_cities.csv,annual_precip_total,float64,"Total precipitation of the year, mm",Open-Meteo,0,8.8
+arab_world_cities.csv,weather_records,int64,Number of daily rows behind the yearly figures,Open-Meteo,0,365
+arab_world_cities.csv,weather_file,str,Raw response file in the data/raw weather folder,Open-Meteo,0,cairo_EG.json
+arab_world_cities.csv,match_score,float64,Name similarity from 0 to 100,Matching,0,100.0
+arab_world_cities.csv,match_type,str,"exact, alternate_name or fuzzy",Matching,0,exact
+monthly_climate.csv,geonameid,int64,"Unique city id, the key of every table",GeoNames,0,292968
+monthly_climate.csv,city,str,English city name in the Wikipedia list,Wikipedia,0,Abu Dhabi
+monthly_climate.csv,country_code,str,Two-letter ISO country code,GeoNames,0,AE
+monthly_climate.csv,month_local,str,"Local calendar month, YYYY-MM",Open-Meteo,0,2025-01
+monthly_climate.csv,days,int64,Daily rows in the month,Open-Meteo,0,31
+monthly_climate.csv,temp_mean_c,float64,"Monthly average of the daily mean, °C",Open-Meteo,0,20.06
+monthly_climate.csv,temp_max_c,float64,"Monthly average of the daily maximum, °C",Open-Meteo,0,23.21
+monthly_climate.csv,temp_min_c,float64,"Monthly average of the daily minimum, °C",Open-Meteo,0,17.35
+monthly_climate.csv,precip_total_mm,float64,"Total precipitation of the month, mm",Open-Meteo,0,1.4
+monthly_climate.csv,missing_temp_days,int64,Days of the month without a temperature,Open-Meteo,0,0
+monthly_climate.csv,complete_month,bool,True when every day of the month has a row,Open-Meteo,0,True
+city_month_temperature.csv,geonameid,int64,"Unique city id, the key of every table",GeoNames,0,292968
+city_month_temperature.csv,city,str,English city name in the Wikipedia list,Wikipedia,0,Abu Dhabi
+city_month_temperature.csv,country_code,str,Two-letter ISO country code,GeoNames,0,AE
+city_month_temperature.csv,2025-01,float64,"Average temperature of 2025-01, °C",Open-Meteo,0,20.06
+city_month_temperature.csv,2025-02,float64,"Average temperature of 2025-02, °C",Open-Meteo,0,21.3
+city_month_temperature.csv,2025-03,float64,"Average temperature of 2025-03, °C",Open-Meteo,0,23.82
+city_month_temperature.csv,2025-04,float64,"Average temperature of 2025-04, °C",Open-Meteo,0,29.13
+city_month_temperature.csv,2025-05,float64,"Average temperature of 2025-05, °C",Open-Meteo,0,32.24
+city_month_temperature.csv,2025-06,float64,"Average temperature of 2025-06, °C",Open-Meteo,0,32.85
+city_month_temperature.csv,2025-07,float64,"Average temperature of 2025-07, °C",Open-Meteo,0,34.77
+city_month_temperature.csv,2025-08,float64,"Average temperature of 2025-08, °C",Open-Meteo,0,36.28
+city_month_temperature.csv,2025-09,float64,"Average temperature of 2025-09, °C",Open-Meteo,0,33.97
+city_month_temperature.csv,2025-10,float64,"Average temperature of 2025-10, °C",Open-Meteo,0,30.71
+city_month_temperature.csv,2025-11,float64,"Average temperature of 2025-11, °C",Open-Meteo,0,26.52
+city_month_temperature.csv,2025-12,float64,"Average temperature of 2025-12, °C",Open-Meteo,0,22.72

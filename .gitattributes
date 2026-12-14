@@ -1,5 +1,11 @@
 # Raw snapshots must stay byte-for-byte identical to the hashes in data/raw/MANIFEST.csv,
 # so git must never rewrite their line endings (core.autocrlf on Windows does).
+# Files the pipeline writes use LF on every system, so a rerun after a fresh clone changes nothing.
+*.csv text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+
 data/raw/** -text
 *.zip binary
 *.gz binary

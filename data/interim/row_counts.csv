@@ -1,0 +1,4 @@
+source,raw_rows,clean_rows,rejected_rows
+geonames,34248,1538,32710
+wikipedia,46,46,0
+weather,16790,16790,0

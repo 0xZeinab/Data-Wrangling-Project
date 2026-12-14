@@ -1,37 +1,24 @@
 step,source,column,rule,rows_affected,before_example,after_example
-G1,geonames,country_code,keep the 22 Arab League ISO codes; others -> rejected,32630,AD,rejected
-G2,geonames,latitude/longitude,text -> float; unparseable coordinates -> rejected,0,,
-G3,geonames,population,"population 0 -> NaN (missing). 3 such rows in full file, 0 inside Arab subset",0,0,NaN
-G4,geonames,dem,sentinel -9999 -> NaN,2,The Palm Jumeirah: -9999,NaN
-G5,geonames,elevation,empty elevation filled from dem (SRTM); elevation_source column added,1591,Warīsān: elevation=NaN dem=12,elevation=12 (srtm_dem)
-G6,geonames,cc2,column dropped: 99.8% empty and unused,1618,,
-G6,geonames,admin4_code,column dropped: 100.0% empty and unused,1618,,
-G7,geonames,name,trim leading/trailing whitespace,0,,
-G7,geonames,asciiname,trim leading/trailing whitespace,0,,
-G7,geonames,timezone,trim leading/trailing whitespace,0,,
-G8,geonames,feature_code,"feature codes ['PPLX', 'PPLW', 'PPLQ', 'PPLH'] are city sections / destroyed places, not cities -> rejected",79,Al Mawşil al Jadīdah (PPLX),rejected
-G9,geonames,*,exact duplicate rows -> rejected,0,,
-G10,geonames,geonameid,duplicate id -> keep newest modification_date,0,,
-G11,geonames,name+country+admin1+population,"same normalised name, country, admin1 and identical population -> keep lowest id",1,Al 'Aqiq id=110060 pop=19269,rejected
-M0,geonames,alternatenames,"comma-packed cell exploded to one row per name; non-Latin, airport codes and <3-char aliases dropped (6598 of 20790 aliases)",10521,"Fes: 'FEZ,Fes,Fez,Fès,fas,...'",rows: fes | fez | fas
-W1,wikipedia,Image,column dropped: 100% empty,46,,
-W2,wikipedia,Country,trim whitespace,0,,
-W2,wikipedia,City,trim whitespace,0,,
-W2,wikipedia,Population,trim whitespace,0,,
-W2,wikipedia,Founding date,trim whitespace,0,,
-W3,wikipedia,Population,remove [n] footnotes and thousands separators -> number; 0/invalid -> NaN,46,23200000,23200000
-W3b,wikipedia,Population,population missing after parsing (kept as NaN),0,,
-W4,wikipedia,Founding date,footnote markers [n] moved to founding_date_refs,32,968 CE[4],968 CE | refs=4
-W5,wikipedia,Country,map country name -> ISO code; unknown/missing city -> rejected,0,,
-W6,wikipedia,City+Country,duplicate city within country -> keep best rank,0,,
-WX1,weather,time,parse with explicit format %Y-%m-%d; invalid -> rejected,0,,
-WX2,weather,weather_file+date,duplicate day for the same city -> rejected,0,,
-WX3,weather,temperature_2m_mean,missing daily value kept as NaN (not interpolated),0,,
-WX3,weather,temperature_2m_max,missing daily value kept as NaN (not interpolated),0,,
-WX3,weather,temperature_2m_min,missing daily value kept as NaN (not interpolated),0,,
-WX3,weather,precipitation_sum,missing daily value kept as NaN (not interpolated),0,,
-WX4,weather,temperature_*/precipitation_sum,"outside [-30,60] C or [0,500] mm -> rejected",0,,
-WX5,weather,temperature_2m_min/max,min > max on the same day -> rejected,0,,
-M2,wikipedia,geonameid,two Wikipedia cities -> same GeoNames id: keep higher score,0,,
-M1,wikipedia,City,"within-country fuzzy match on name+alternatenames: auto>=90, review>=80; auto=46, review=0, rejected=0",46,"Mecca -> Taymā’ (40, asciiname only)",Makkah via 'Mecca' (100)
-M3,weather,latitude/longitude,weather API point more than 25 km from the matched city -> flagged weather_location_ok=False (needs re-fetch by API lead),0,,
+G1,geonames,country_code,reject: not an Arab League country,32630,AD,rejected
+G2,geonames,latitude,reject: missing or invalid coordinates,0,,
+G3,geonames,population,0 means unknown -> missing,0,0,missing
+G4,geonames,dem,-9999 means no data -> missing,2,-9999,missing
+G5,geonames,elevation,"empty -> filled from dem, elevation_source added",1591,Warīsān: missing,Warīsān: 12
+G6,geonames,cc2,"column dropped, 99.8% empty",1618,,
+G6,geonames,admin4_code,"column dropped, 100.0% empty",1618,,
+G7,geonames,feature_code,"reject: city section or abandoned place, not a city",79,PPLX,rejected
+G8,geonames,geonameid,"reject: duplicate id, newest version kept",0,,
+G9,geonames,asciiname,"reject: same name, region and population under a second id",1,Al 'Aqiq,rejected
+W1,wikipedia,population,"text -> number, year and footnotes in their own columns",46,"23,200,000",23200000
+W2,wikipedia,founding_date,footnote markers moved to founding_footnotes,32,968 CE[4],968 CE
+W3,wikipedia,wiki_population,0 means unknown -> missing,0,,
+W4,wikipedia,wiki_country,reject: unknown country or empty city name,0,,
+W5,wikipedia,wiki_city,reject: duplicate city in the same country,0,,
+D1,weather,date_local,reject: invalid date format,0,,
+D2,weather,date_local,reject: unknown time zone,0,,
+D3,weather,date_local,reject: outside the date window,0,,
+D4,weather,date_local,reject: duplicate day for the same city,0,,
+D5,weather,temperature_2m_max,reject: a temperature outside -30..60 C,0,,
+D6,weather,precipitation_sum,reject: rain outside 0..500 mm,0,,
+D7,weather,temperature_2m_min,reject: minimum above maximum,0,,
+D8,weather,weather values,missing value kept as missing,0,,

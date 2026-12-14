@@ -1,38 +1,31 @@
-import unittest
-from pathlib import Path
-from unittest.mock import patch, MagicMock
+"""Raw files and manifest (Salma)."""
+import pandas as pd
 
-from src.profiling import (
-    compute_sha256,
-    verify_manifest,
-    profile_geonames,
-    download_geonames_if_missing,
-    GEONAMES_ZIP,
-    MANIFEST_CSV,
-)
+import profiling
+from common import read_geonames
 
 
-class ProfilingTests(unittest.TestCase):
-    def test_verify_manifest_success(self):
-        total, mismatches, errors = verify_manifest(MANIFEST_CSV)
-        self.assertEqual(total, 49)
-        self.assertEqual(mismatches, 0)
-        self.assertEqual(len(errors), 0)
-
-    def test_profile_geonames_counts(self):
-        stats = profile_geonames(GEONAMES_ZIP)
-        self.assertEqual(stats["total_records"], 34248)
-        self.assertEqual(stats["total_columns"], 19)
-        self.assertEqual(stats["arab_records"], 1618)
-        self.assertAlmostEqual(stats["arab_share_pct"], 4.72, delta=0.01)
-
-    @patch("requests.get")
-    def test_download_reuses_existing_cache(self, mock_get):
-        # File exists and hash is valid, so requests.get must never be called
-        path = download_geonames_if_missing(GEONAMES_ZIP, force=False)
-        self.assertEqual(path, GEONAMES_ZIP)
-        mock_get.assert_not_called()
+def test_every_raw_file_matches_the_manifest():
+    assert profiling.verify_manifest() == []
 
 
-if __name__ == "__main__":
-    unittest.main()
+def test_changed_missing_and_unlisted_files_are_reported(tmp_path):
+    manifest = tmp_path / "MANIFEST.csv"
+    pd.DataFrame(columns=["file", "source_url", "retrieved_at_utc", "sha256", "rows", "notes"]
+                 ).to_csv(manifest, index=False)
+    for name in ("a.txt", "b.txt"):
+        (tmp_path / name).write_text("original")
+        profiling.record_download(tmp_path / name, "url", 1, "", manifest)
+    assert profiling.verify_manifest(manifest) == []
+
+    (tmp_path / "a.txt").write_text("changed")
+    (tmp_path / "b.txt").unlink()
+    (tmp_path / "c.txt").write_text("new")
+    assert profiling.verify_manifest(manifest) == [
+        "missing file: b.txt", "file not in the manifest: c.txt", "hash mismatch: a.txt"]
+
+
+def test_namibia_code_is_not_read_as_missing():
+    codes = read_geonames()["country_code"]
+    assert codes.isna().sum() == 0
+    assert (codes == "NA").sum() == 19

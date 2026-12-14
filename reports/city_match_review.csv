@@ -1,139 +1,139 @@
-wiki_rank,wiki_city,country_code,city_norm,candidate_rank,geonameid,geo_name,matched_variant,variant_source,score,feature_code,geo_population,is_chosen,match_status,asciiname_only_pick,asciiname_only_score,reviewer_note
-1,Cairo,EG,cairo,1,360630,Cairo,Cairo,name,100.0,PPLC,9606916,True,auto_accept,Cairo,100.0,
-1,Cairo,EG,cairo,2,7799991,New Cairo,New Cairo,name,71.4,PPL,313139,False,,,,
-1,Cairo,EG,cairo,3,349340,Sharm el-Sheikh,Awfir,alternatenames,60.0,PPL,38478,False,,,,
-2,Baghdad,IQ,baghdad,1,98182,Baghdad,Baghdad,name,100.0,PPLC,7216000,True,auto_accept,Baghdad,100.0,
-2,Baghdad,IQ,baghdad,2,98846,An Nu‘mānīyah,Baghela,alternatenames,71.4,PPLA2,110000,False,,,,
-2,Baghdad,IQ,baghdad,3,98112,Balad,Balad,name,66.7,PPLA2,42088,False,,,,
-3,Riyadh,SA,riyadh,1,108410,Riyadh,Riyadh,name,100.0,PPLC,4205961,True,auto_accept,Riyadh,100.0,
-3,Riyadh,SA,riyadh,2,110312,Ad Dir‘īyah,Ad Dir‘īyah,name,76.9,PPL,61609,False,,,,
-3,Riyadh,SA,riyadh,3,107304,Buraydah,brydh,alternatenames,72.7,PPLA,745353,False,,,,
-4,Khartoum,SD,khartoum,1,379252,Khartoum,Khartoum,name,100.0,PPLC,1974647,True,auto_accept,Khartoum,100.0,
-4,Khartoum,SD,khartoum,2,379251,Khartoum North,Khartoum Nord,alternatenames,76.2,PPL,1012211,False,,,,
-4,Khartoum,SD,khartoum,3,371745,Kutum,Kutum,name,61.5,PPL,34694,False,,,,
-5,Dubai,AE,dubai,1,292223,Dubai,Dubai,name,100.0,PPLA,3790000,True,auto_accept,Dubai,100.0,
-5,Dubai,AE,dubai,2,7289825,Bur Dubai,Bur Dubai,name,71.4,PPL,18698,False,,,,
-5,Dubai,AE,dubai,3,292239,Dibba Al-Hisn,Daba,alternatenames,66.7,PPL,26395,False,,,,
-6,Alexandria,EG,alexandria,1,361058,Alexandria,Alexandria,name,100.0,PPLA,5263542,True,auto_accept,Alexandria,100.0,
-6,Alexandria,EG,alexandria,2,361546,Arīsh,Alarixe,alternatenames,58.8,PPLA,199243,False,,,,
-6,Alexandria,EG,alexandria,3,360716,Al Maţarīyah,El Mataria,alternatenames,58.8,PPL,162045,False,,,,
-7,Amman,JO,amman,1,250441,Amman,Amman,name,100.0,PPLC,1275857,True,auto_accept,Amman,100.0,
-7,Amman,JO,amman,2,248382,Ma'an,Ma'an,name,66.7,PPLA,50350,False,,,,
-7,Amman,JO,amman,3,250336,Ar Ramthā,Ar Ramthā,name,54.5,PPLA2,155693,False,,,,
-8,Kuwait City,KW,kuwait,1,285787,Kuwait City,Kuwait City,name,100.0,PPLC,60064,True,auto_accept,Kuwait City,100.0,
-8,Kuwait City,KW,kuwait,2,285629,Ḩawallī,hawari,alternatenames,50.0,PPLA,164212,False,,,,
-8,Kuwait City,KW,kuwait,3,285811,Al Faḩāḩīl,Al Fuħaiħil,alternatenames,50.0,PPL,68290,False,,,,
-9,Casablanca,MA,casablanca,1,2553604,Casablanca,Casablanca,name,100.0,PPLA,3665954,True,auto_accept,Casablanca,100.0,
-9,Casablanca,MA,casablanca,2,2537763,Salé,Sala,alternatenames,57.1,PPL,972299,False,,,,
-9,Casablanca,MA,casablanca,3,11025266,Sabaa Aiyoun,Sabaa Aiyoun,name,54.5,PPL,28693,False,,,,
-10,Algiers,DZ,algiers,1,2507480,Algiers,Algiers,name,100.0,PPLC,2364230,True,auto_accept,Algiers,100.0,
-10,Algiers,DZ,algiers,2,2492913,Jijel,Giger,alternatenames,66.7,PPLA,131513,False,,,,
-10,Algiers,DZ,algiers,3,2497655,El Meghaïer,M'Raier,alternatenames,61.5,PPLA,39106,False,,,,
-11,Damascus,SY,damascus,1,170654,Damascus,Damascus,name,100.0,PPLC,1569394,True,auto_accept,Damascus,100.0,
-11,Damascus,SY,damascus,2,163806,Ţafas,Tafass,alternatenames,57.1,PPL,31249,False,,,,
-11,Damascus,SY,damascus,3,169179,Jarābulus,Djarablous,alternatenames,55.6,PPLA2,24997,False,,,,
-12,Jeddah,SA,jeddah,1,105343,Jeddah,Jeddah,name,100.0,PPL,4697000,True,auto_accept,Jeddah,100.0,
-12,Jeddah,SA,jeddah,2,105299,Jizan,Jezan,alternatenames,54.5,PPLA,105198,False,,,,
-12,Jeddah,SA,jeddah,3,108841,Al-`Ula,Dedan,alternatenames,54.5,PPL,32413,False,,,,
-13,Sanaa,YE,sanaa,1,71137,Sanaa,Sanaa,name,100.0,PPLC,1937451,True,auto_accept,Sanaa,100.0,
-13,Sanaa,YE,sanaa,2,71334,Sa'dah,Saada,alternatenames,80.0,PPLA,51870,False,,,,
-13,Sanaa,YE,sanaa,3,70979,Sayyān,syan,alternatenames,66.7,PPLA2,69404,False,,,,
-14,Dammam,SA,dammam,1,110336,Dammam,Dammam,name,100.0,PPLA,1252523,True,auto_accept,Dammam,100.0,
-14,Dammam,SA,dammam,2,107117,Ḑamad,Ḑamad,name,72.7,PPL,26079,False,,,,
-14,Dammam,SA,dammam,3,107797,Dhahran,Dhahram,alternatenames,61.5,PPL,99540,False,,,,
-15,Tunis,TN,tunis,1,2464470,Tunis,Tunis,name,100.0,PPLC,693210,True,auto_accept,Tunis,100.0,
-15,Tunis,TN,tunis,2,2464953,Soliman,Gumis,alternatenames,60.0,PPL,45053,False,,,,
-15,Tunis,TN,tunis,3,2473531,Métouia,M'tuia,alternatenames,60.0,PPL,20648,False,,,,
-16,Mecca,SA,mecca,1,104515,Makkah,Mecca,alternatenames,100.0,PPLA,1578722,True,auto_accept,Taymā’,40.0,
-16,Mecca,SA,mecca,2,109223,Madinah,Medyna,alternatenames,54.5,PPLA,1300000,False,,,,
-16,Mecca,SA,mecca,3,103630,Najrān,Necran,alternatenames,54.5,PPLA,505652,False,,,,
-17,Doha,QA,doha,1,290030,Doha,Doha,name,100.0,PPLC,344939,True,auto_accept,Doha,100.0,
-17,Doha,QA,doha,2,289847,Az̧ Z̧a‘āyin,Dha`an,alternatenames,66.7,PPLA,54339,False,,,,
-17,Doha,QA,doha,3,289962,Al Khawr,Al'-Khaur,alternatenames,44.4,PPLA,18923,False,,,,
-18,Mogadishu,SO,mogadishu,1,53654,Mogadishu,Mogadishu,name,100.0,PPLC,2587183,True,auto_accept,Mogadishu,100.0,
-18,Mogadishu,SO,mogadishu,2,60809,Diinsoor,dinsoru,alternatenames,50.0,PPL,20000,False,,,,
-18,Mogadishu,SO,mogadishu,3,64536,Baidoa,Isha Baydabo,alternatenames,47.6,PPLA,129839,False,,,,
-19,Rabat,MA,rabat,1,2538475,Rabat,Rabat,name,100.0,PPLC,1655753,True,auto_accept,Rabat,100.0,
-19,Rabat,MA,rabat,2,2540850,Ouarzazate,wrzazat,alternatenames,66.7,PPLA2,77603,False,,,,
-19,Rabat,MA,rabat,3,2553604,Casablanca,daralbyda,alternatenames,57.1,PPLA,3665954,False,,,,
-20,Aleppo,SY,aleppo,1,170063,Aleppo,Aleppo,name,100.0,PPLA,2098210,True,auto_accept,Aleppo,100.0,
-20,Aleppo,SY,aleppo,2,174018,Al Bāb,Al Balo,alternatenames,60.0,PPLA2,130745,False,,,,
-20,Aleppo,SY,aleppo,3,169304,Jablah,Jable,alternatenames,54.5,PPLA2,65915,False,,,,
-21,Gaza City,PS,gaza,1,281133,Gaza,Gaza,name,100.0,PPLA,410000,True,auto_accept,Gaza,100.0,
-21,Gaza City,PS,gaza,2,285111,Al ‘Ayzarīyah,Aizaria,alternatenames,54.5,PPL,17455,False,,,,
-21,Gaza City,PS,gaza,3,281102,Rafaḩ,Rafa,alternatenames,50.0,PPLA2,126305,False,,,,
-22,Beirut,LB,beirut,1,276781,Beirut,Beirut,name,100.0,PPLC,1916100,True,auto_accept,Beirut,100.0,
-22,Beirut,LB,beirut,2,273203,Byblos,biburosu,alternatenames,57.1,PPLA2,20784,False,,,,
-22,Beirut,LB,beirut,3,267008,Tyre,tirusu,alternatenames,50.0,PPLA2,135204,False,,,,
-23,Abu Dhabi,AE,abu dhabi,1,292968,Abu Dhabi,Abu Dhabi,name,100.0,PPLC,1807000,True,auto_accept,Abu Dhabi,100.0,
-23,Abu Dhabi,AE,abu dhabi,2,7289825,Bur Dubai,Bur Dubai,name,66.7,PPL,18698,False,,,,
-23,Abu Dhabi,AE,abu dhabi,3,292223,Dubai,Dabei,alternatenames,57.1,PPLA,3790000,False,,,,
-24,Tripoli,LY,tripoli,1,2210247,Tripoli,Tripoli,name,100.0,PPLC,1302947,True,auto_accept,Tripoli,100.0,
-24,Tripoli,LY,tripoli,2,2212882,Sīdī Bin Zīnah,Riqdalin,alternatenames,53.3,PPL,31607,False,,,,
-24,Tripoli,LY,tripoli,3,81302,Tobruk,Antipyrgos,alternatenames,47.1,PPLA,141499,False,,,,
-25,Basra,IQ,basra,1,99532,Basrah,Al-Basra,alternatenames,100.0,PPLA,1326564,True,auto_accept,Basrah,90.9,
-25,Basra,IQ,basra,2,98156,Baḥarkah,Barkah,alternatenames,72.7,PPLA3,130518,False,,,,
-25,Basra,IQ,basra,3,98822,‘Aqrah,Akra,alternatenames,66.7,PPLA2,23000,False,,,,
-26,Muscat,OM,muscat,1,287286,Muscat,Muscat,name,100.0,PPLC,797000,True,auto_accept,Muscat,100.0,
-26,Muscat,OM,muscat,2,286621,Şalālah,slalt,alternatenames,54.5,PPLA,163140,False,,,,
-26,Muscat,OM,muscat,3,11814212,Maşīrah,msyrt,alternatenames,54.5,PPL,15059,False,,,,
-27,Oran,DZ,oran,1,2485926,Oran,Oran,name,100.0,PPLA,803329,True,auto_accept,Oran,100.0,
-27,Oran,DZ,oran,2,2483761,Reggane,rqan,alternatenames,75.0,PPL,32974,False,,,,
-27,Oran,DZ,oran,3,2502958,Bouïra,bo'ira,alternatenames,66.7,PPLA,68545,False,,,,
-28,Manama,BH,manama,1,290340,Manama,Manama,name,100.0,PPLC,147074,True,auto_accept,Manama,100.0,
-28,Manama,BH,manama,2,290332,Al Muharraq,aalmuharaq,alternatenames,50.0,PPL,176583,False,,,,
-28,Manama,BH,manama,3,290247,Madīnat Ḩamad,Khamad,alternatenames,50.0,PPL,133550,False,,,,
-29,Mosul,IQ,mosul,1,99072,Mosul,Mosul,name,100.0,PPLA,1683000,True,auto_accept,Mosul,100.0,
-29,Mosul,IQ,mosul,2,90532,Sumayl,Sumel,alternatenames,60.0,PPLA2,152512,False,,,,
-29,Mosul,IQ,mosul,3,99039,Al-Musayab,Mosayab,alternatenames,50.0,PPLA2,101873,False,,,,
-30,Medina,SA,medina,1,109223,Madinah,Al Medina,alternatenames,100.0,PPLA,1300000,True,auto_accept,Madinah,76.9,
-30,Medina,SA,medina,2,109131,Al Mithnab,Al Miznab,alternatenames,66.7,PPL,33341,False,,,,
-30,Medina,SA,medina,3,109059,Al Munayzilah,Minazla,alternatenames,61.5,PPL,16296,False,,,,
-31,Nouakchott,MR,nouakchott,1,2377450,Nouakchott,Nouakchott,name,100.0,PPLC,1184530,True,auto_accept,Nouakchott,100.0,
-31,Nouakchott,MR,nouakchott,2,2377457,Nouadhibou,Nouadhibou,name,60.0,PPLA,146048,False,,,,
-31,Nouakchott,MR,nouakchott,3,2375558,Zouérat,Zoueiratt,alternatenames,52.6,PPLA,55183,False,,,,
-32,Tangier,MA,tangier,1,2530335,Tangier,Tangier,name,100.0,PPLA,1035141,True,auto_accept,Tangier,100.0,
-32,Tangier,MA,tangier,2,2527915,Tinghir,Tinghir,name,71.4,PPLA2,45911,False,,,,
-32,Tangier,MA,tangier,3,2561668,Agadir,Agadir,name,61.5,PPLA,698310,False,,,,
-33,Hargeisa,SO,hargeisa,1,57289,Hargeysa,Hargeisa,alternatenames,100.0,PPLA,477876,True,auto_accept,Hargeysa,87.5,
-33,Hargeisa,SO,hargeisa,2,56399,Jamaame,Margherita,alternatenames,66.7,PPL,42270,False,,,,
-33,Hargeisa,SO,hargeisa,3,54225,Marka,marika,alternatenames,57.1,PPLA,230100,False,,,,
-34,Fez,MA,fez,1,2548885,Fes,Fez,alternatenames,100.0,PPLA,1191905,True,auto_accept,Fes,66.7,
-34,Fez,MA,fez,2,2537881,Safi,sa fei,alternatenames,44.4,PPLA2,336883,False,,,,
-34,Fez,MA,fez,3,2542051,Mohammedia,Fedala,alternatenames,44.4,PPLA3,227799,False,,,,
-35,Agadir,MA,agadir,1,2561668,Agadir,Agadir,name,100.0,PPLA,698310,True,auto_accept,Agadir,100.0,
-35,Agadir,MA,agadir,2,2549263,Essaouira,Magador,alternatenames,76.9,PPLA3,85137,False,,,,
-35,Agadir,MA,agadir,3,2530335,Tangier,Tangier,name,61.5,PPLA,1035141,False,,,,
-36,Taiz,YE,taiz,1,70225,Taiz,Taiz,name,100.0,PPLA,940600,True,auto_accept,Taiz,100.0,
-36,Taiz,YE,taiz,2,77726,Ataq,Ataki,alternatenames,66.7,PPLA,37315,False,,,,
-36,Taiz,YE,taiz,3,73560,Laḩij,Lakhidzh,alternatenames,50.0,PPLA,23375,False,,,,
-37,Erbil,IQ,erbil,1,95446,Erbil,Erbil,name,100.0,PPLA,1612700,True,auto_accept,Erbil,100.0,
-37,Erbil,IQ,erbil,2,94824,Karbala,Kerbela,alternatenames,66.7,PPLA,1218732,False,,,,
-37,Erbil,IQ,erbil,3,96046,Ḩarir,Herir,alternatenames,60.0,PPL,32171,False,,,,
-38,Sousse,TN,sousse,1,2464915,Sousse,Sousse,name,100.0,PPLA,221715,True,auto_accept,Sousse,100.0,
-38,Sousse,TN,sousse,2,2470579,Hammam Sousse,Hamman-Sousse,alternatenames,63.2,PPL,42691,False,,,,
-38,Sousse,TN,sousse,3,2463941,Zaouiet Sousse,Zaouia Sousse,alternatenames,63.2,PPL,20992,False,,,,
-39,Kirkuk,IQ,kirkuk,1,94787,Kirkuk,Kirkuk,name,100.0,PPLA,1031000,True,auto_accept,Kirkuk,100.0,
-39,Kirkuk,IQ,kirkuk,2,445694,'Ākra,Biuk,alternatenames,60.0,PPL,105370,False,,,,
-39,Kirkuk,IQ,kirkuk,3,96994,Dihok,Dihuk,alternatenames,54.5,PPLA,340900,False,,,,
-40,Marrakesh,MA,marrakesh,1,2542997,Marrakesh,Marrakesh,name,100.0,PPLA,995871,True,auto_accept,Marrakesh,100.0,
-40,Marrakesh,MA,marrakesh,2,2543549,Larache,Larash,alternatenames,66.7,PPLA3,136505,False,,,,
-40,Marrakesh,MA,marrakesh,3,2537881,Safi,asfy  mraksh,alternatenames,60.0,PPLA2,336883,False,,,,
-41,Irbid,JO,irbid,1,248946,Irbid,Irbid,name,100.0,PPLA,569068,True,auto_accept,Irbid,100.0,
-41,Irbid,JO,irbid,2,246013,Wādī as Sīr,Wadi Sir,alternatenames,46.2,PPLA2,181212,False,,,,
-41,Irbid,JO,irbid,3,250624,Qīr Moāv,Kir Moab,alternatenames,46.2,PPL,22581,False,,,,
-42,Hofuf,SA,hofuf,1,109571,Al Hufūf,Al Hofuf,alternatenames,100.0,PPL,293179,True,auto_accept,Al Hufūf,80.0,
-42,Hofuf,SA,hofuf,2,107968,Ta’if,Toif,alternatenames,44.4,PPL,688693,False,,,,
-42,Hofuf,SA,hofuf,3,110250,Afif,Afif,name,44.4,PPL,45525,False,,,,
-43,Najaf,IQ,najaf,1,98860,Najaf,Najaf,name,100.0,PPLA,482576,True,auto_accept,Najaf,100.0,
-43,Najaf,IQ,najaf,2,98854,Nasiriyah,Nasirija,alternatenames,61.5,PPLA,558400,False,,,,
-43,Najaf,IQ,najaf,3,92052,Rānyah,Ran'ja,alternatenames,60.0,PPLA2,114173,False,,,,
-44,Al Ain,AE,ain,1,292913,Al Ain City,Al Ain City,name,100.0,PPL,846747,True,auto_accept,Al Ain City,100.0,
-44,Al Ain,AE,ain,2,290503,Warīsān,Varisan,alternatenames,60.0,PPL,108759,False,,,,
-44,Al Ain,AE,ain,3,292862,Ḩattā,Hajrain,alternatenames,60.0,PPL,15324,False,,,,
-45,Khamis Mushait,SA,khamis mushait,1,105072,Khamis Mushait,Khamis Mushait,name,100.0,PPL,387553,True,auto_accept,Khamis Mushait,100.0,
-45,Khamis Mushait,SA,khamis mushait,2,102527,Sakakah,sai ka kai,alternatenames,58.3,PPLA,128332,False,,,,
-45,Khamis Mushait,SA,khamis mushait,3,108918,Qaisumah,kaisuma,alternatenames,57.1,PPL,20685,False,,,,
-46,Aden,YE,aden,1,415189,Aden,Aden,name,100.0,PPLA,1079670,True,auto_accept,Aden,100.0,
-46,Aden,YE,aden,2,71137,Sanaa,Sano,alternatenames,50.0,PPLC,1937451,False,,,,
-46,Aden,YE,aden,3,70225,Taiz,Taez,alternatenames,50.0,PPLA,940600,False,,,,
+wiki_city,country_code,candidate,geonameid,geo_name,feature_code,matched_name,matched_by,score,accepted,reviewer_note
+Cairo,EG,1,360630,Cairo,PPLC,Cairo,name,100.0,True,"accepted: exact match on the main name, same country. Cairo (PPLC, 30.06, 31.25); population 23.20 M in Wikipedia, 9.61 M in GeoNames"
+Cairo,EG,2,7799991,New Cairo,PPL,New Cairo,name,71.4,False,rejected: not the best candidate
+Cairo,EG,3,349340,Sharm el-Sheikh,PPL,Awfir,alternatenames,60.0,False,rejected: not the best candidate
+Baghdad,IQ,1,98182,Baghdad,PPLC,Baghdad,name,100.0,True,"accepted: exact match on the main name, same country. Baghdad (PPLC, 33.34, 44.40); population 8.00 M in Wikipedia, 7.22 M in GeoNames"
+Baghdad,IQ,2,98846,An Nu‘mānīyah,PPLA2,Baghela,alternatenames,71.4,False,rejected: not the best candidate
+Baghdad,IQ,3,98112,Balad,PPLA2,Balad,name,66.7,False,rejected: not the best candidate
+Riyadh,SA,1,108410,Riyadh,PPLC,Riyadh,name,100.0,True,"accepted: exact match on the main name, same country. Riyadh (PPLC, 24.69, 46.72); population 7.90 M in Wikipedia, 4.21 M in GeoNames"
+Riyadh,SA,2,110312,Ad Dir‘īyah,PPL,Ad Dir‘īyah,name,76.9,False,rejected: not the best candidate
+Riyadh,SA,3,107304,Buraydah,PPLA,brydh,alternatenames,72.7,False,rejected: not the best candidate
+Khartoum,SD,1,379252,Khartoum,PPLC,Khartoum,name,100.0,True,"accepted: exact match on the main name, same country. Khartoum (PPLC, 15.55, 32.53); population 7.40 M in Wikipedia, 1.97 M in GeoNames"
+Khartoum,SD,2,379251,Khartoum North,PPL,Khartoum Nord,alternatenames,76.2,False,rejected: not the best candidate
+Khartoum,SD,3,371745,Kutum,PPL,Kutum,name,61.5,False,rejected: not the best candidate
+Dubai,AE,1,292223,Dubai,PPLA,Dubai,name,100.0,True,"accepted: exact match on the main name, same country. Dubai (PPLA, 25.08, 55.31); population 6.65 M in Wikipedia, 3.79 M in GeoNames"
+Dubai,AE,2,7289825,Bur Dubai,PPL,Bur Dubai,name,71.4,False,rejected: not the best candidate
+Dubai,AE,3,292239,Dibba Al-Hisn,PPL,Daba,alternatenames,66.7,False,rejected: not the best candidate
+Alexandria,EG,1,361058,Alexandria,PPLA,Alexandria,name,100.0,True,"accepted: exact match on the main name, same country. Alexandria (PPLA, 31.20, 29.92); population 6.35 M in Wikipedia, 5.26 M in GeoNames"
+Alexandria,EG,2,361546,Arīsh,PPLA,Alarixe,alternatenames,58.8,False,rejected: not the best candidate
+Alexandria,EG,3,360716,Al Maţarīyah,PPL,El Mataria,alternatenames,58.8,False,rejected: not the best candidate
+Amman,JO,1,250441,Amman,PPLC,Amman,name,100.0,True,"accepted: exact match on the main name, same country. Amman (PPLC, 31.96, 35.95); population 6.30 M in Wikipedia, 1.28 M in GeoNames"
+Amman,JO,2,248382,Ma'an,PPLA,Ma'an,name,66.7,False,rejected: not the best candidate
+Amman,JO,3,250336,Ar Ramthā,PPLA2,Ar Ramthā,name,54.5,False,rejected: not the best candidate
+Kuwait City,KW,1,285787,Kuwait City,PPLC,Kuwait City,name,100.0,True,"accepted: exact match on the main name, same country. Kuwait City (PPLC, 29.37, 47.97); population 4.83 M in Wikipedia, 0.06 M in GeoNames, large gap: metropolitan area against city proper"
+Kuwait City,KW,2,285629,Ḩawallī,PPLA,hawali,alternatenames,50.0,False,rejected: not the best candidate
+Kuwait City,KW,3,285811,Al Faḩāḩīl,PPL,Al Fuħaiħil,alternatenames,50.0,False,rejected: not the best candidate
+Casablanca,MA,1,2553604,Casablanca,PPLA,Casablanca,name,100.0,True,"accepted: exact match on the main name, same country. Casablanca (PPLA, 33.59, -7.61); population 4.50 M in Wikipedia, 3.67 M in GeoNames"
+Casablanca,MA,2,2537763,Salé,PPL,Sala,alternatenames,57.1,False,rejected: not the best candidate
+Casablanca,MA,3,11025266,Sabaa Aiyoun,PPL,Sabaa Aiyoun,name,54.5,False,rejected: not the best candidate
+Algiers,DZ,1,2507480,Algiers,PPLC,Algiers,name,100.0,True,"accepted: exact match on the main name, same country. Algiers (PPLC, 36.73, 3.09); population 4.40 M in Wikipedia, 2.36 M in GeoNames"
+Algiers,DZ,2,2492913,Jijel,PPLA,Giger,alternatenames,66.7,False,rejected: not the best candidate
+Algiers,DZ,3,2497655,El Meghaïer,PPLA,M'Raier,alternatenames,61.5,False,rejected: not the best candidate
+Damascus,SY,1,170654,Damascus,PPLC,Damascus,name,100.0,True,"accepted: exact match on the main name, same country. Damascus (PPLC, 33.51, 36.29); population 4.05 M in Wikipedia, 1.57 M in GeoNames"
+Damascus,SY,2,163806,Ţafas,PPL,Tafass,alternatenames,57.1,False,rejected: not the best candidate
+Damascus,SY,3,169179,Jarābulus,PPLA2,Djarablous,alternatenames,55.6,False,rejected: not the best candidate
+Jeddah,SA,1,105343,Jeddah,PPL,Jeddah,name,100.0,True,"accepted: exact match on the main name, same country. Jeddah (PPL, 21.49, 39.19); population 4.00 M in Wikipedia, 4.70 M in GeoNames"
+Jeddah,SA,2,105299,Jizan,PPLA,Jezan,alternatenames,54.5,False,rejected: not the best candidate
+Jeddah,SA,3,108841,Al-`Ula,PPL,Dadan,alternatenames,54.5,False,rejected: not the best candidate
+Sanaa,YE,1,71137,Sanaa,PPLC,Sanaa,name,100.0,True,"accepted: exact match on the main name, same country. Sanaa (PPLC, 15.35, 44.21); population 3.40 M in Wikipedia, 1.94 M in GeoNames"
+Sanaa,YE,2,71334,Sa'dah,PPLA,Saada,alternatenames,80.0,False,rejected: not the best candidate
+Sanaa,YE,3,70979,Sayyān,PPLA2,Sian,alternatenames,66.7,False,rejected: not the best candidate
+Dammam,SA,1,110336,Dammam,PPLA,Dammam,name,100.0,True,"accepted: exact match on the main name, same country. Dammam (PPLA, 26.43, 50.10); population 3.00 M in Wikipedia, 1.25 M in GeoNames"
+Dammam,SA,2,107117,Ḑamad,PPL,Ḑamad,name,72.7,False,rejected: not the best candidate
+Dammam,SA,3,107797,Dhahran,PPL,Dhahram,alternatenames,61.5,False,rejected: not the best candidate
+Tunis,TN,1,2464470,Tunis,PPLC,Tunis,name,100.0,True,"accepted: exact match on the main name, same country. Tunis (PPLC, 36.82, 10.17); population 2.77 M in Wikipedia, 0.69 M in GeoNames"
+Tunis,TN,2,2464953,Soliman,PPL,Gumis,alternatenames,60.0,False,rejected: not the best candidate
+Tunis,TN,3,2473531,Métouia,PPL,M'tuia,alternatenames,60.0,False,rejected: not the best candidate
+Mecca,SA,1,104515,Makkah,PPLA,Mecca,alternatenames,100.0,True,"accepted: exact match on a GeoNames alternate name, same country. Makkah (PPLA, 21.43, 39.83); population 2.77 M in Wikipedia, 1.58 M in GeoNames"
+Mecca,SA,2,109223,Madinah,PPLA,Al Medina,alternatenames,54.5,False,rejected: not the best candidate
+Mecca,SA,3,103630,Najrān,PPLA,Necran,alternatenames,54.5,False,rejected: not the best candidate
+Doha,QA,1,290030,Doha,PPLC,Doha,name,100.0,True,"accepted: exact match on the main name, same country. Doha (PPLC, 25.29, 51.53); population 2.70 M in Wikipedia, 0.34 M in GeoNames, large gap: metropolitan area against city proper"
+Doha,QA,2,289847,Az̧ Z̧a‘āyin,PPLA,Dha`an,alternatenames,66.7,False,rejected: not the best candidate
+Doha,QA,3,289962,Al Khawr,PPLA,Al Khawr,name,44.4,False,rejected: not the best candidate
+Mogadishu,SO,1,53654,Mogadishu,PPLC,Mogadishu,name,100.0,True,"accepted: exact match on the main name, same country. Mogadishu (PPLC, 2.04, 45.34); population 2.33 M in Wikipedia, 2.59 M in GeoNames"
+Mogadishu,SO,2,60809,Diinsoor,PPL,dinsoru,alternatenames,50.0,False,rejected: not the best candidate
+Mogadishu,SO,3,64536,Baidoa,PPLA,Isha Baydabo,alternatenames,47.6,False,rejected: not the best candidate
+Rabat,MA,1,2538475,Rabat,PPLC,Rabat,name,100.0,True,"accepted: exact match on the main name, same country. Rabat (PPLC, 34.01, -6.83); population 2.15 M in Wikipedia, 1.66 M in GeoNames"
+Rabat,MA,2,2540850,Ouarzazate,PPLA2,wrzazat,alternatenames,66.7,False,rejected: not the best candidate
+Rabat,MA,3,2553604,Casablanca,PPLA,daralbyda,alternatenames,57.1,False,rejected: not the best candidate
+Aleppo,SY,1,170063,Aleppo,PPLA,Aleppo,name,100.0,True,"accepted: exact match on the main name, same country. Aleppo (PPLA, 36.20, 37.16); population 2.02 M in Wikipedia, 2.10 M in GeoNames"
+Aleppo,SY,2,174018,Al Bāb,PPLA2,Al Balo,alternatenames,60.0,False,rejected: not the best candidate
+Aleppo,SY,3,169304,Jablah,PPLA2,Jable,alternatenames,54.5,False,rejected: not the best candidate
+Gaza City,PS,1,281133,Gaza,PPLA,Gaza,name,100.0,True,"accepted: exact match on the main name, same country. Gaza (PPLA, 31.50, 34.47); population 1.99 M in Wikipedia, 0.41 M in GeoNames"
+Gaza City,PS,2,285111,Al ‘Ayzarīyah,PPL,Aizaria,alternatenames,54.5,False,rejected: not the best candidate
+Gaza City,PS,3,281102,Rafaḩ,PPLA2,Rafa,alternatenames,50.0,False,rejected: not the best candidate
+Beirut,LB,1,276781,Beirut,PPLC,Beirut,name,100.0,True,"accepted: exact match on the main name, same country. Beirut (PPLC, 33.89, 35.50); population 1.97 M in Wikipedia, 1.92 M in GeoNames"
+Beirut,LB,2,273203,Byblos,PPLA2,biburosu,alternatenames,57.1,False,rejected: not the best candidate
+Beirut,LB,3,267008,Tyre,PPLA2,tai er,alternatenames,50.0,False,rejected: not the best candidate
+Abu Dhabi,AE,1,292968,Abu Dhabi,PPLC,Abu Dhabi,name,100.0,True,"accepted: exact match on the main name, same country. Abu Dhabi (PPLC, 24.45, 54.40); population 1.96 M in Wikipedia, 1.81 M in GeoNames"
+Abu Dhabi,AE,2,292953,Adh Dhayd,PPL,Adh Dhaid,alternatenames,66.7,False,rejected: not the best candidate
+Abu Dhabi,AE,3,7289825,Bur Dubai,PPL,Bur Dubai,name,66.7,False,rejected: not the best candidate
+Tripoli,LY,1,2210247,Tripoli,PPLC,Tripoli,name,100.0,True,"accepted: exact match on the main name, same country. Tripoli (PPLC, 32.89, 13.19); population 1.93 M in Wikipedia, 1.30 M in GeoNames"
+Tripoli,LY,2,2212882,Sīdī Bin Zīnah,PPL,Riqdalin,alternatenames,53.3,False,rejected: not the best candidate
+Tripoli,LY,3,81302,Tobruk,PPLA,Antipyrgos,alternatenames,47.1,False,rejected: not the best candidate
+Basra,IQ,1,99532,Basrah,PPLA,Al-Basra,alternatenames,100.0,True,"accepted: exact match on a GeoNames alternate name, same country. Basrah (PPLA, 30.51, 47.78); population 1.75 M in Wikipedia, 1.33 M in GeoNames"
+Basra,IQ,2,98156,Baḥarkah,PPLA3,Barkah,alternatenames,72.7,False,rejected: not the best candidate
+Basra,IQ,3,98822,‘Aqrah,PPLA2,Akra,alternatenames,66.7,False,rejected: not the best candidate
+Muscat,OM,1,287286,Muscat,PPLC,Muscat,name,100.0,True,"accepted: exact match on the main name, same country. Muscat (PPLC, 23.58, 58.41); population 1.70 M in Wikipedia, 0.80 M in GeoNames"
+Muscat,OM,2,286621,Şalālah,PPLA,slalt,alternatenames,54.5,False,rejected: not the best candidate
+Muscat,OM,3,11814212,Maşīrah,PPL,msyrt,alternatenames,54.5,False,rejected: not the best candidate
+Oran,DZ,1,2485926,Oran,PPLA,Oran,name,100.0,True,"accepted: exact match on the main name, same country. Oran (PPLA, 35.70, -0.64); population 1.67 M in Wikipedia, 0.80 M in GeoNames"
+Oran,DZ,2,2483761,Reggane,PPL,rqan,alternatenames,75.0,False,rejected: not the best candidate
+Oran,DZ,3,2502958,Bouïra,PPLA,bo'ira,alternatenames,66.7,False,rejected: not the best candidate
+Manama,BH,1,290340,Manama,PPLC,Manama,name,100.0,True,"accepted: exact match on the main name, same country. Manama (PPLC, 26.23, 50.59); population 1.58 M in Wikipedia, 0.15 M in GeoNames, large gap: metropolitan area against city proper"
+Manama,BH,2,290332,Al Muharraq,PPL,aalmuharaq,alternatenames,50.0,False,rejected: not the best candidate
+Manama,BH,3,290247,Madīnat Ḩamad,PPL,Khamad,alternatenames,50.0,False,rejected: not the best candidate
+Mosul,IQ,1,99072,Mosul,PPLA,Mosul,name,100.0,True,"accepted: exact match on the main name, same country. Mosul (PPLA, 36.34, 43.12); population 1.58 M in Wikipedia, 1.68 M in GeoNames"
+Mosul,IQ,2,90532,Sumayl,PPLA2,Sumel,alternatenames,60.0,False,rejected: not the best candidate
+Mosul,IQ,3,99039,Al-Musayab,PPLA2,Mosayab,alternatenames,50.0,False,rejected: not the best candidate
+Medina,SA,1,109223,Madinah,PPLA,Al Medina,alternatenames,100.0,True,"accepted: exact match on a GeoNames alternate name, same country. Madinah (PPLA, 24.47, 39.61); population 1.56 M in Wikipedia, 1.30 M in GeoNames"
+Medina,SA,2,109131,Al Mithnab,PPL,Al Midnab,alternatenames,66.7,False,rejected: not the best candidate
+Medina,SA,3,109059,Al Munayzilah,PPL,Minazla,alternatenames,61.5,False,rejected: not the best candidate
+Nouakchott,MR,1,2377450,Nouakchott,PPLC,Nouakchott,name,100.0,True,"accepted: exact match on the main name, same country. Nouakchott (PPLC, 18.09, -15.98); population 1.55 M in Wikipedia, 1.18 M in GeoNames"
+Nouakchott,MR,2,2377457,Nouadhibou,PPLA,Nouadhibou,name,60.0,False,rejected: not the best candidate
+Nouakchott,MR,3,2375558,Zouérat,PPLA,Zoueiratt,alternatenames,52.6,False,rejected: not the best candidate
+Tangier,MA,1,2530335,Tangier,PPLA,Tangier,name,100.0,True,"accepted: exact match on the main name, same country. Tangier (PPLA, 35.77, -5.80); population 1.46 M in Wikipedia, 1.04 M in GeoNames"
+Tangier,MA,2,2527915,Tinghir,PPLA2,Tinghir,name,71.4,False,rejected: not the best candidate
+Tangier,MA,3,2561668,Agadir,PPLA,Agadir,name,61.5,False,rejected: not the best candidate
+Hargeisa,SO,1,57289,Hargeysa,PPLA,Hargeisa,alternatenames,100.0,True,"accepted: exact match on a GeoNames alternate name, same country. Hargeysa (PPLA, 9.56, 44.06); population 1.40 M in Wikipedia, 0.48 M in GeoNames"
+Hargeisa,SO,2,56399,Jamaame,PPL,Margherita,alternatenames,66.7,False,rejected: not the best candidate
+Hargeisa,SO,3,54225,Marka,PPLA,marika,alternatenames,57.1,False,rejected: not the best candidate
+Fez,MA,1,2548885,Fes,PPLA,Fez,alternatenames,100.0,True,"accepted: exact match on a GeoNames alternate name, same country. Fes (PPLA, 34.03, -5.00); population 1.33 M in Wikipedia, 1.19 M in GeoNames"
+Fez,MA,2,2537881,Safi,PPLA2,sa fei,alternatenames,44.4,False,rejected: not the best candidate
+Fez,MA,3,2542051,Mohammedia,PPLA3,Fedala,alternatenames,44.4,False,rejected: not the best candidate
+Agadir,MA,1,2561668,Agadir,PPLA,Agadir,name,100.0,True,"accepted: exact match on the main name, same country. Agadir (PPLA, 30.42, -9.60); population 1.30 M in Wikipedia, 0.70 M in GeoNames"
+Agadir,MA,2,2549263,Essaouira,PPLA3,Magador,alternatenames,76.9,False,rejected: not the best candidate
+Agadir,MA,3,2530335,Tangier,PPLA,Tangier,name,61.5,False,rejected: not the best candidate
+Taiz,YE,1,70225,Taiz,PPLA,Taiz,name,100.0,True,"accepted: exact match on the main name, same country. Taiz (PPLA, 13.58, 44.02); population 1.28 M in Wikipedia, 0.94 M in GeoNames"
+Taiz,YE,2,77726,Ataq,PPLA,Ataki,alternatenames,66.7,False,rejected: not the best candidate
+Taiz,YE,3,73560,Laḩij,PPLA,Lakhidzh,alternatenames,50.0,False,rejected: not the best candidate
+Erbil,IQ,1,95446,Erbil,PPLA,Erbil,name,100.0,True,"accepted: exact match on the main name, same country. Erbil (PPLA, 36.19, 44.01); population 1.24 M in Wikipedia, 1.61 M in GeoNames"
+Erbil,IQ,2,94824,Karbala,PPLA,Karbila,alternatenames,66.7,False,rejected: not the best candidate
+Erbil,IQ,3,96046,Ḩarir,PPL,Herir,alternatenames,60.0,False,rejected: not the best candidate
+Sousse,TN,1,2464915,Sousse,PPLA,Sousse,name,100.0,True,"accepted: exact match on the main name, same country. Sousse (PPLA, 35.83, 10.64); population 1.20 M in Wikipedia, 0.22 M in GeoNames, large gap: metropolitan area against city proper"
+Sousse,TN,2,2470579,Hammam Sousse,PPL,Hammam Sousse,name,63.2,False,rejected: not the best candidate
+Sousse,TN,3,2463941,Zaouiet Sousse,PPL,Zaouia Sousse,alternatenames,63.2,False,rejected: not the best candidate
+Kirkuk,IQ,1,94787,Kirkuk,PPLA,Kirkuk,name,100.0,True,"accepted: exact match on the main name, same country. Kirkuk (PPLA, 35.47, 44.39); population 1.19 M in Wikipedia, 1.03 M in GeoNames"
+Kirkuk,IQ,2,445694,'Ākra,PPL,Biuk,alternatenames,60.0,False,rejected: not the best candidate
+Kirkuk,IQ,3,96994,Dihok,PPLA,Dihuk,alternatenames,54.5,False,rejected: not the best candidate
+Marrakesh,MA,1,2542997,Marrakesh,PPLA,Marrakesh,name,100.0,True,"accepted: exact match on the main name, same country. Marrakesh (PPLA, 31.63, -8.00); population 1.15 M in Wikipedia, 1.00 M in GeoNames"
+Marrakesh,MA,2,2543549,Larache,PPLA3,Al `Ara'ish,alternatenames,66.7,False,rejected: not the best candidate
+Marrakesh,MA,3,2537881,Safi,PPLA2,asfy  mraksh,alternatenames,60.0,False,rejected: not the best candidate
+Irbid,JO,1,248946,Irbid,PPLA,Irbid,name,100.0,True,"accepted: exact match on the main name, same country. Irbid (PPLA, 32.56, 35.85); population 1.09 M in Wikipedia, 0.57 M in GeoNames"
+Irbid,JO,2,246013,Wādī as Sīr,PPLA2,Wadi Sir,alternatenames,46.2,False,rejected: not the best candidate
+Irbid,JO,3,250624,Qīr Moāv,PPL,Kir Moab,alternatenames,46.2,False,rejected: not the best candidate
+Hofuf,SA,1,109571,Al Hufūf,PPL,Al Hofuf,alternatenames,100.0,True,"accepted: exact match on a GeoNames alternate name, same country. Al Hufūf (PPL, 25.36, 49.59); population 1.07 M in Wikipedia, 0.29 M in GeoNames"
+Hofuf,SA,2,107968,Ta’if,PPL,Toif,alternatenames,44.4,False,rejected: not the best candidate
+Hofuf,SA,3,110250,Afif,PPL,Afif,name,44.4,False,rejected: not the best candidate
+Najaf,IQ,1,98860,Najaf,PPLA,Najaf,name,100.0,True,"accepted: exact match on the main name, same country. Najaf (PPLA, 32.03, 44.35); population 1.07 M in Wikipedia, 0.48 M in GeoNames"
+Najaf,IQ,2,98854,Nasiriyah,PPLA,Nasirija,alternatenames,61.5,False,rejected: not the best candidate
+Najaf,IQ,3,92052,Rānyah,PPLA2,Ran'ja,alternatenames,60.0,False,rejected: not the best candidate
+Al Ain,AE,1,292913,Al Ain City,PPL,Al Ain City,name,100.0,True,"accepted: exact match on the main name, same country. Al Ain City (PPL, 24.19, 55.76); population 1.06 M in Wikipedia, 0.85 M in GeoNames"
+Al Ain,AE,2,290503,Warīsān,PPL,Warīsān,name,60.0,False,rejected: not the best candidate
+Al Ain,AE,3,292862,Ḩattā,PPL,Hajrain,alternatenames,60.0,False,rejected: not the best candidate
+Khamis Mushait,SA,1,105072,Khamis Mushait,PPL,Khamis Mushait,name,100.0,True,"accepted: exact match on the main name, same country. Khamis Mushait (PPL, 18.30, 42.73); population 1.05 M in Wikipedia, 0.39 M in GeoNames"
+Khamis Mushait,SA,2,102527,Sakakah,PPLA,sai ka kai,alternatenames,58.3,False,rejected: not the best candidate
+Khamis Mushait,SA,3,108918,Qaisumah,PPL,kaisuma,alternatenames,57.1,False,rejected: not the best candidate
+Aden,YE,1,415189,Aden,PPLA,Aden,name,100.0,True,"accepted: exact match on the main name, same country. Aden (PPLA, 12.78, 45.04); population 1.02 M in Wikipedia, 1.08 M in GeoNames"
+Aden,YE,2,71137,Sanaa,PPLC,Sano,alternatenames,50.0,False,rejected: not the best candidate
+Aden,YE,3,70225,Taiz,PPLA,Taez,alternatenames,50.0,False,rejected: not the best candidate

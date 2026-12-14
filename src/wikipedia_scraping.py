@@ -1,124 +1,84 @@
-"""Extract the Wikipedia population table for the Arab World Cities project."""
+"""wikipedia_scraping.py — ethical scraper for the Wikipedia list of Arab cities.
 
-import argparse
-import os
+The page is downloaded once into data/raw; every later run reads that snapshot.
+"""
+
 import re
 import time
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 from urllib.robotparser import RobotFileParser
 
 import pandas as pd
-import requests
+
+from common import CFG, WIKIPEDIA_HTML, http_session
+
+FOOTNOTE = re.compile(r"\[[^\[\]]+\]")                     # [4], [a]
+POPULATION = re.compile(                                   # 1,234,567 (2020 census)
+    r"(?P<number>\d{1,3}(?:,\d{3})+|\d+)"
+    r"(?:\s*\((?P<year>(?:18|19|20)\d{2})(?:\s+(?:est\.?|census))?\))?", re.IGNORECASE)
 
 
-ROOT = Path(__file__).resolve().parents[1]
-PAGE_URL = "https://en.wikipedia.org/wiki/List_of_largest_cities_in_the_Arab_world"
-ROBOTS_URL = "https://en.wikipedia.org/robots.txt"
-RAW_HTML = ROOT / "data/raw/wikipedia_arab_cities.html"
-OUTPUT_CSV = ROOT / "data/interim/wikipedia_cities.csv"
-FOOTNOTE = re.compile(r"\[[^\[\]]+\]")
-NUMBER = r"(?:\d{1,3}(?:,\d{3})+|\d+)"
-YEAR = r"(?:18|19|20)\d{2}"
-
-
-def download_if_missing(path, contact_email):
-    """Check the site's access rules before retrieving an uncached snapshot."""
+def download_page(path: Path, contact_email: str) -> bool:
+    """Fetch the page once, after checking robots.txt. Returns False if already cached."""
     if path.exists():
-        return
+        return False
     if not contact_email or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", contact_email):
-        raise ValueError("Supply a contact email to download an uncached page.")
-
-    agent = "ArabWorldCitiesCourse/1.0"
-    headers = {"User-Agent": f"{agent} (contact: {contact_email})"}
-    with requests.Session() as session:
-        session.headers.update(headers)
-        rules = session.get(ROBOTS_URL, timeout=30, allow_redirects=False)
-        if rules.status_code != 200:
-            raise RuntimeError(f"Could not verify robots.txt (HTTP {rules.status_code}).")
+        raise ValueError("Wikipedia download needs a contact email (config.yaml, http.contact_email).")
+    source, http = CFG["sources"]["wikipedia"], CFG["http"]
+    with http_session(contact_email) as session:
+        rules = session.get(source["robots_url"], timeout=http["timeout_sec"])
+        rules.raise_for_status()
         robots = RobotFileParser()
         robots.parse(rules.text.splitlines())
-        if not robots.can_fetch(agent, PAGE_URL):
+        if not robots.can_fetch(http["user_agent"], source["url"]):
             raise PermissionError("robots.txt disallows this page for our scraper.")
-        rate = robots.request_rate(agent)
-        interval = rate.seconds / rate.requests if rate and rate.requests else 0
-        time.sleep(max(1, robots.crawl_delay(agent) or 0, interval))
-        page = session.get(PAGE_URL, timeout=30, allow_redirects=False)
-        if page.status_code != 200:
-            raise RuntimeError(f"Wikipedia returned HTTP {page.status_code}.")
-
+        time.sleep(max(1, http["delay_sec"], float(robots.crawl_delay(http["user_agent"]) or 0)))
+        page = session.get(source["url"], timeout=http["timeout_sec"])
+        page.raise_for_status()
     path.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(dir=path.parent, suffix=".html", delete=False) as temp:
-        staged = Path(temp.name)
-    try:
-        staged.write_bytes(page.content)
-        extract_cities(staged)  # Keep error pages out of the raw cache.
-        try:
-            if not path.exists():
-                staged.replace(path)  # Publish a complete snapshot without replacing one.
-        except OSError:
-            pass
-    finally:
-        staged.unlink(missing_ok=True)
+    path.write_bytes(page.content)
+    return True
 
 
-def parse_population(raw):
-    """Keep citation markers and accept an optional year after the count."""
-    notes = " ".join(FOOTNOTE.findall(raw))
-    text = FOOTNOTE.sub("", raw).strip()
+def split_footnotes(text: str) -> tuple[str, str]:
+    """'968 CE[4][5]' -> ('968 CE', '[4] [5]')."""
+    return " ".join(FOOTNOTE.sub("", text).split()), " ".join(FOOTNOTE.findall(text))
+
+
+def parse_population(raw: str) -> tuple[int | None, int | None, str]:
+    """Separate the number, its year and its footnotes.
+
+    '1,234,567 (2020 census)[4]' -> (1234567, 2020, '[4]')
+    """
+    text, notes = split_footnotes(raw)
     if text in {"", "—", "–", "-", "N/A"}:
         return None, None, notes
-    match = re.fullmatch(rf"({NUMBER})(?:\s*\(({YEAR})(?:\s+(?:est\.?|census))?\))?", text,
-                         flags=re.IGNORECASE)
+    match = POPULATION.fullmatch(text)
     if not match:
         raise ValueError(f"Unrecognized population format: {raw!r}")
-    count, year = match.groups()
-    return int(count.replace(",", "")), int(year) if year else None, notes
+    year = match["year"]
+    return int(match["number"].replace(",", "")), int(year) if year else None, notes
 
 
-def extract_cities(path=RAW_HTML):
+def extract_cities(path: Path = WIKIPEDIA_HTML) -> pd.DataFrame:
+    """Read the cities table from the saved page, one row per city."""
     tables = pd.read_html(path, encoding="utf-8", thousands=None, keep_default_na=False)
-    required = {"City", "Country", "Population"}
-    matches = [table for table in tables if required.issubset(table.columns)]
-    if len(matches) != 1 or matches[0].empty:
-        raise ValueError(f"Expected one nonempty city population table, found {len(matches)}.")
-    source = matches[0]
-    cities = pd.DataFrame()
-    for label in ["City", "Country"]:
-        names = source[label].astype("string").str.replace(FOOTNOTE, "", regex=True)
-        cities[label.lower()] = names.str.split().str.join(" ")
-    cities["population_raw"] = source["Population"].astype("string")
-    parsed = [parse_population(value) for value in cities["population_raw"]]
-    cities["population_wiki"] = pd.array([row[0] for row in parsed], dtype="Int64")
-    cities["population_year"] = pd.array([row[1] for row in parsed], dtype="Int64")
-    cities["population_footnotes"] = [row[2] for row in parsed]
-    return cities
+    tables = [t for t in tables if {"City", "Country", "Population"}.issubset(t.columns)]
+    if len(tables) != 1 or tables[0].empty:
+        raise ValueError(f"Expected one city population table, found {len(tables)}.")
+    table = tables[0].astype(str)
 
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--html", type=Path, default=RAW_HTML)
-    parser.add_argument("--output", type=Path, default=OUTPUT_CSV)
-    parser.add_argument("--download", action="store_true", help="Fetch only if the HTML is missing.")
-    parser.add_argument("--contact-email", help="Contact address for a live download.")
-    args = parser.parse_args()
-    if args.output.resolve() == args.html.resolve():
-        parser.error("Choose an output file separate from the raw HTML snapshot.")
-    if args.download:
-        download_if_missing(args.html, args.contact_email)
-    if not args.html.is_file():
-        parser.error("Missing cached HTML. Provide --html or use --download with --contact-email.")
-    cities = extract_cities(args.html)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(dir=args.output.parent, delete=False) as temp:
-        staged = Path(temp.name)
-    try:
-        cities.to_csv(staged, index=False, encoding="utf-8", lineterminator="\n")
-        staged.replace(args.output)
-    finally:
-        staged.unlink(missing_ok=True)
-    print(f"Saved {len(cities)} city rows to {args.output}.")
-
-
-if __name__ == "__main__":
-    main()
+    population = [parse_population(v) for v in table["Population"]]
+    founding = [split_footnotes(v) for v in table["Founding date"]]
+    return pd.DataFrame({
+        "wiki_rank": pd.to_numeric(table["Rank"]),
+        "wiki_city": [split_footnotes(v)[0] for v in table["City"]],
+        "wiki_country": [split_footnotes(v)[0] for v in table["Country"]],
+        "population_raw": table["Population"],
+        "wiki_population": pd.array([p[0] for p in population], dtype="Int64"),
+        "population_year": pd.array([p[1] for p in population], dtype="Int64"),
+        "population_footnotes": [p[2] for p in population],
+        "founding_date_raw": table["Founding date"],
+        "founding_date": [f[0] for f in founding],
+        "founding_footnotes": [f[1] for f in founding],
+    })

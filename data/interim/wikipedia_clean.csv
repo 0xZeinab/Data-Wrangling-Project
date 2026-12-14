@@ -1,47 +1,47 @@
-rank,wiki_city,wiki_country,country_code,city_norm,wiki_population,wiki_population_raw,founding_date,founding_date_refs,population_definition
-1,Cairo,Egypt,EG,cairo,23200000,23200000,968 CE,4,"as published (mix of city proper / metro, see source)"
-2,Baghdad,Iraq,IQ,baghdad,8000000,8000000,762 CE,5,"as published (mix of city proper / metro, see source)"
-3,Riyadh,Saudi Arabia,SA,riyadh,7900000,7900000,1746 CE,6,"as published (mix of city proper / metro, see source)"
-4,Khartoum,Sudan,SD,khartoum,7400000,7400000,1824 CE,7,"as published (mix of city proper / metro, see source)"
-5,Dubai,United Arab Emirates,AE,dubai,6650000,6650000,1833 CE,8,"as published (mix of city proper / metro, see source)"
-6,Alexandria,Egypt,EG,alexandria,6350000,6350000,332 BCE,9,"as published (mix of city proper / metro, see source)"
-7,Amman,Jordan,JO,amman,6300000,6300000,7250 BCE,10;11,"as published (mix of city proper / metro, see source)"
-8,Kuwait City,Kuwait,KW,kuwait,4825000,4825000,1613 CE,12,"as published (mix of city proper / metro, see source)"
-9,Casablanca,Morocco,MA,casablanca,4500000,4500000,7th century,13,"as published (mix of city proper / metro, see source)"
-10,Algiers,Algeria,DZ,algiers,4400000,4400000,944 CE,14,"as published (mix of city proper / metro, see source)"
-11,Damascus,Syria,SY,damascus,4050000,4050000,"~8,000–10,000 BCE",15,"as published (mix of city proper / metro, see source)"
-12,Jeddah,Saudi Arabia,SA,jeddah,4000000,4000000,522 BCE,16,"as published (mix of city proper / metro, see source)"
-13,Sanaa,Yemen,YE,sanaa,3400000,3400000,~500 BCE (possibly earlier),17,"as published (mix of city proper / metro, see source)"
-14,Dammam,Saudi Arabia,SA,dammam,3000000,3000000,1923,,"as published (mix of city proper / metro, see source)"
-15,Tunis,Tunisia,TN,tunis,2775000,2775000,814 BCE,18,"as published (mix of city proper / metro, see source)"
-16,Mecca,Saudi Arabia,SA,mecca,2775000,2775000,2nd century CE,19,"as published (mix of city proper / metro, see source)"
-17,Doha,Qatar,QA,doha,2700000,2700000,1823 CE,20,"as published (mix of city proper / metro, see source)"
-18,Mogadishu,Somalia,SO,mogadishu,2325000,2325000,10th Century,21,"as published (mix of city proper / metro, see source)"
-19,Rabat,Morocco,MA,rabat,2150000,2150000,10th century,22,"as published (mix of city proper / metro, see source)"
-20,Aleppo,Syria,SY,aleppo,2025000,2025000,"~5,000 BCE",23,"as published (mix of city proper / metro, see source)"
-21,Gaza City,Palestine,PS,gaza,1990000,1990000,15th century BC,,"as published (mix of city proper / metro, see source)"
-22,Beirut,Lebanon,LB,beirut,1970000,1970000,~3000 BCE (outer estimate),24,"as published (mix of city proper / metro, see source)"
-23,Abu Dhabi,United Arab Emirates,AE,abu dhabi,1960000,1960000,1761 CE,25,"as published (mix of city proper / metro, see source)"
-24,Tripoli,Libya,LY,tripoli,1930000,1930000,7th century BC,,"as published (mix of city proper / metro, see source)"
-25,Basra,Iraq,IQ,basra,1750000,1750000,636 AD,,"as published (mix of city proper / metro, see source)"
-26,Muscat,Oman,OM,muscat,1700000,1700000,550 BCE,,"as published (mix of city proper / metro, see source)"
-27,Oran,Algeria,DZ,oran,1670000,1670000,AD 944,,"as published (mix of city proper / metro, see source)"
-28,Manama,Bahrain,BH,manama,1580000,1580000,1345 or earlier,,"as published (mix of city proper / metro, see source)"
-29,Mosul,Iraq,IQ,mosul,1580000,1580000,~700 BCE,,"as published (mix of city proper / metro, see source)"
-30,Medina,Saudi Arabia,SA,medina,1560000,1560000,9th century BC,,"as published (mix of city proper / metro, see source)"
-31,Nouakchott,Mauritania,MR,nouakchott,1550000,1550000,1903,26,"as published (mix of city proper / metro, see source)"
-32,Tangier,Morocco,MA,tangier,1460000,1460000,10th century BCE,27;28,"as published (mix of city proper / metro, see source)"
-33,Hargeisa,Somalia,SO,hargeisa,1401000,1401000,1860,29;30;31,"as published (mix of city proper / metro, see source)"
-34,Fez,Morocco,MA,fez,1330000,1330000,789,,"as published (mix of city proper / metro, see source)"
-35,Agadir,Morocco,MA,agadir,1300000,1300000,12th century,,"as published (mix of city proper / metro, see source)"
-36,Taiz,Yemen,YE,taiz,1276000,1276000,first half of the 12th century CE,32,"as published (mix of city proper / metro, see source)"
-37,Erbil,Iraq,IQ,erbil,1240000,1240000,~2300 BCE,,"as published (mix of city proper / metro, see source)"
-38,Sousse,Tunisia,TN,sousse,1200000,1200000,800–909,33,"as published (mix of city proper / metro, see source)"
-39,Kirkuk,Iraq,IQ,kirkuk,1190000,1190000,2335 BC,34,"as published (mix of city proper / metro, see source)"
-40,Marrakesh,Morocco,MA,marrakesh,1150000,1150000,1070,,"as published (mix of city proper / metro, see source)"
-41,Irbid,Jordan,JO,irbid,1090000,1090000,"~3,200 BCE (possibly earlier)",,"as published (mix of city proper / metro, see source)"
-42,Hofuf,Saudi Arabia,SA,hofuf,1070000,1070000,1871,35,"as published (mix of city proper / metro, see source)"
-43,Najaf,Iraq,IQ,najaf,1070000,1070000,791 AD,36,"as published (mix of city proper / metro, see source)"
-44,Al Ain,United Arab Emirates,AE,ain,1060000,1060000,985 CE,37,"as published (mix of city proper / metro, see source)"
-45,Khamis Mushait,Saudi Arabia,SA,khamis mushait,1050000,1050000,1760s,38;39,"as published (mix of city proper / metro, see source)"
-46,Aden,Yemen,YE,aden,1021000,1021000,8th century BC,40,"as published (mix of city proper / metro, see source)"
+wiki_rank,wiki_city,wiki_country,population_raw,wiki_population,population_year,population_footnotes,founding_date_raw,founding_date,founding_footnotes,country_code,weather_file
+1,Cairo,Egypt,"23,200,000",23200000,,,968 CE[4],968 CE,[4],EG,cairo_EG.json
+2,Baghdad,Iraq,"8,000,000",8000000,,,762 CE[5],762 CE,[5],IQ,baghdad_IQ.json
+3,Riyadh,Saudi Arabia,"7,900,000",7900000,,,1746 CE[6],1746 CE,[6],SA,riyadh_SA.json
+4,Khartoum,Sudan,"7,400,000",7400000,,,1824 CE[7],1824 CE,[7],SD,khartoum_SD.json
+5,Dubai,United Arab Emirates,"6,650,000",6650000,,,1833 CE[8],1833 CE,[8],AE,dubai_AE.json
+6,Alexandria,Egypt,"6,350,000",6350000,,,332 BCE[9],332 BCE,[9],EG,alexandria_EG.json
+7,Amman,Jordan,"6,300,000",6300000,,,7250 BCE[10][11],7250 BCE,[10] [11],JO,amman_JO.json
+8,Kuwait City,Kuwait,"4,825,000",4825000,,,1613 CE[12],1613 CE,[12],KW,kuwait_city_KW.json
+9,Casablanca,Morocco,"4,500,000",4500000,,,7th century[13],7th century,[13],MA,casablanca_MA.json
+10,Algiers,Algeria,"4,400,000",4400000,,,944 CE[14],944 CE,[14],DZ,algiers_DZ.json
+11,Damascus,Syria,"4,050,000",4050000,,,"~8,000–10,000 BCE[15]","~8,000–10,000 BCE",[15],SY,damascus_SY.json
+12,Jeddah,Saudi Arabia,"4,000,000",4000000,,,522 BCE[16],522 BCE,[16],SA,jeddah_SA.json
+13,Sanaa,Yemen,"3,400,000",3400000,,,~500 BCE (possibly earlier)[17],~500 BCE (possibly earlier),[17],YE,sanaa_YE.json
+14,Dammam,Saudi Arabia,"3,000,000",3000000,,,1923,1923,,SA,dammam_SA.json
+15,Tunis,Tunisia,"2,775,000",2775000,,,814 BCE[18],814 BCE,[18],TN,tunis_TN.json
+16,Mecca,Saudi Arabia,"2,775,000",2775000,,,2nd century CE[19],2nd century CE,[19],SA,mecca_SA.json
+17,Doha,Qatar,"2,700,000",2700000,,,1823 CE[20],1823 CE,[20],QA,doha_QA.json
+18,Mogadishu,Somalia,"2,325,000",2325000,,,10th Century[21],10th Century,[21],SO,mogadishu_SO.json
+19,Rabat,Morocco,"2,150,000",2150000,,,10th century[22],10th century,[22],MA,rabat_MA.json
+20,Aleppo,Syria,"2,025,000",2025000,,,"~5,000 BCE[23]","~5,000 BCE",[23],SY,aleppo_SY.json
+21,Gaza City,Palestine,"1,990,000",1990000,,,15th century BC,15th century BC,,PS,gaza_city_PS.json
+22,Beirut,Lebanon,"1,970,000",1970000,,,~3000 BCE (outer estimate)[24],~3000 BCE (outer estimate),[24],LB,beirut_LB.json
+23,Abu Dhabi,United Arab Emirates,"1,960,000",1960000,,,1761 CE[25],1761 CE,[25],AE,abu_dhabi_AE.json
+24,Tripoli,Libya,"1,930,000",1930000,,,7th century BC,7th century BC,,LY,tripoli_LY.json
+25,Basra,Iraq,"1,750,000",1750000,,,636 AD,636 AD,,IQ,basra_IQ.json
+26,Muscat,Oman,"1,700,000",1700000,,,550 BCE,550 BCE,,OM,muscat_OM.json
+27,Oran,Algeria,"1,670,000",1670000,,,AD 944,AD 944,,DZ,oran_DZ.json
+28,Manama,Bahrain,"1,580,000",1580000,,,1345 or earlier,1345 or earlier,,BH,manama_BH.json
+29,Mosul,Iraq,"1,580,000",1580000,,,~700 BCE,~700 BCE,,IQ,mosul_IQ.json
+30,Medina,Saudi Arabia,"1,560,000",1560000,,,9th century BC,9th century BC,,SA,medina_SA.json
+31,Nouakchott,Mauritania,"1,550,000",1550000,,,1903[26],1903,[26],MR,nouakchott_MR.json
+32,Tangier,Morocco,"1,460,000",1460000,,,10th century BCE[27][28],10th century BCE,[27] [28],MA,tangier_MA.json
+33,Hargeisa,Somalia,"1,401,000",1401000,,,1860[29][30][31],1860,[29] [30] [31],SO,hargeisa_SO.json
+34,Fez,Morocco,"1,330,000",1330000,,,789,789,,MA,fez_MA.json
+35,Agadir,Morocco,"1,300,000",1300000,,,12th century,12th century,,MA,agadir_MA.json
+36,Taiz,Yemen,"1,276,000",1276000,,,first half of the 12th century CE[32],first half of the 12th century CE,[32],YE,taiz_YE.json
+37,Erbil,Iraq,"1,240,000",1240000,,,~2300 BCE,~2300 BCE,,IQ,erbil_IQ.json
+38,Sousse,Tunisia,"1,200,000",1200000,,,800–909[33],800–909,[33],TN,sousse_TN.json
+39,Kirkuk,Iraq,"1,190,000",1190000,,,2335 BC[34],2335 BC,[34],IQ,kirkuk_IQ.json
+40,Marrakesh,Morocco,"1,150,000",1150000,,,1070,1070,,MA,marrakesh_MA.json
+41,Irbid,Jordan,"1,090,000",1090000,,,"~3,200 BCE (possibly earlier)","~3,200 BCE (possibly earlier)",,JO,irbid_JO.json
+42,Hofuf,Saudi Arabia,"1,070,000",1070000,,,1871[35],1871,[35],SA,hofuf_SA.json
+43,Najaf,Iraq,"1,070,000",1070000,,,791 AD[36],791 AD,[36],IQ,najaf_IQ.json
+44,Al Ain,United Arab Emirates,"1,060,000",1060000,,,985 CE[37],985 CE,[37],AE,al_ain_AE.json
+45,Khamis Mushait,Saudi Arabia,"1,050,000",1050000,,,1760s[38][39],1760s,[38] [39],SA,khamis_mushait_SA.json
+46,Aden,Yemen,"1,021,000",1021000,,,8th century BC[40],8th century BC,[40],YE,aden_YE.json

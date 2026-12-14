@@ -14,7 +14,7 @@ The included 2025 snapshot works without a server, Python, an API key or an inte
 The atlas reads a local snapshot. Run the following commands from the repository root using the Python environment described in [How to Run](../README.md#3-how-to-run). If your final CSV files are already current, skip the first command.
 
 ```sh
-python pipeline.py
+python src/pipeline.py
 python gui/refresh.py
 ```
 

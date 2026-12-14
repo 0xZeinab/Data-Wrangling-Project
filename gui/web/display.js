@@ -55,7 +55,7 @@ function climateGrid(rows){
  icons();
 }
 function methodStrip(){
- return `<div class="pipeline">${[['map-pinned','46','Project cities'],['calendar-days','16,790','Daily records'],['chart-line','552','Monthly summaries'],['shield-check','18/18','Validation checks']].map(([symbol,n,label])=>`<div>${icon(symbol)}<div><b>${n}</b><small>${label}</small></div></div>`).join('')}</div>`;
+ return `<div class="pipeline">${[['map-pinned','46','Project cities'],['calendar-days','16,790','Daily records'],['chart-line','552','Monthly summaries'],['shield-check','19/19','Validation checks']].map(([symbol,n,label])=>`<div>${icon(symbol)}<div><b>${n}</b><small>${label}</small></div></div>`).join('')}</div>`;
 }
 function methodCards(){
  const content=$('.method');

@@ -1,1 +1,1 @@
-reject_reason,reject_step
+reject_reason,reject_step,date_local,temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum,weather_file,timezone,api_latitude,api_longitude,api_utc_offset_hours,country_code

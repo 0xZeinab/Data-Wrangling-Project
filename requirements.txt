@@ -1,5 +1,5 @@
 # requirements.txt — Project 13: Arab World Cities Dataset
-# Pin exact versions used during development for reproducibility.
+# Python 3.12 or newer (required by numpy 2.5). Pin exact versions used during development for reproducibility.
 # Install with: pip install -r requirements.txt
 
 # HTTP requests with retry/timeout support
@@ -16,14 +16,14 @@ rapidfuzz==3.14.6
 # YAML config reading
 PyYAML==6.0.3
 
-# HTML table parsing for pandas.read_html (Wikipedia scraping, role 3)
+# HTML table parsing for pandas.read_html (Wikipedia scraping)
 lxml==6.1.3
 
-# Unit tests (tests/test_clean.py)
+# Unit tests
 pytest==9.1.1
 
-# Plotting with pandas (.plot uses matplotlib) — Role 5 figures
+# Plotting with pandas (.plot uses matplotlib), used for the figures
 matplotlib==3.10.7
 
-# IANA time zone database for zoneinfo (Windows has none built in) — Role 5 dates
+# IANA time zone database for zoneinfo (Windows has none built in), used for dates
 tzdata==2025.2

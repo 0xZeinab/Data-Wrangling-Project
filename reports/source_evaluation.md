@@ -38,7 +38,7 @@ The downloaded GeoNames dataset was inspected using Python and pandas.
 - Total columns: **19**.
 - Data types: 3 integer columns, 3 floating-point columns, and 13 object columns.
 - Unique city names: 32,374.
-- Unique country codes: 243.
+- Unique country codes: 244.
 - Duplicate rows: 0.
 - Duplicate GeoNames IDs: 0.
 
@@ -60,13 +60,13 @@ The inspection identified the following missing values:
 | admin4_code | 31,094 | 90.79% |
 | elevation | 29,752 | 86.87% |
 | admin3_code | 19,297 | 56.34% |
-| admin2_code | 5,199 | 15.18% |
+| admin2_code | 5,116 | 14.94% |
 | alternatenames | 3,343 | 9.76% |
 | admin1_code | 25 | 0.07% |
-| country_code | 19 | 0.06% |
 
 Additional observations:
 
+- pandas reads Namibia's country code `NA` as missing (19 rows) unless `keep_default_na=False`; the project reads it correctly.
 - Three records have a population value of zero; these records are outside the selected Arab-country subset.
 - The `dem` column contains -9999 values, which represent missing elevation-model data.
 - The `feature_class` column contains only the value `P`, representing populated places.
@@ -163,7 +163,7 @@ The weather variables were successfully converted into numerical columns, while 
 - API requests may fail or return incomplete responses.
 - Returned coordinates may represent a nearby grid point rather than the exact requested coordinates.
 - Weather observations must be associated with the correct city and time zone.
-- The current inspection covers Cairo only and does not establish the quality or completeness of responses for all Arab cities.
+- This section inspects the Cairo sample. All 46 responses are profiled in [data_quality_report.md](data_quality_report.md).
 
 ### Planned Handling
 
@@ -175,7 +175,7 @@ The weather variables were successfully converted into numerical columns, while 
 - Convert and standardize dates and time zones during the dates and transformation stage.
 - Record failed or incomplete requests.
 
-**Important:** The current Cairo response is a sample used for source inspection and profiling. Fetching one year of weather data for every selected city remains part of the API ingestion and integration stage.
+The Cairo response is kept as `data/raw/openmeteo_cairo_sample_2026-11-21.json`. The pipeline uses the 46 city files in `data/raw/weather_2026-11-21`.
 
 ---
 
@@ -260,7 +260,7 @@ The extracted population column was successfully interpreted as numerical data d
 
 ### Known Defects and Limitations
 
-- Population figures refer to different years.
+- The table gives no year for its population figures, so they may refer to different years.
 - Population definitions may refer to city proper or metropolitan areas.
 - Footnotes and source-specific information may require additional interpretation.
 - English city spellings may differ from GeoNames.
@@ -298,17 +298,6 @@ The sources have different structures, coverage, and quality characteristics. Co
 
 The initial profiling results establish a baseline for the subsequent pipeline stages. Raw source files must remain unchanged to ensure reproducibility and traceability.
 
-### Scope and Status of This Evaluation
+### Status
 
-This report documents source evaluation and the initial inspection of the collected data.
-
-The following activities remain part of subsequent team responsibilities:
-
-- Full weather data ingestion for all selected cities.
-- Ethical scraping and additional population text processing.
-- Missing-value treatment and fuzzy matching.
-- Date and time-zone transformation.
-- Data integration and match review.
-- Final validation and publishing.
-
-The findings in this report should be updated if additional data collection reveals new source limitations or quality issues.
+All planned handling above is implemented. Results: [data_quality_report.md](data_quality_report.md) for the full profile, [cleaning_changelog.csv](cleaning_changelog.csv) for the rules, and [integration_report.md](integration_report.md) for the matching.

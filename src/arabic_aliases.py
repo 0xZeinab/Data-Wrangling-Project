@@ -1,48 +1,50 @@
-"""Build comparison keys for Arabic-script alternate names in GeoNames."""
+"""arabic_aliases.py — one Arabic name per city, from the GeoNames alternate names."""
 
-import csv
 import re
 import unicodedata
-from pathlib import Path
 
 import pandas as pd
 
+from common import CFG
 
-ROOT = Path(__file__).resolve().parents[1]
-GEONAMES = ROOT / "data/raw/cities15000.zip"
-OUTPUT = ROOT / "data/interim/geonames_arabic_aliases.csv"
-ARAB_LEAGUE = set("DZ BH KM DJ EG IQ JO KW LB LY MR MA OM PS QA SA SO SD SY TN AE YE".split())
-ALEF_AND_YA = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ـ": None})
-HARAKAT = re.compile(r"[\u064b-\u0652\u0670]")
+HARAKAT = re.compile(r"[\u064b-\u0652\u0670\u0640]")       # short vowels and tatweel
+ARABIC_ONLY = re.compile(r"(?!ئ)[\u0621-\u063a\u0641-\u064a ]+")   # no Persian, Urdu or Kurdish spelling
+SAME_LETTER = str.maketrans("أإآٱىة", "اااايه")
 
 
-def normalize_arabic_name(name):
-    """Fold common spelling variants for lookup while preserving the source alias."""
-    text = unicodedata.normalize("NFKC", name).translate(ALEF_AND_YA)
-    text = HARAKAT.sub("", text)
-    return " ".join(text.split())
+def clean_spelling(name: str) -> str:
+    """Remove harakat and tatweel, final alef maqsura -> ya, shrink letters repeated 3+ times."""
+    text = HARAKAT.sub("", unicodedata.normalize("NFKC", name)).replace("ى", "ي")
+    return " ".join(re.sub(r"(.)\1{2,}", r"\1", text).split())
 
 
-def has_arabic_letters(text):
-    return any(unicodedata.name(char, "").startswith("ARABIC LETTER") for char in text)
+def normalize_arabic_name(name: str) -> str:
+    """Comparison key: 'الإسكندرية', 'الاسكندرية' and 'اسكندريه' all become 'اسكندريه'."""
+    return re.sub(r"^ال(?=..)", "", clean_spelling(name).translate(SAME_LETTER))
 
 
-def extract_aliases(path=GEONAMES):
-    # GeoNames has no header: columns 0, 3 and 8 are ID, alternate names and country.
-    cities = pd.read_csv(path, sep="\t", header=None, usecols=[0, 3, 8],
-                         dtype=str, keep_default_na=False, quoting=csv.QUOTE_NONE)
-    cities.columns = ["geonameid", "alternate_names", "country_code"]
-    rows = []
-    for city in cities[cities.country_code.isin(ARAB_LEAGUE)].itertuples(index=False):
-        for alias in dict.fromkeys(city.alternate_names.split(",")):
-            key = normalize_arabic_name(alias)
-            if has_arabic_letters(key):
-                rows.append((city.geonameid, city.country_code, alias, key))
-    return pd.DataFrame(rows, columns=["geonameid", "country_code", "alias_raw", "alias_normalized"])
+def arabic_names(geonames: pd.DataFrame) -> pd.DataFrame:
+    """Explode the packed alternatenames cell and choose one Arabic name per city.
 
-
-if __name__ == "__main__":
-    aliases = extract_aliases()
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    aliases.to_csv(OUTPUT, index=False, encoding="utf-8", lineterminator="\n")
-    print(f"Saved {len(aliases)} aliases for {aliases.geonameid.nunique()} cities.")
+    The name written in the most variants wins, then the one with fewer words, then the shorter.
+    Among its variants we keep the fullest spelling: with the article, hamza and ta marbuta.
+    Names corrected after a review are in config.yaml, arabic_name_overrides.
+    """
+    names = (geonames[["geonameid", "alternatenames"]].dropna()
+             .assign(variant=lambda d: d["alternatenames"].str.split(",")).explode("variant"))
+    names["arabic_name"] = names["variant"].map(clean_spelling)
+    names = names[names["arabic_name"].str.fullmatch(ARABIC_ONLY)].copy()
+    names["key"] = names["arabic_name"].map(normalize_arabic_name)
+    names["variants"] = names.groupby(["geonameid", "key"])["key"].transform("count")
+    names["words"] = names["key"].str.count(" ")
+    names["length"] = names["key"].str.len()
+    names["no_article"] = ~names["arabic_name"].str.startswith("ال")
+    # In Unicode order the hamza forms come before plain alef, and ta marbuta before ha.
+    best = (names.sort_values(["variants", "words", "length", "no_article", "arabic_name"],
+                              ascending=[False, True, True, True, True])
+                 .drop_duplicates("geonameid")[["geonameid", "arabic_name"]]
+                 .assign(name_source="GeoNames").set_index("geonameid"))
+    for geonameid, name in CFG["arabic_name_overrides"].items():
+        if str(geonameid) in best.index:
+            best.loc[str(geonameid)] = [name, "override"]
+    return best.sort_index().reset_index()
