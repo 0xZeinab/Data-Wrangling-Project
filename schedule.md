@@ -65,15 +65,35 @@ fi
 TIMESTAMP=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
 echo "[${TIMESTAMP}] STARTING ARAB WORLD CITIES PIPELINE" >> "${CRON_LOG}"
 
-# Run master pipeline offline (cached raw assets)
-if python3 pipeline.py >> "${CRON_LOG}" 2>&1; then
-    END_TIME=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+# Run master pipeline offline with automated retry loop (up to 3 attempts, exponential backoff)
+MAX_RETRIES=3
+BACKOFF_SEC=30
+ATTEMPT=1
+STATUS=1
+
+while [[ ${ATTEMPT} -le ${MAX_RETRIES} ]]; do
+    echo "[$(date -u +"%Y-%m-%dT%H:%M:%SZ")] Attempt ${ATTEMPT}/${MAX_RETRIES}..." >> "${CRON_LOG}"
+    if python3 pipeline.py >> "${CRON_LOG}" 2>&1; then
+        STATUS=0
+        break
+    else
+        STATUS=$?
+        echo "[$(date -u +"%Y-%m-%dT%H:%M:%SZ")] Attempt ${ATTEMPT} failed (exit ${STATUS})." >> "${CRON_LOG}"
+        if [[ ${ATTEMPT} -lt ${MAX_RETRIES} ]]; then
+            SLEEP_FOR=$(( BACKOFF_SEC * ATTEMPT ))
+            echo "[$(date -u +"%Y-%m-%dT%H:%M:%SZ")] Retrying in ${SLEEP_FOR}s..." >> "${CRON_LOG}"
+            sleep "${SLEEP_FOR}"
+        fi
+    fi
+    ATTEMPT=$(( ATTEMPT + 1 ))
+done
+
+END_TIME=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+if [[ ${STATUS} -eq 0 ]]; then
     echo "[${END_TIME}] PIPELINE COMPLETED SUCCESSFULLY" >> "${CRON_LOG}"
     exit 0
 else
-    STATUS=$?
-    END_TIME=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-    echo "[${END_TIME}] ERROR: PIPELINE FAILED WITH EXIT CODE ${STATUS}" >> "${CRON_LOG}"
+    echo "[${END_TIME}] ERROR: PIPELINE FAILED AFTER ${MAX_RETRIES} ATTEMPTS (EXIT CODE ${STATUS})" >> "${CRON_LOG}"
     # Trigger alerting script
     python3 scripts/alert_failure.py --code "${STATUS}" --log "${CRON_LOG}" || true
     exit "${STATUS}"
@@ -195,6 +215,8 @@ $Settings = New-ScheduledTaskSettingsSet `
     -AllowStartIfOnBatteries `
     -DontStopIfGoingOnBatteries `
     -StartWhenAvailable `
+    -RestartCount 3 `
+    -RestartInterval (New-TimeSpan -Minutes 5) `
     -ExecutionTimeLimit (New-TimeSpan -Hours 2)
 
 Register-ScheduledTask `
@@ -241,9 +263,21 @@ To prevent unbounded disk consumption, configure `logrotate`:
 
 ---
 
-## 6. Alerting & Incident Notification Architecture
+## 6. Retry Plan & Incident Notification Architecture
 
-When an unexpected exception occurs or an assertion check fails:
+### 6.1 Automated Retry Policy
+Failures are separated into **transient** (temporary I/O locks, API rate limits, network blips) and **deterministic** (SHA-256 manifest mismatch, failed quality checks in `src/validate.py`, missing raw snapshots):
+
+| Layer | Mechanism | Attempts / Delay | On Exhaustion |
+|---|---|---|---|
+| **API Client (`src/api_weather.py`)** | `urllib3.Retry` (`config.yaml: api`) | `max_retries: 3`, `backoff_factor: 1.0` (1 s, 2 s, 4 s) on HTTP `429, 500, 502, 503, 504` | Logs city failure & continues to remaining cities |
+| **Linux Cron Wrapper (`run_pipeline.sh`)** | Shell retry loop (`MAX_RETRIES=3`) | 3 attempts, linear/stepped backoff (`30 s`, `60 s`) | Logs final error, triggers `alert_failure.py`, exits non-zero |
+| **Windows Task Scheduler** | Native task settings | `-RestartCount 3`, `-RestartInterval 5m` | Records error in `logs/task_scheduler.log` & alerts |
+| **Validation / Integrity Failures** | `src/profiling.py`, `src/validate.py` | **No blind overwrite**; pipeline aborts before publishing to `data/final/` | Sends immediate critical alert for manual triage |
+
+### 6.2 Alerting & Incident Notification Architecture
+
+When all configured retries are exhausted or an assertion check fails:
 1. `pipeline.py` halts immediately and returns non-zero exit status (`exit(1)`).
 2. The automation wrapper intercepts the non-zero status.
 3. Incident dispatch triggers automated notification via Webhook (Slack / MS Teams / Discord) and SMTP.
@@ -260,7 +294,7 @@ flowchart TD
     H --> I["Data Engineering On-Call Response"]
 ```
 
-### 6.1 Webhook Alert Example (`scripts/alert.py`)
+### 6.3 Webhook Alert Example (`scripts/alert.py`)
 
 ```python
 import json

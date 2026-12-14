@@ -64,21 +64,25 @@ def validate_dataset(df: pd.DataFrame) -> tuple[bool, list[dict]]:
     """
     results = []
 
-    def check(category: str, check_name: str, passed: bool, details: str):
+    def check(category: str, check_name: str, passed: bool, failing_rows: int, details: str):
         results.append({
             "category": category,
             "check": check_name,
             "status": "PASS" if passed else "FAIL",
+            "failing_rows": int(failing_rows),
             "details": details,
         })
         if not passed:
-            log.warning("Validation CHECK FAILED: [%s] %s — %s", category, check_name, details)
+            log.warning("Validation CHECK FAILED: [%s] %s (failing_rows=%d) — %s",
+                        category, check_name, failing_rows, details)
         else:
             log.debug("Validation CHECK PASSED: [%s] %s", category, check_name)
 
     # 1. Structure & Schema Checks
-    check("Schema", "Row Count", len(df) == 46, f"Expected 46 rows, got {len(df)}")
-    check("Schema", "Column Count", len(df.columns) == 26, f"Expected 26 columns, got {len(df.columns)}")
+    check("Schema", "Row Count", len(df) == 46, abs(len(df) - 46),
+          f"Expected 46 rows, got {len(df)}")
+    check("Schema", "Column Count", len(df.columns) == 26, abs(len(df.columns) - 26),
+          f"Expected 26 columns, got {len(df.columns)}")
 
     required_cols = [
         "geonameid", "wiki_city", "geo_name", "geo_asciiname", "wiki_country", "country_code",
@@ -88,75 +92,77 @@ def validate_dataset(df: pd.DataFrame) -> tuple[bool, list[dict]]:
         "annual_precip_total", "weather_records", "weather_file", "match_score", "match_type"
     ]
     missing_cols = set(required_cols) - set(df.columns)
-    check("Schema", "Required Columns", len(missing_cols) == 0,
+    check("Schema", "Required Columns", len(missing_cols) == 0, len(missing_cols),
           "All required columns present" if not missing_cols else f"Missing: {missing_cols}")
 
     # 2. Key Uniqueness & Null Constraints
-    check("Integrity", "Unique geonameid", df["geonameid"].nunique() == len(df),
+    dup_geo = int(df["geonameid"].duplicated().sum())
+    check("Integrity", "Unique geonameid", dup_geo == 0, dup_geo,
           f"{df['geonameid'].nunique()} unique IDs out of {len(df)} rows")
-    check("Integrity", "Unique (wiki_city, country_code)",
-          len(df.drop_duplicates(subset=["wiki_city", "country_code"])) == len(df),
+    dup_city = int(df.duplicated(subset=["wiki_city", "country_code"]).sum())
+    check("Integrity", "Unique (wiki_city, country_code)", dup_city == 0, dup_city,
           "Each city is unique within its country")
 
     non_null_cols = ["geonameid", "wiki_city", "wiki_country", "country_code",
                      "latitude", "longitude", "timezone", "population",
                      "annual_temp_mean", "annual_temp_max", "annual_temp_min",
                      "annual_precip_total", "weather_records"]
-    null_counts = {col: int(df[col].isna().sum()) for col in non_null_cols if col in df}
-    any_nulls = sum(null_counts.values())
-    check("Integrity", "Mandatory Fields Non-Null", any_nulls == 0,
-          "Zero nulls in essential fields" if any_nulls == 0 else f"Null counts: {null_counts}")
+    present_non_null = [col for col in non_null_cols if col in df]
+    null_counts = {col: int(df[col].isna().sum()) for col in present_non_null}
+    null_rows = int(df[present_non_null].isna().any(axis=1).sum()) if present_non_null else 0
+    check("Integrity", "Mandatory Fields Non-Null", null_rows == 0, null_rows,
+          "Zero nulls in essential fields" if null_rows == 0 else f"Null counts: {null_counts}")
 
     # 3. Domain & Range Checks
-    lat_ok = df["latitude"].between(-90, 90).all()
-    check("Range", "Latitude Bounds [-90, 90]", lat_ok,
+    lat_bad = int((~df["latitude"].between(-90, 90)).sum())
+    check("Range", "Latitude Bounds [-90, 90]", lat_bad == 0, lat_bad,
           f"Min: {df['latitude'].min()}, Max: {df['latitude'].max()}")
 
-    lon_ok = df["longitude"].between(-180, 180).all()
-    check("Range", "Longitude Bounds [-180, 180]", lon_ok,
+    lon_bad = int((~df["longitude"].between(-180, 180)).sum())
+    check("Range", "Longitude Bounds [-180, 180]", lon_bad == 0, lon_bad,
           f"Min: {df['longitude'].min()}, Max: {df['longitude'].max()}")
 
-    pop_ok = (df["population"] > 0).all()
-    check("Range", "Population Positive", pop_ok,
+    pop_bad = int((~(df["population"] > 0)).sum())
+    check("Range", "Population Positive", pop_bad == 0, pop_bad,
           f"Min: {df['population'].min():,}, Max: {df['population'].max():,}")
 
-    temp_mean_ok = df["annual_temp_mean"].between(-10, 50).all()
-    check("Range", "Annual Mean Temp [-10, 50] °C", temp_mean_ok,
+    temp_mean_bad = int((~df["annual_temp_mean"].between(-10, 50)).sum())
+    check("Range", "Annual Mean Temp [-10, 50] °C", temp_mean_bad == 0, temp_mean_bad,
           f"Min: {df['annual_temp_mean'].min()} °C, Max: {df['annual_temp_mean'].max()} °C")
 
-    temp_max_ok = df["annual_temp_max"].between(-10, 60).all()
-    check("Range", "Annual Max Temp [-10, 60] °C", temp_max_ok,
+    temp_max_bad = int((~df["annual_temp_max"].between(-10, 60)).sum())
+    check("Range", "Annual Max Temp [-10, 60] °C", temp_max_bad == 0, temp_max_bad,
           f"Min: {df['annual_temp_max'].min()} °C, Max: {df['annual_temp_max'].max()} °C")
 
-    temp_min_ok = df["annual_temp_min"].between(-30, 45).all()
-    check("Range", "Annual Min Temp [-30, 45] °C", temp_min_ok,
+    temp_min_bad = int((~df["annual_temp_min"].between(-30, 45)).sum())
+    check("Range", "Annual Min Temp [-30, 45] °C", temp_min_bad == 0, temp_min_bad,
           f"Min: {df['annual_temp_min'].min()} °C, Max: {df['annual_temp_min'].max()} °C")
 
-    precip_ok = (df["annual_precip_total"] >= 0).all()
-    check("Range", "Annual Precipitation >= 0 mm", precip_ok,
+    precip_bad = int((~(df["annual_precip_total"] >= 0)).sum())
+    check("Range", "Annual Precipitation >= 0 mm", precip_bad == 0, precip_bad,
           f"Min: {df['annual_precip_total'].min()} mm, Max: {df['annual_precip_total'].max()} mm")
 
-    weather_rec_ok = (df["weather_records"] == 365).all()
-    check("Consistency", "Complete Weather Records (365 days)", weather_rec_ok,
+    weather_rec_bad = int((df["weather_records"] != 365).sum())
+    check("Consistency", "Complete Weather Records (365 days)", weather_rec_bad == 0, weather_rec_bad,
           "All 46 cities have 365 daily weather observations")
 
-    match_score_ok = (df["match_score"] >= 80).all()
-    check("Consistency", "Fuzzy Match Score >= 80", match_score_ok,
+    match_score_bad = int((~(df["match_score"] >= 80)).sum())
+    check("Consistency", "Fuzzy Match Score >= 80", match_score_bad == 0, match_score_bad,
           f"Lowest match score is {df['match_score'].min()}")
 
     # 4. Cross-Source & Logic Consistency
-    temp_order_ok = ((df["annual_temp_min"] <= df["annual_temp_mean"]) &
-                     (df["annual_temp_mean"] <= df["annual_temp_max"])).all()
-    check("Consistency", "Temperature Order (min <= mean <= max)", temp_order_ok,
+    temp_order_bad = int((~((df["annual_temp_min"] <= df["annual_temp_mean"]) &
+                            (df["annual_temp_mean"] <= df["annual_temp_max"]))).sum())
+    check("Consistency", "Temperature Order (min <= mean <= max)", temp_order_bad == 0, temp_order_bad,
           "Daily extremes logically bound the annual mean")
 
-    dem_sentinel_free = (df["dem"] != -9999).all()
-    check("Consistency", "DEM Cleaned (No -9999 Sentinels)", dem_sentinel_free,
+    dem_sentinel_bad = int((df["dem"] == -9999).sum())
+    check("Consistency", "DEM Cleaned (No -9999 Sentinels)", dem_sentinel_bad == 0, dem_sentinel_bad,
           "All -9999 missing sentinels resolved to NaN/valid values")
 
     known_timezones = set(available_timezones())
-    tz_ok = df["timezone"].isin(known_timezones).all()
-    check("Consistency", "Valid IANA Timezones", tz_ok,
+    tz_bad = int((~df["timezone"].isin(known_timezones)).sum())
+    check("Consistency", "Valid IANA Timezones", tz_bad == 0, tz_bad,
           f"All {df['timezone'].nunique()} distinct timezones exist in IANA tz database")
 
     all_passed = all(r["status"] == "PASS" for r in results)
@@ -207,7 +213,9 @@ def generate_validation_report(all_passed: bool, checks: list[dict], recon: dict
     checks_table_rows = []
     for c in checks:
         icon = "✅" if c["status"] == "PASS" else "❌"
-        checks_table_rows.append(f"| {c['category']} | {c['check']} | {icon} {c['status']} | {c['details']} |")
+        checks_table_rows.append(
+            f"| {c['category']} | {c['check']} | {icon} {c['status']} | {c['failing_rows']} | {c['details']} |"
+        )
 
     checks_table = "\n".join(checks_table_rows)
 
@@ -232,8 +240,8 @@ All data validation rules, integrity constraints, and physical plausibility boun
 
 ## 2. Validation Test Suite Results
 
-| Category | Check | Status | Details |
-|---|---|:---:|---|
+| Category | Check | Status | Failing Rows | Details |
+|---|---|:---:|---:|---|
 {checks_table}
 
 ---

@@ -93,7 +93,7 @@ $$\text{Raw Records} = \text{Clean Interim Records} + \text{Rejected Records}$$
 ## 5. Key Cleaning Decisions
 
 1. **SRTM3 DEM Fallback for Elevation (`G4`, `G5`):**  
-   The raw GeoNames `elevation` column is 98.3% missing for Arab cities. Instead of dropping the attribute or imputing arbitrary means, ground elevation was extracted from the satellite SRTM3 digital elevation model (`dem` column) after replacing the `-9999` sentinel with `NaN`. Provenance is tracked in `elevation_source` (`dem` vs. `elevation`), reducing missingness to 0%.
+   The raw GeoNames `elevation` column is 98.45% missing for Arab cities. Instead of dropping the attribute or imputing arbitrary means, ground elevation was extracted from the satellite SRTM3 digital elevation model (`dem` column) after replacing the `-9999` sentinel with `NaN`. Provenance is tracked in `elevation_source` (`dem` vs. `elevation`), reducing missingness to 0.13%.
 
 2. **Population Zero Treated as Missing (`G3`):**  
    Every populated place in `cities15000` has 15,000+ residents by definition. Therefore, a population value of `0` represents an unrecorded placeholder ("unknown") rather than a ghost city. These were converted to `NaN` with a `population_missing=True` flag and never artificially imputed.
@@ -125,17 +125,17 @@ The 6 analytical figures in [`reports/figures/`](file:///c:/Users/ASUS/Desktop/D
 2. **Figure 2: Top 20 Arab World Cities by Population ([`fig2_population_top20.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig2_population_top20.png))**  
    *Finding:* Cairo is the unchallenged megacity of the Arab world ($>23$ million metropolitan population), displaying significant divergence between metropolitan census figures (Wikipedia) and core municipal administrative boundaries in GeoNames (~9.6 million).
 
-3. **Figure 3: Annual Mean Temperature vs. Elevation ([`fig3_elevation_vs_temperature.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig3_elevation_vs_temperature.png))**  
-   *Finding:* A pronounced environmental lapse rate governs regional climate: high-altitude cities (Sanaa at 2,250 m and Khamis Mushait at 2,000 m) record annual mean temperatures around $19\text{--}20^\circ\text{C}$, whereas sea-level cities at identical latitudes exceed $29\text{--}31^\circ\text{C}$.
+3. **Figure 3: Elevation Against Yearly Average Temperature ([`fig3_elevation_vs_temperature.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig3_elevation_vs_temperature.png))**  
+   *Finding:* Temperature falls by roughly $2.3^\circ\text{C}$ per $1,000\text{ m}$ of elevation across the 46 cities (e.g., high-altitude cities such as Sanaa and Khamis Mushait remain cooler around $19\text{--}20^\circ\text{C}$), while the largest statistical outlier from the trend line is Khartoum ($381\text{ m}$, $30.9^\circ\text{C}$), sitting $7.1^\circ\text{C}$ warmer than its elevation predicts.
 
-4. **Figure 4: Missingness Rates Before and After Cleaning ([`fig4_missing_before_after.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig4_missing_before_after.png))**  
-   *Finding:* Data cleaning eliminated all missingness in geographic coordinates, administrative codes, and timezones ($0.0\%$ post-cleaning), while the SRTM3 DEM integration reduced elevation missingness from $98.3\%$ down to $0.0\%$.
+4. **Figure 4: Share of Missing Values per Column, Before and After Cleaning ([`fig4_missing_before_after.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig4_missing_before_after.png))**  
+   *Finding:* Data cleaning eliminated missingness in core coordinates and timezones ($0.0\%$ post-cleaning), dropped unused nearly-empty columns (`cc2` at $99.81\%$, `admin4_code` at $100.0\%$), and reduced `elevation` missingness from $98.5\%$ down to $0.13\%$ via the SRTM3 DEM fallback.
 
 5. **Figure 5: DEM Values Before and After Sentinel Removal ([`fig5_dem_before_after.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig5_dem_before_after.png))**  
-   *Finding:* Purging the `-9999` sentinel eliminated severe artificial negative distortion in topographic distributions, exposing a clean bimodal hypsometric profile (coastal lowlands $0\text{--}150\text{ m}$ vs. interior plateaus $500\text{--}2,250\text{ m}$).
+   *Finding:* Purging the `-9999` sentinel (2 rows) eliminated artificial negative distortion in the topographic scale, leaving valid Arab-region elevations from $-366\text{ m}$ to $2,626\text{ m}$ (median $121\text{ m}$).
 
-6. **Figure 6: Match Quality Distribution & Method Breakdown ([`fig6_main_merge_match.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig6_main_merge_match.png))**  
-   *Finding:* 100% of Wikipedia cities achieved match scores $\ge 80$ (mean score $98.5$), with normalized alternate Arabic and Latin alias expansion successfully resolving 12 ambiguous cities (26%) that failed under naive asciiname matching.
+6. **Figure 6: Rows Matched in the Main Merge vs. Found in Only One Source ([`fig6_main_merge_match.png`](file:///c:/Users/ASUS/Desktop/DW-project/reports/figures/fig6_main_merge_match.png))**  
+   *Finding:* All 46 Wikipedia cities matched a GeoNames entity (0 Wikipedia-only leftovers), while 1,492 smaller GeoNames Arab places have no corresponding Wikipedia row (plotted on a logarithmic y-axis).
 
 ---
 

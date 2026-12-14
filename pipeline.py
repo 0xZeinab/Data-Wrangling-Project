@@ -126,11 +126,11 @@ def stage_4_clean() -> bool:
     return True
 
 
-def stage_5_weather_and_integration() -> bool:
+def stage_5_weather_and_integration(allow_download: bool = False) -> bool:
     """Stage 5: Weather Ingestion & 3-Way Integration (Role 2)."""
     import api_weather
     import integrate
-    api_weather.main()
+    api_weather.main(allow_download=allow_download)
     integrated_df = integrate.main()
     if integrated_df is None or len(integrated_df) != 46:
         log.error("Stage 5: Integration failed or row count != 46")
@@ -218,7 +218,7 @@ def build_stages(allow_download: bool = False) -> list[Stage]:
             name="weather_integration",
             description="Parse weather cache & integrate GeoNames + Wikipedia + Weather",
             role="Role 2 (API & Integration)",
-            entry_point=stage_5_weather_and_integration,
+            entry_point=lambda: stage_5_weather_and_integration(allow_download),
             outputs=[
                 "data/interim/weather_processed.csv",
                 "data/interim/integrated_cities.csv",
@@ -365,8 +365,8 @@ def main() -> None:
     parser.add_argument(
         "--skip-download",
         action="store_true",
-        default=True,
-        help="Force offline execution using existing raw data (default: True).",
+        default=False,
+        help="Force offline execution even if --download is also passed.",
     )
     parser.add_argument(
         "--verify-only",

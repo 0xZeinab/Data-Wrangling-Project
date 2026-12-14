@@ -28,62 +28,64 @@ import zipfile
 from pathlib import Path
 
 import pandas as pd
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from city_match import match_city  # noqa: E402  (shared with api_weather.py)
 
-# ── Paths ──────────────────────────────────────────────────────────────────────
-ROOT         = Path(__file__).resolve().parents[1]
-RAW_DIR      = ROOT / "data" / "raw"
-INTERIM_DIR  = ROOT / "data" / "interim"
-REPORTS      = ROOT / "reports"
-LOG_DIR      = ROOT / "logs"
+# ── Paths & Config ─────────────────────────────────────────────────────────────
+ROOT = Path(__file__).resolve().parents[1]
 
-WIKI_RAW     = RAW_DIR / "wikipedia_cities_extracted.csv"
-GEONAMES_ZIP = RAW_DIR / "cities15000.zip"
-WIKI_CLEAN   = INTERIM_DIR / "wikipedia_clean.csv"
-GEONAMES_CLEAN = INTERIM_DIR / "geonames_clean.csv"
-CITY_MATCHES   = INTERIM_DIR / "city_matches.csv"
 
-WEATHER_CSV  = INTERIM_DIR / "weather_processed.csv"
-META_CSV     = INTERIM_DIR / "weather_city_meta.csv"
+def load_config(path: Path = ROOT / "config.yaml") -> dict:
+    with open(path, encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
 
-INTEGRATED_OUT      = INTERIM_DIR / "integrated_cities.csv"
-INTEGRATION_REPORT  = REPORTS   / "integration_report.md"
+
+CFG            = load_config()
+RAW_DIR        = ROOT / CFG["paths"]["raw"]
+INTERIM_DIR    = ROOT / CFG["paths"]["interim"]
+REPORTS        = ROOT / CFG["paths"]["reports"]
+LOG_DIR        = ROOT / CFG["paths"]["logs"]
+
+WIKI_RAW       = ROOT / CFG["sources"]["wikipedia_csv"]
+GEONAMES_ZIP   = ROOT / CFG["sources"]["geonames_zip"]
+WIKI_CLEAN     = ROOT / CFG["inputs"]["cleaned_wikipedia"]
+GEONAMES_CLEAN = ROOT / CFG["inputs"]["cleaned_geonames"]
+CITY_MATCHES   = ROOT / CFG["inputs"]["city_matches"]
+
+WEATHER_CSV    = ROOT / CFG["outputs"]["weather_processed"]
+META_CSV       = ROOT / CFG["outputs"]["weather_meta"]
+
+INTEGRATED_OUT     = ROOT / CFG["outputs"]["integrated_cities"]
+INTEGRATION_REPORT = ROOT / CFG["outputs"]["integration_report"]
 
 for d in [INTERIM_DIR, REPORTS, LOG_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
 # ── Logging ────────────────────────────────────────────────────────────────────
-_file_handler   = logging.FileHandler(LOG_DIR / "pipeline.log", encoding="utf-8")
-_stream_handler = logging.StreamHandler(sys.stdout)
-# Replace characters not encodable by the Windows console instead of crashing
 if hasattr(sys.stdout, "reconfigure"):
     try:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s UTC %(levelname)s %(message)s",
-    datefmt="%Y-%m-%dT%H:%M:%S",
-    handlers=[_file_handler, _stream_handler],
-)
+if not logging.getLogger().handlers:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s UTC %(levelname)s %(message)s",
+        datefmt="%Y-%m-%dT%H:%M:%S",
+        handlers=[
+            logging.FileHandler(LOG_DIR / "pipeline.log", encoding="utf-8"),
+            logging.StreamHandler(sys.stdout),
+        ],
+    )
 logging.Formatter.converter = time.gmtime
 log = logging.getLogger("integrate")
 
-# ── Constants ──────────────────────────────────────────────────────────────────
-ARAB_ISO = {
-    "Algeria": "DZ", "Bahrain": "BH", "Comoros": "KM", "Djibouti": "DJ",
-    "Egypt": "EG", "Iraq": "IQ", "Jordan": "JO", "Kuwait": "KW",
-    "Lebanon": "LB", "Libya": "LY", "Mauritania": "MR", "Morocco": "MA",
-    "Oman": "OM", "Palestine": "PS", "Qatar": "QA", "Saudi Arabia": "SA",
-    "Somalia": "SO", "Sudan": "SD", "Syria": "SY", "Tunisia": "TN",
-    "United Arab Emirates": "AE", "Yemen": "YE",
-}
-
-FUZZY_THRESHOLD = 80   # minimum score (0-100) for a fuzzy name match
+# ── Constants from config.yaml ─────────────────────────────────────────────────
+ARAB_ISO = dict(CFG["arab_iso_codes"])
+FUZZY_THRESHOLD = int(CFG["matching"]["fuzzy_threshold"])
 
 GEONAMES_COLS = [
     "geonameid", "name", "asciiname", "alternatenames",
@@ -254,6 +256,15 @@ def merge1_geonames_wikipedia(geo_df: pd.DataFrame,
     matched   = merged_df[merged_df["geonameid"].notna()]
     unmatched_df = merged_df[merged_df["geonameid"].isna()]
 
+    # Enforce 1:1 output cardinality per Wikipedia city and unique matched geonameid
+    if len(merged_df) != len(wiki_df):
+        raise AssertionError(
+            f"Merge 1 cardinality violation: {len(wiki_df)} Wikipedia rows in -> {len(merged_df)} rows out"
+        )
+    if matched["geonameid"].duplicated().any():
+        dups = matched.loc[matched["geonameid"].duplicated(keep=False), ["wiki_city", "geonameid"]]
+        raise AssertionError(f"Merge 1 matched multiple Wikipedia cities to the same geonameid:\n{dups}")
+
     stats = {
         "geo_rows_in":      len(geo_df),
         "wiki_rows_in":     len(wiki_df),
@@ -313,6 +324,12 @@ def merge2_attach_weather(merged_df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         log.warning("weather_processed.csv not found — no annual averages attached")
         annual = pd.DataFrame()
 
+    # Enforce 1:1 join key uniqueness on Merge 2
+    if merged_df.duplicated(subset=["wiki_city", "country_code"]).any():
+        raise AssertionError("Merge 2 left table has duplicate (wiki_city, country_code) keys")
+    if meta_df.duplicated(subset=["wiki_city", "country_code"]).any():
+        raise AssertionError("Merge 2 weather_city_meta.csv has duplicate (wiki_city, country_code) keys")
+
     # Merge meta onto the cities (key: wiki_city + country_code)
     result = merged_df.merge(
         meta_df[["wiki_city", "country_code", "geonameid", "weather_file", "records"]]
@@ -320,6 +337,7 @@ def merge2_attach_weather(merged_df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         left_on  = ["wiki_city", "country_code"],
         right_on = ["wiki_city", "country_code"],
         how="left",
+        validate="one_to_one",
     )
 
     # Safety check: the weather must have been fetched for the same GeoNames
@@ -338,13 +356,18 @@ def merge2_attach_weather(merged_df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
 
     # Attach annual summary
     if not annual.empty:
-        annual = annual.merge(weather_ok, left_on=["city", "country_code"],
-                              right_on=["wiki_city", "country_code"]).drop(columns=["wiki_city"])
+        annual = annual.merge(
+            weather_ok,
+            left_on=["city", "country_code"],
+            right_on=["wiki_city", "country_code"],
+            validate="one_to_one",
+        ).drop(columns=["wiki_city"])
         result = result.merge(
             annual,
             left_on  = ["wiki_city", "country_code"],
             right_on = ["city",      "country_code"],
             how="left",
+            validate="one_to_one",
         )
         result = result.drop(columns=["city"], errors="ignore")
 

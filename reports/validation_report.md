@@ -1,6 +1,6 @@
 # Data Validation Report — Arab World Cities Dataset
 
-Generated automatically by `src/validate.py` on 2026-11-25 13:32:41 UTC.
+Generated automatically by `src/validate.py` on 2026-12-14 11:02:36 UTC.
 
 ## 1. Executive Summary
 
@@ -19,26 +19,26 @@ All data validation rules, integrity constraints, and physical plausibility boun
 
 ## 2. Validation Test Suite Results
 
-| Category | Check | Status | Details |
-|---|---|:---:|---|
-| Schema | Row Count | ✅ PASS | Expected 46 rows, got 46 |
-| Schema | Column Count | ✅ PASS | Expected 26 columns, got 26 |
-| Schema | Required Columns | ✅ PASS | All required columns present |
-| Integrity | Unique geonameid | ✅ PASS | 46 unique IDs out of 46 rows |
-| Integrity | Unique (wiki_city, country_code) | ✅ PASS | Each city is unique within its country |
-| Integrity | Mandatory Fields Non-Null | ✅ PASS | Zero nulls in essential fields |
-| Range | Latitude Bounds [-90, 90] | ✅ PASS | Min: 2.03711, Max: 36.81897 |
-| Range | Longitude Bounds [-180, 180] | ✅ PASS | Min: -15.9785, Max: 58.40778 |
-| Range | Population Positive | ✅ PASS | Min: 1,021,000, Max: 23,200,000 |
-| Range | Annual Mean Temp [-10, 50] °C | ✅ PASS | Min: 18.75 °C, Max: 30.9 °C |
-| Range | Annual Max Temp [-10, 60] °C | ✅ PASS | Min: 31.4 °C, Max: 51.1 °C |
-| Range | Annual Min Temp [-30, 45] °C | ✅ PASS | Min: -4.0 °C, Max: 21.8 °C |
-| Range | Annual Precipitation >= 0 mm | ✅ PASS | Min: 8.8 mm, Max: 907.1 mm |
-| Consistency | Complete Weather Records (365 days) | ✅ PASS | All 46 cities have 365 daily weather observations |
-| Consistency | Fuzzy Match Score >= 80 | ✅ PASS | Lowest match score is 100 |
-| Consistency | Temperature Order (min <= mean <= max) | ✅ PASS | Daily extremes logically bound the annual mean |
-| Consistency | DEM Cleaned (No -9999 Sentinels) | ✅ PASS | All -9999 missing sentinels resolved to NaN/valid values |
-| Consistency | Valid IANA Timezones | ✅ PASS | All 20 distinct timezones exist in IANA tz database |
+| Category | Check | Status | Failing Rows | Details |
+|---|---|:---:|---:|---|
+| Schema | Row Count | ✅ PASS | 0 | Expected 46 rows, got 46 |
+| Schema | Column Count | ✅ PASS | 0 | Expected 26 columns, got 26 |
+| Schema | Required Columns | ✅ PASS | 0 | All required columns present |
+| Integrity | Unique geonameid | ✅ PASS | 0 | 46 unique IDs out of 46 rows |
+| Integrity | Unique (wiki_city, country_code) | ✅ PASS | 0 | Each city is unique within its country |
+| Integrity | Mandatory Fields Non-Null | ✅ PASS | 0 | Zero nulls in essential fields |
+| Range | Latitude Bounds [-90, 90] | ✅ PASS | 0 | Min: 2.03711, Max: 36.81897 |
+| Range | Longitude Bounds [-180, 180] | ✅ PASS | 0 | Min: -15.9785, Max: 58.40778 |
+| Range | Population Positive | ✅ PASS | 0 | Min: 1,021,000, Max: 23,200,000 |
+| Range | Annual Mean Temp [-10, 50] °C | ✅ PASS | 0 | Min: 18.75 °C, Max: 30.9 °C |
+| Range | Annual Max Temp [-10, 60] °C | ✅ PASS | 0 | Min: 31.4 °C, Max: 51.1 °C |
+| Range | Annual Min Temp [-30, 45] °C | ✅ PASS | 0 | Min: -4.0 °C, Max: 21.8 °C |
+| Range | Annual Precipitation >= 0 mm | ✅ PASS | 0 | Min: 8.8 mm, Max: 907.1 mm |
+| Consistency | Complete Weather Records (365 days) | ✅ PASS | 0 | All 46 cities have 365 daily weather observations |
+| Consistency | Fuzzy Match Score >= 80 | ✅ PASS | 0 | Lowest match score is 100 |
+| Consistency | Temperature Order (min <= mean <= max) | ✅ PASS | 0 | Daily extremes logically bound the annual mean |
+| Consistency | DEM Cleaned (No -9999 Sentinels) | ✅ PASS | 0 | All -9999 missing sentinels resolved to NaN/valid values |
+| Consistency | Valid IANA Timezones | ✅ PASS | 0 | All 20 distinct timezones exist in IANA tz database |
 
 ---
 

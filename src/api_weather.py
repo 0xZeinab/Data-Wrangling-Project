@@ -20,6 +20,7 @@ Outputs:
     logs/pipeline.log                                 — UTC-stamped log
 """
 
+import argparse
 import json
 import logging
 import os
@@ -30,21 +31,31 @@ from pathlib import Path
 
 import pandas as pd
 import requests
+import yaml
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from city_match import match_city  # noqa: E402  (shared with integrate.py)
 
-# ── Paths ──────────────────────────────────────────────────────────────────────
+# ── Paths & Config ─────────────────────────────────────────────────────────────
 ROOT = Path(__file__).resolve().parents[1]
-RAW_DIR        = ROOT / "data" / "raw"
-WEATHER_DIR    = RAW_DIR / "weather"
-INTERIM_DIR    = ROOT / "data" / "interim"
-LOG_DIR        = ROOT / "logs"
-WIKI_CSV       = RAW_DIR / "wikipedia_cities_extracted.csv"
-GEONAMES_ZIP   = RAW_DIR / "cities15000.zip"
-WEATHER_OUT    = INTERIM_DIR / "weather_processed.csv"
+
+
+def load_config(path: Path = ROOT / "config.yaml") -> dict:
+    with open(path, encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
+
+
+CFG = load_config()
+RAW_DIR      = ROOT / CFG["paths"]["raw"]
+WEATHER_DIR  = ROOT / CFG["paths"]["weather_raw"]
+INTERIM_DIR  = ROOT / CFG["paths"]["interim"]
+LOG_DIR      = ROOT / CFG["paths"]["logs"]
+WIKI_CSV     = ROOT / CFG["sources"]["wikipedia_csv"]
+GEONAMES_ZIP = ROOT / CFG["sources"]["geonames_zip"]
+WEATHER_OUT  = ROOT / CFG["outputs"]["weather_processed"]
+META_OUT     = ROOT / CFG["outputs"]["weather_meta"]
 
 for d in [WEATHER_DIR, INTERIM_DIR, LOG_DIR]:
     d.mkdir(parents=True, exist_ok=True)
@@ -55,42 +66,32 @@ if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s UTC %(levelname)s %(message)s",
-    datefmt="%Y-%m-%dT%H:%M:%S",
-    handlers=[
-        logging.FileHandler(LOG_DIR / "pipeline.log", encoding="utf-8"),
-        logging.StreamHandler(sys.stdout),
-    ],
-)
+if not logging.getLogger().handlers:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s UTC %(levelname)s %(message)s",
+        datefmt="%Y-%m-%dT%H:%M:%S",
+        handlers=[
+            logging.FileHandler(LOG_DIR / "pipeline.log", encoding="utf-8"),
+            logging.StreamHandler(sys.stdout),
+        ],
+    )
 # Force UTC timestamps
 logging.Formatter.converter = time.gmtime
 log = logging.getLogger("api_weather")
 
-# ── Config (matches config.yaml) ───────────────────────────────────────────────
-START_DATE    = "2025-01-01"
-END_DATE      = "2025-12-31"
-SLEEP_SEC     = 1.1          # ≥1 s between requests (ethics)
-TIMEOUT_SEC   = 30           # per-request timeout
-MAX_RETRIES   = 3            # retry attempts on failure
-BACKOFF_FACTOR= 1.0          # exponential back-off: 1 s, 2 s, 4 s
-
-WEATHER_VARS  = [
-    "temperature_2m_mean",
-    "temperature_2m_max",
-    "temperature_2m_min",
-    "precipitation_sum",
-]
-
-ARAB_ISO = {
-    "Algeria": "DZ", "Bahrain": "BH", "Comoros": "KM", "Djibouti": "DJ",
-    "Egypt": "EG", "Iraq": "IQ", "Jordan": "JO", "Kuwait": "KW",
-    "Lebanon": "LB", "Libya": "LY", "Mauritania": "MR", "Morocco": "MA",
-    "Oman": "OM", "Palestine": "PS", "Qatar": "QA", "Saudi Arabia": "SA",
-    "Somalia": "SO", "Sudan": "SD", "Syria": "SY", "Tunisia": "TN",
-    "United Arab Emirates": "AE", "Yemen": "YE",
-}
+# ── Config values from config.yaml ─────────────────────────────────────────────
+BASE_URL        = CFG["api"]["base_url"]
+START_DATE      = CFG["weather"]["start_date"]
+END_DATE        = CFG["weather"]["end_date"]
+WEATHER_VARS    = CFG["weather"]["variables"]
+SLEEP_SEC       = float(CFG["api"]["sleep_sec"])
+TIMEOUT_SEC     = int(CFG["api"]["timeout_sec"])
+MAX_RETRIES     = int(CFG["api"]["max_retries"])
+BACKOFF_FACTOR  = float(CFG["api"]["backoff_factor"])
+RETRY_STATUS    = list(CFG["api"]["retry_on_status"])
+ARAB_ISO        = dict(CFG["arab_iso_codes"])
+FUZZY_THRESHOLD = int(CFG["matching"]["fuzzy_threshold"])
 
 # ── Retry-enabled session ──────────────────────────────────────────────────────
 def build_session() -> requests.Session:
@@ -99,7 +100,7 @@ def build_session() -> requests.Session:
     retry = Retry(
         total=MAX_RETRIES,
         backoff_factor=BACKOFF_FACTOR,
-        status_forcelist=[429, 500, 502, 503, 504],
+        status_forcelist=RETRY_STATUS,
         allowed_methods=["GET"],
         raise_on_status=False,
     )
@@ -150,7 +151,7 @@ def find_geonames_row(wiki_city: str, wiki_country: str,
     if iso is None:
         log.warning("Unknown country: %s", wiki_country)
         return None
-    row, score, match_type = match_city(wiki_city, iso, geo_df)
+    row, score, match_type = match_city(wiki_city, iso, geo_df, threshold=FUZZY_THRESHOLD)
     if row is None:
         log.warning("No GeoNames match for '%s' (%s) — city skipped", wiki_city, iso)
         return None
@@ -177,9 +178,10 @@ def cached_response_matches(data: dict, lat: float, lon: float) -> bool:
 def fetch_city_weather(session: requests.Session,
                        city: str, country_code: str,
                        lat: float, lon: float,
-                       timezone: str) -> dict | None:
+                       timezone: str,
+                       allow_download: bool = False) -> dict | None:
     """
-    Call Open-Meteo API for one city.  Returns parsed JSON dict or None on failure.
+    Load cached Open-Meteo JSON for one city, or call the API if allow_download=True.
     Raw JSON is saved to data/raw/weather/<slug>.json.
     """
     slug = f"{city.lower().replace(' ', '_')}_{country_code}"
@@ -192,11 +194,20 @@ def fetch_city_weather(session: requests.Session,
         if cached_response_matches(cached, lat, lon):
             log.info("Cache hit: %s", out_path.name)
             return cached
+        if not allow_download:
+            log.error("Cached %s coordinates (%s, %s) mismatch %s (%s, %s) in offline mode",
+                      out_path.name, cached.get("latitude"), cached.get("longitude"),
+                      city, lat, lon)
+            return None
         log.warning("Cached %s is for (%s, %s), not %s (%s, %s) — re-fetching",
                     out_path.name, cached.get("latitude"), cached.get("longitude"),
                     city, lat, lon)
+    elif not allow_download:
+        log.error("Missing cached weather file %s in offline mode (pass --download to fetch)",
+                  out_path.name)
+        return None
 
-    url = "https://archive-api.open-meteo.com/v1/archive"
+    url = BASE_URL
     params = {
         "latitude":       lat,
         "longitude":      lon,
@@ -279,15 +290,15 @@ def parse_weather_json(data: dict, city: str, country: str,
 
 
 # ── Main ───────────────────────────────────────────────────────────────────────
-def main():
+def main(allow_download: bool = False):
     log.info("=" * 60)
-    log.info("api_weather.py — START")
+    log.info("api_weather.py — START (allow_download=%s)", allow_download)
     log.info("Date range: %s to %s", START_DATE, END_DATE)
 
     # Load inputs
     wiki_df  = pd.read_csv(WIKI_CSV)
     geo_df   = load_geonames()
-    session  = build_session()
+    session  = build_session() if allow_download else None
 
     all_frames   = []
     failed       = []
@@ -315,7 +326,8 @@ def main():
 
         # Fetch weather
         data = fetch_city_weather(session, wiki_city, country_code,
-                                   lat, lon, timezone)
+                                   lat, lon, timezone,
+                                   allow_download=allow_download)
         if data is None:
             failed.append({"city": wiki_city, "country": wiki_country,
                            "reason": "api_failure"})
@@ -355,8 +367,7 @@ def main():
         log.error("No weather data collected — weather_processed.csv not written")
 
     # ── Save city match metadata (for integrate.py) ────────────────────────────
-    meta_path = INTERIM_DIR / "weather_city_meta.csv"
-    pd.DataFrame(matched_meta).to_csv(meta_path, index=False, encoding="utf-8")
+    pd.DataFrame(matched_meta).to_csv(META_OUT, index=False, encoding="utf-8")
     log.info("Saved weather_city_meta.csv: %d cities", len(matched_meta))
 
     # ── Summary ────────────────────────────────────────────────────────────────
@@ -373,4 +384,11 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Ingest Open-Meteo weather JSON cache or API.")
+    parser.add_argument(
+        "--download",
+        action="store_true",
+        help="Allow calling Open-Meteo API for missing/mismatched cache files (default: offline).",
+    )
+    cli_args = parser.parse_args()
+    main(allow_download=cli_args.download)
