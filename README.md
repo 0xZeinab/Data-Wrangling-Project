@@ -1,5 +1,7 @@
 # Arab World Cities Dataset — Project 13 Report
 
+**Offline climate atlas** &nbsp; Double-click [Start-GUI.bat](Start-GUI.bat) on Windows or open [gui/web/index.html](gui/web/index.html) from a local copy. See the [GUI guide](gui/README.md) to refresh the atlas from the pipeline outputs.
+
 ---
 
 ## 1. Question

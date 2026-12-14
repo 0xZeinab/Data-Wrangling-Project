@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Madar — Offline Climate Atlas</title>
+<script>try{if(localStorage.getItem("madar-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script>
+<meta name="description" content="Explore the Arab world in 3D with 2025 climate profiles, regional boundaries and 46 city records.">
+<link rel="icon" href="assets/madar.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="globe.css">
+<script src="assets/lucide.min.js" defer></script>
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+<script src="map.js" defer></script>
+<script src="charts.js" defer></script>
+<script src="boundaries.js" defer></script>
+<script src="points.js" defer></script>
+<script src="textures.js" defer></script>
+<script src="planet.js" defer></script>
+<script src="globe.js" defer></script>
+<script src="projection.js" defer></script>
+<link rel="stylesheet" href="themes.css">
+<script src="display.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<filter id="terrainNight" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+<feColorMatrix type="matrix" values=".51 .14 -.23 0 -.215 .56 .22 -.24 0 -.195 .63 .22 -.21 0 -.18 0 0 0 1 0"/>
+</filter>
+</defs></svg>
+<header><div class="wrap top">
+<a href="#globe" class="brand"><img src="assets/madar.svg" alt="">Madar</a>
+<nav aria-label="Main">
+<a href="#globe"><i data-lucide="orbit"></i>Globe</a>
+<a href="#overview"><i data-lucide="layout-grid"></i>Overview</a>
+<a href="#compare"><i data-lucide="columns-2"></i><span>Compare cities</span><span class="short">Compare</span></a>
+<a href="#data"><i data-lucide="table-2"></i><span>Data explorer</span><span class="short">Data</span></a>
+<a href="#method"><i data-lucide="book-open"></i><span>Methodology</span><span class="short">Methods</span></a>
+</nav>
+<div class="actions"><div id="theme" role="group" aria-label="Appearance"><button data-appearance="light" title="Light theme" aria-label="Light theme"><i data-lucide="sun"></i></button><button data-appearance="dark" title="Dark theme" aria-label="Dark theme"><i data-lucide="moon"></i></button></div><a title="Project on GitHub" aria-label="Project on GitHub" class="icon" target="_blank" rel="noopener" href="https://github.com/0xZeinab/Data-Wrangling-Project"><i data-lucide="github"></i></a></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<div id="tooltip" role="tooltip" hidden></div>
+<dialog id="modal"></dialog>
+<dialog id="detail"></dialog>
+</body></html>
