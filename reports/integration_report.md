@@ -17,14 +17,17 @@ None: every Wikipedia city found its GeoNames city.
 
 | merge | key | cardinality | how | left_rows | right_rows | matched | left_only | right_only | rows_after |
 |---|---|---|---|---|---|---|---|---|---|
+| name variants + GeoNames details | geonameid | many_to_one | inner | 10541 | 1538 | 10541 | 0 | 0 | 10541 |
+| Wikipedia + accepted matches | wiki_city + country_code | one_to_one | left | 46 | 46 | 46 | 0 | 0 | 46 |
 | GeoNames + Wikipedia | geonameid | one_to_one | inner | 1538 | 46 | 46 | 1492 | 0 | 46 |
 | cities + yearly weather | weather_file | one_to_one | left | 46 | 46 | 46 | 0 | 0 | 46 |
 | cities + Arabic names | geonameid | one_to_one | left | 46 | 971 | 46 | 0 | 925 | 46 |
 | cities + monthly weather | weather_file | one_to_many | inner | 46 | 552 | 46 | 0 | 0 | 552 |
 | cities + city x month table | weather_file | one_to_one | inner | 46 | 46 | 46 | 0 | 0 | 46 |
 
-pandas enforces the cardinality (`validate=`): a repeated key stops the pipeline. In the first merge,
-`left_only` counts the GeoNames places that are not in the Wikipedia list.
+pandas enforces the cardinality (`validate=`): a repeated key stops the pipeline.
+The first two merges belong to the city matching. In "GeoNames + Wikipedia", `left_only` counts the GeoNames
+places that are not in the Wikipedia list.
 
 ## Population rule
 

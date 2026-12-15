@@ -6,7 +6,8 @@ import pytest
 import requests
 
 from api_weather import fetch_weather
-from integrate import build_cities, checked_merge
+from common import checked_merge
+from integrate import build_cities
 
 CITIES = pd.DataFrame({"weather_file": ["a_EG.json", "b_EG.json"], "latitude": [30.0, 31.0],
                        "longitude": [31.0, 30.0], "timezone": ["Africa/Cairo"] * 2})
@@ -31,6 +32,13 @@ def test_merge_counts_and_cardinality():
     assert (stats[0]["matched"], stats[0]["left_only"], stats[0]["right_only"]) == (1, 2, 1)
     with pytest.raises(pd.errors.MergeError):
         checked_merge(left, pd.DataFrame({"k": [1, 1]}), "k", "demo", stats)
+
+
+def test_merge_counts_on_two_key_columns():
+    left = pd.DataFrame({"city": ["Tripoli", "Tripoli"], "country": ["LY", "LB"]})
+    stats = []
+    checked_merge(left, left.head(1).assign(score=100), ["city", "country"], "demo", stats)
+    assert (stats[0]["key"], stats[0]["matched"], stats[0]["left_only"]) == ("city + country", 1, 1)
 
 
 def test_unmatched_city_is_counted_and_missing_population_is_filled():

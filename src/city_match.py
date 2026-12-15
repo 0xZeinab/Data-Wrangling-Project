@@ -12,7 +12,7 @@ import unicodedata
 import pandas as pd
 from rapidfuzz import fuzz, process
 
-from common import CFG
+from common import CFG, checked_merge
 
 RULES = CFG["matching"]
 ARTICLE = re.compile(r"^(al|el|ad|ar|as|ash|at|az|an) (?=.)")
@@ -78,18 +78,21 @@ def review_note(score: float, matched_by: str) -> str:
     return f"accepted: exact match on {name}, same country"
 
 
-def match_cities(wiki: pd.DataFrame, geonames: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+def match_cities(wiki: pd.DataFrame, geonames: pd.DataFrame,
+                 stats: list) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Match every Wikipedia city. Returns (matches, review).
 
     matches: one row per Wikipedia city, geonameid is missing when nothing was accepted.
     review : the best candidates of every city with the reason for the decision.
+    stats  : list that receives the counts of the two merges.
     """
     details = geonames[["geonameid", "name", "feature_code", "population", "latitude",
                         "longitude"]].rename(
         columns={"name": "geo_name"})
     details["importance"] = details["feature_code"].map(IMPORTANCE).fillna(9)
     details["population"] = details["population"].astype(float).fillna(0)
-    names = name_variants(geonames).merge(details, on="geonameid", validate="many_to_one")
+    names = checked_merge(name_variants(geonames), details, "geonameid",
+                          "name variants + GeoNames details", stats, "inner", "many_to_one")
 
     review = []
     for city in wiki.itertuples():
@@ -117,9 +120,9 @@ def match_cities(wiki: pd.DataFrame, geonames: pd.DataFrame) -> tuple[pd.DataFra
     review["accepted"] = review.index.isin(accepted.index)
 
     key = ["wiki_city", "country_code"]
-    matches = wiki[key].merge(
-        accepted[key + ["geonameid", "geo_name", "matched_name", "matched_by", "score"]],
-        on=key, how="left", validate="one_to_one")
+    matches = checked_merge(
+        wiki[key], accepted[key + ["geonameid", "geo_name", "matched_name", "matched_by", "score"]],
+        key, "Wikipedia + accepted matches", stats)
     return matches, review[key + ["candidate", "geonameid", "geo_name", "feature_code",
                                   "matched_name", "matched_by", "score", "accepted",
                                   "reviewer_note"]]

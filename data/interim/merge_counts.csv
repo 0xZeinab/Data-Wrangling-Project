@@ -1,4 +1,6 @@
 merge,key,cardinality,how,left_rows,right_rows,matched,left_only,right_only,rows_after
+name variants + GeoNames details,geonameid,many_to_one,inner,10541,1538,10541,0,0,10541
+Wikipedia + accepted matches,wiki_city + country_code,one_to_one,left,46,46,46,0,0,46
 GeoNames + Wikipedia,geonameid,one_to_one,inner,1538,46,46,1492,0,46
 cities + yearly weather,weather_file,one_to_one,left,46,46,46,0,0,46
 cities + Arabic names,geonameid,one_to_one,left,46,971,46,0,925,46

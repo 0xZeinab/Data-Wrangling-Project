@@ -164,7 +164,7 @@ def fig5_dem_box(raw: pd.DataFrame, clean: pd.DataFrame):
 
 def fig6_merge(merges: pd.DataFrame):
     """Counts of the main merge, measured by integrate.py on both sides."""
-    main_merge = merges.iloc[0]
+    main_merge = merges.set_index("merge").loc["GeoNames + Wikipedia"]
     counts = pd.Series({"Matched (both sources)": main_merge["matched"],
                         "GeoNames only": main_merge["left_only"],
                         "Wikipedia only": main_merge["right_only"]}).astype(int)

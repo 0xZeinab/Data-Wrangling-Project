@@ -91,7 +91,7 @@ def match(wiki, geo):
     wiki = pd.DataFrame(wiki, columns=["wiki_city", "country_code"]).assign(wiki_population=2e6)
     geo = pd.DataFrame(geo, columns=["geonameid", "name", "country_code", "alternatenames"])
     return match_cities(wiki, geo.assign(asciiname=geo["name"], feature_code="PPL", population=1e6,
-                                        latitude=1.0, longitude=2.0))
+                                        latitude=1.0, longitude=2.0), [])
 
 
 def test_match_stays_in_the_same_country():

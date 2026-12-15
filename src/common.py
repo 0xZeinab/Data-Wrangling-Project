@@ -61,6 +61,22 @@ def weather_file_name(city: str, country_code: str) -> str:
     return f"{city.lower().replace(' ', '_')}_{country_code}.json"
 
 
+def checked_merge(left, right, key, name, stats, how="left", validate="one_to_one"):
+    """Merge on `key`, stop if the cardinality is wrong, and record the counts in `stats`."""
+    merged = left.merge(right, on=key, how=how, validate=validate)
+    left_keys, right_keys = left.set_index(key).index, right.set_index(key).index
+    in_right, in_left = left_keys.isin(right_keys), right_keys.isin(left_keys)
+    stats.append({"merge": name, "key": key if isinstance(key, str) else " + ".join(key),
+                  "cardinality": validate, "how": how,
+                  "left_rows": len(left), "right_rows": len(right),
+                  "matched": int(in_right.sum()), "left_only": int((~in_right).sum()),
+                  "right_only": int((~in_left).sum()), "rows_after": len(merged)})
+    logging.getLogger("merge").info(
+        "%(merge)s: %(left_rows)d + %(right_rows)d rows -> %(rows_after)d (matched %(matched)d, "
+        "left only %(left_only)d, right only %(right_only)d)", stats[-1])
+    return merged
+
+
 def save_csv(df: pd.DataFrame, path: Path, **kwargs) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index=False, encoding="utf-8", lineterminator="\n", **kwargs)

@@ -27,8 +27,8 @@ import publish
 import transform
 import validate
 import wikipedia_scraping
-from common import (CFG, GEONAMES_ZIP, SAMPLE, WIKIPEDIA_HTML, read_geonames, save_csv,
-                    setup_logging)
+from common import (CFG, GEONAMES_ZIP, SAMPLE, WIKIPEDIA_HTML, checked_merge, read_geonames,
+                    save_csv, setup_logging)
 
 log = logging.getLogger("pipeline")
 
@@ -37,10 +37,11 @@ def cities_to_fetch(html: Path, geonames_zip: Path):
     """Coordinates and time zone of every Wikipedia city, found with the project's one matcher."""
     wiki = clean.clean_wikipedia(wikipedia_scraping.extract_cities(html), clean.CleaningLog("wikipedia"))
     geo = clean.clean_geonames(read_geonames(geonames_zip), clean.CleaningLog("geonames"))
-    matches, _ = city_match.match_cities(wiki, geo)
+    stats = []      # only logged here: the run that follows writes the integration report
+    matches, _ = city_match.match_cities(wiki, geo, stats)
     cities = matches[["geonameid"]].assign(weather_file=wiki["weather_file"]).dropna()
-    return cities.merge(geo[["geonameid", "latitude", "longitude", "timezone"]], on="geonameid",
-                        validate="one_to_one")
+    return checked_merge(cities, geo[["geonameid", "latitude", "longitude", "timezone"]], "geonameid",
+                         "cities to fetch + coordinates", stats, "inner")
 
 
 def download_missing(contact_email: str | None) -> None:
