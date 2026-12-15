@@ -27,7 +27,7 @@ The Project 13 page lists the fuzzy match under cleaning. It is its own module (
 
 ## Project 13 questions
 
-1. **Why is a population of 0 not a real value?** The file includes only places over 15,000 people, so 0 can only mean "unknown". Rule G3. The raw file has 3 such rows, all outside the Arab countries, so G3 changes 0 rows in our subset.
+1. **Why is a population of 0 not a real value?** Every Arab place in the file has over 15,000 people (the smallest has 15,030), so 0 can only mean "unknown". Outside the Arab countries the file also has some smaller capitals. Rule G3. The raw file has 3 such rows, all outside the Arab countries, so G3 changes 0 rows in our subset.
 2. **Wikipedia or GeoNames population?** Wikipedia, because it defines the 46 cities. Cairo is 23.2 M there (metropolitan) and 9.6 M in GeoNames (city). Both stay in the final table as `wiki_population` and `geo_population`.
 3. **How is the number separated from its year?** `parse_population()` in `src/wikipedia_scraping.py`: footnotes are taken out first, then one pattern reads the number and an optional year. An unknown format raises an error. In our snapshot no cell has a year, so `population_year` is empty; the tests show the rule on `1,234,567 (2020 census)[4][7]`.
 4. **Why match inside the same country?** The same name exists in several countries, such as Tripoli in Libya and Lebanon. See `match_cities()` and `test_match_stays_in_the_same_country`.

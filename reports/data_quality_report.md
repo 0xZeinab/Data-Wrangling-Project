@@ -87,7 +87,7 @@ Places per country:
 
 | Source | Column | Rule | Why |
 |---|---|---|---|
-| GeoNames | population | 0 -> missing | The file lists only places over 15,000 people, so 0 means "unknown" |
+| GeoNames | population | 0 -> missing | Every Arab place in the file has over 15,000 people, so 0 means "unknown" |
 | GeoNames | dem | -9999 -> missing | Documented GeoNames code for "no data" |
 | GeoNames | elevation | empty -> value of `dem` | `elevation` is almost always empty; `elevation_source` keeps the origin |
 | GeoNames | cc2, admin4_code | dropped | Almost empty and not used |

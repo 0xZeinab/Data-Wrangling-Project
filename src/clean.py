@@ -1,7 +1,7 @@
 """clean.py — clean each source on its own and save it in data/interim.
 
 Missing-value policy
-  population 0      -> missing (GeoNames lists only places over 15,000 people, so 0 means "unknown")
+  population 0      -> missing (every Arab place in GeoNames has over 15,000 people, so 0 means "unknown")
   dem -9999         -> missing (GeoNames code for "no data")
   elevation empty   -> filled from dem, and elevation_source says so
   weather values    -> a missing day stays missing, nothing is invented

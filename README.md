@@ -34,6 +34,8 @@ python src/pipeline.py
 
 The last line runs everything offline from `data/raw` in a few seconds.
 
+On Windows, double-click [Run-Menu.bat](Run-Menu.bat) to choose a command from a list. It prints each command, runs it and says whether it succeeded.
+
 | Command | Use |
 |---|---|
 | `python src/pipeline.py --stage cleaning` | Run one stage again after changing `config.yaml` |
@@ -53,6 +55,15 @@ Downloads read the team email from `config.yaml` (`http.contact_email`) and send
 | 4. Integration | `city_match.py`, `integrate.py` | Match the cities, merge everything into one table | `data/interim/integrated_*.csv` |
 | 5. Validation | `validate.py` | 19 checks; a failed check stops the run | `reports/validation_report.md` |
 | 6. Publishing | `publish.py`, `figures.py` | Copy the checked tables, write the dictionary and figures | `data/final/`, `reports/figures/` |
+
+### Notebooks
+
+[defense_questions.ipynb](notebooks/defense_questions.ipynb) answers the six Project 13 questions and shows where each answer is in the code, with proof from the data.
+
+The three `*_profiling.ipynb` files in `notebooks` are the first exploration of the raw sources in Google Colab.
+
+`notebooks/other` holds extra walkthroughs that are not part of the pipeline: [00_overview.ipynb](notebooks/other/00_overview.ipynb) to [06_publishing_figures.ipynb](notebooks/other/06_publishing_figures.ipynb) show every stage step by step, with saved outputs.
+They call the functions in `src` and write nothing to the project. To run them, add Jupyter to the environment: `python -m pip install notebook`, then `python -m notebook notebooks/other`.
 
 ## 4. Row counts
 
@@ -74,7 +85,7 @@ Final files in `data/final`, described in [data_dictionary.csv](data/final/data_
 
 ## 5. Key cleaning decisions
 
-1. **Population 0 becomes missing.** The GeoNames file lists only places over 15,000 people, so 0 means "unknown".
+1. **Population 0 becomes missing.** Every Arab place in the GeoNames file has over 15,000 people (the smallest has 15,030), so 0 means "unknown".
 2. **Elevation is filled from `dem`.** Missing values fall from 98.5% to 0.13%. The -9999 code is removed first, and `elevation_source` keeps the origin.
 3. **City sections are rejected.** Otherwise Fez could match "Fes al Bali", its old quarter.
 4. **Cities are matched inside the same country only.** Tripoli exists in Libya and in Lebanon. We compare the normalized name with every GeoNames spelling; 6 of 46 cities match only through an alternate name, such as Mecca and Makkah. The notes in [city_match_review.csv](reports/city_match_review.csv) give the coordinates and both populations behind each decision.
@@ -107,7 +118,7 @@ All findings are in [visualization_notes.md](reports/visualization_notes.md).
 
 | Member | Role | Files |
 |---|---|---|
-| Salma | Files and profiling | `src/profiling.py`, `data/raw/MANIFEST.csv`, `reports/source_evaluation.md`, `notebooks/` |
+| Salma | Files and profiling | `src/profiling.py`, `data/raw/MANIFEST.csv`, `reports/source_evaluation.md`, `notebooks/*_profiling.ipynb` |
 | Omar | API and integration | `src/api_weather.py`, `src/integrate.py` |
 | Amr | Scraping and text | `src/wikipedia_scraping.py`, `src/arabic_aliases.py` |
 | Amira | Cleaning and matching | `src/clean.py`, `src/city_match.py` |
