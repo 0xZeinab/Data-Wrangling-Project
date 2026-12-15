@@ -63,7 +63,7 @@ Downloads read the team email from `config.yaml` (`http.contact_email`) and send
 The three `*_profiling.ipynb` files in `notebooks` are the first exploration of the raw sources in Google Colab.
 
 `notebooks/other` holds extra walkthroughs that are not part of the pipeline: [00_overview.ipynb](notebooks/other/00_overview.ipynb) to [06_publishing_figures.ipynb](notebooks/other/06_publishing_figures.ipynb) show every stage step by step, with saved outputs.
-They call the functions in `src` and write nothing to the project. To run them, add Jupyter to the environment: `python -m pip install notebook`, then `python -m notebook notebooks/other`.
+They call the functions in `src` and write nothing to the project. `requirements.txt` already installs what they need. In VS Code, install the Python and Jupyter extensions, open a notebook, choose **Select Kernel** and pick `.venv`. In the browser: `python -m notebook notebooks`.
 
 ## 4. Row counts
 
