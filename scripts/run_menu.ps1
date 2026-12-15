@@ -8,7 +8,9 @@ $stages = 'discovery', 'cleaning', 'transformation', 'integration', 'validation'
 
 if (-not (Test-Path $python)) {
     Write-Host "Not found: $python" -ForegroundColor Red
-    Write-Host 'Create the environment first (README, section 3).'
+    Write-Host 'Create the project environment in this folder with:'
+    Write-Host '  python -m venv .venv'
+    Write-Host '  .venv\Scripts\python.exe -m pip install -r requirements.txt'
     Read-Host 'Press Enter to close' | Out-Null
     exit 1
 }

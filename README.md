@@ -21,7 +21,7 @@ Each source is scored in [source_evaluation.md](reports/source_evaluation.md). E
 
 ## 3. How to run
 
-Python 3.12 or newer. No API key is needed.
+Everything runs on one Python: the `.venv` in the project folder, created with Python 3.13.5 (3.12 is the minimum). No API key is needed.
 
 ```sh
 git clone https://github.com/0xZeinab/Data-Wrangling-Project.git
@@ -32,7 +32,7 @@ python -m pip install -r requirements.txt
 python src/pipeline.py
 ```
 
-The last line runs everything offline from `data/raw` in a few seconds.
+The last line runs everything offline from `data/raw` in a few seconds. In a terminal where `.venv` is not active, write `.venv\Scripts\python.exe` instead of `python`.
 
 On Windows, double-click [Run-Menu.bat](Run-Menu.bat) to choose a command from a list. It prints each command, runs it and says whether it succeeded.
 

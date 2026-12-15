@@ -10,14 +10,15 @@ if /i not "%~1"=="--refresh" (
     echo Usage: Start-GUI.bat [--refresh]
     goto :failed
 )
-where python >nul 2>&1
-if errorlevel 1 (
-    py -3 "gui\refresh.py"
-) else (
-    python "gui\refresh.py"
+if not exist ".venv\Scripts\python.exe" (
+    echo The project environment .venv is missing. Create it in this folder with:
+    echo   python -m venv .venv
+    echo   .venv\Scripts\python.exe -m pip install -r requirements.txt
+    goto :failed
 )
+".venv\Scripts\python.exe" "gui\refresh.py"
 if errorlevel 1 (
-    echo Refresh failed. Check Python 3 and the files in data\final.
+    echo Refresh failed. Check the files in data\final.
     echo Run Start-GUI.bat without arguments to open the saved snapshot.
     goto :failed
 )
