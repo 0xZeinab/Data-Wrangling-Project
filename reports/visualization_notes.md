@@ -7,7 +7,7 @@ Months are each city's local calendar months.
 
 ![Average monthly temperature for 6 cities](figures/fig1_monthly_temperature_6_cities.png)
 
-Baghdad is the hottest of the six, peaking at 39.7 °C in Jul. Baghdad has the widest seasonal swing (27.8 °C between its warmest and coldest month), Khartoum the narrowest (11.0 °C).
+Baghdad has the hottest month of the six (39.7 °C in Jul), and Khartoum has the highest average over the year. The gap between warmest and coldest month is widest in Baghdad (27.8 °C) and narrowest in Khartoum (11.0 °C).
 
 ## Figure 2: Population of the 20 largest cities
 
@@ -19,7 +19,7 @@ Cairo (23.2 M) is 2.9 times the next city, Baghdad (8.0 M); the 20th city has 2.
 
 ![Elevation against yearly average temperature](figures/fig3_elevation_vs_temperature.png)
 
-Temperature falls about 2.3 °C per 1,000 m of elevation across 46 cities. The biggest outlier is Khartoum (381 m, 30.9 °C), 7.1 °C warmer than its elevation predicts.
+The fitted line falls 2.3 °C per 1,000 m across 46 cities, but elevation explains only 9% of the differences in temperature (R² = 0.09). The biggest outlier is Khartoum (381 m, 30.9 °C), 7.1 °C warmer than the line predicts.
 
 ## Figure 4: Share of missing values per column, before and after cleaning
 

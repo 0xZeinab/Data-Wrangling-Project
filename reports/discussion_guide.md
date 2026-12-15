@@ -33,7 +33,7 @@ The Project 13 page lists the fuzzy match under cleaning. It is its own module (
 4. **Why match inside the same country?** The same name exists in several countries, such as Tripoli in Libya and Lebanon. See `match_cities()` and `test_match_stays_in_the_same_country`.
    All 46 matches were also compared with Wikidata on 2026-12-15: 45 have the same GeoNames id there, within 0.2 degrees. Hofuf has no GeoNames id in Wikidata, but its name, region and coordinates fit.
 5. **How are time zones stored?** As IANA names. `date_local` is the local day; `day_start_utc` and `day_end_utc` are its exact UTC limits. Cairo 2025-07-01 starts at 2025-06-30T21:00:00Z.
-6. **What does the elevation scatter show?** About 2.3 °C cooler per 1,000 m. Khartoum is the outlier: 381 m and 30.9 °C, 7.1 °C above the line.
+6. **What does the elevation scatter show?** The fitted line falls 2.3 °C per 1,000 m, but elevation explains only 9% of the differences (R² = 0.09), so it is a weak link. Khartoum is the outlier: 381 m and 30.9 °C, 7.1 °C above the line.
 
 ## Live checks the instructor may ask for
 

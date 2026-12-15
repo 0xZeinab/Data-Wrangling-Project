@@ -88,11 +88,11 @@ Every rule with its row count: [cleaning_changelog.csv](reports/cleaning_changel
 
 All findings are in [visualization_notes.md](reports/visualization_notes.md).
 
-1. [Monthly temperature, 6 cities](reports/figures/fig1_monthly_temperature_6_cities.png): Baghdad swings 27.8 °C between its coldest and warmest month, Khartoum only 11.0 °C.
+1. [Monthly temperature, 6 cities](reports/figures/fig1_monthly_temperature_6_cities.png): Baghdad has the hottest month (39.7 °C in July) and swings 27.8 °C between its coldest and warmest month, Khartoum only 11.0 °C.
 2. [20 largest cities](reports/figures/fig2_population_top20.png): Cairo (23.2 M) is 2.9 times Baghdad (8.0 M).
-3. [Elevation and temperature](reports/figures/fig3_elevation_vs_temperature.png): about 2.3 °C cooler per 1,000 m. Khartoum is the outlier, 7.1 °C warmer than its elevation predicts.
+3. [Elevation and temperature](reports/figures/fig3_elevation_vs_temperature.png): the fitted line falls 2.3 °C per 1,000 m, but elevation explains only 9% of the differences (R² = 0.09). Khartoum is the outlier, 7.1 °C warmer than the line predicts.
 4. [Missing values](reports/figures/fig4_missing_before_after.png): `elevation` goes from 98.5% to 0.13% missing.
-5. [Elevation before and after](reports/figures/fig5_dem_before_after.png): two -9999 codes stretched the scale.
+5. [Elevation before and after](reports/figures/fig5_dem_before_after.png): two -9999 codes stretched the scale, so each stage has its own panel.
 6. [Main merge](reports/figures/fig6_main_merge_match.png): 46 cities matched, 1,492 only in GeoNames, 0 only in Wikipedia.
 
 ## 7. Limitations
