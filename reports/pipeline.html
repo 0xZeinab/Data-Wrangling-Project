@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 13 pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111,#eceef0);--soft:light-dark(#555a61,#a3a8af);--line:light-dark(#cfd2d6,#34373c);--acc:#ff4f00;--accink:light-dark(#c23c00,#ff7a3d);--tint:light-dark(#fff1ea,#2d1d14);--code:light-dark(#f4f5f6,#0f1012)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;direction:rtl;text-align:right}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1{font:700 clamp(30px,4.6vw,48px)/1.15 "IBM Plex Sans Arabic",sans-serif;margin:0 0 10px}
+h2{font-size:clamp(22px,2.8vw,28px);line-height:1.3;margin:0 0 4px}
+h3{font-size:16px;line-height:1.4;margin:0 0 6px;color:var(--accink)}
+p{margin:0 0 10px;max-width:72ch}
+ul{margin:0 0 10px;padding-inline-start:20px}
+li{margin-bottom:5px}
+.lead{font-size:18px;color:var(--soft)}
+.tag{display:inline-block;font-size:14px;font-weight:500;background:var(--ink);color:var(--bg);padding:3px 12px;border-radius:99px;margin-bottom:12px}
+code,.en{font-family:"Geist Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}
+code{font-size:.86em;background:var(--code);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+pre{direction:ltr;text-align:left;unicode-bidi:isolate;background:var(--code);border-radius:10px;padding:12px 16px;font:14px/1.7 "Geist Mono",ui-monospace,monospace;overflow-x:auto;margin:0;white-space:pre}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.node:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+/* top controls */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.chip{min-height:44px;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.chip.on{border-color:var(--acc);background:var(--tint);color:var(--accink);font-weight:700}
+.ctl{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.ctl button{min-height:44px;min-width:44px;padding:6px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--card);font-weight:500}
+.ctl button.go{background:var(--ink);color:var(--bg)}
+.ctl output{font:500 15px "Geist",sans-serif;direction:ltr;min-width:4.5em;text-align:center;color:var(--soft)}
+/* diagram */
+.board{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px 8px;margin-top:16px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;min-width:880px;height:auto;font-family:"IBM Plex Sans Arabic",sans-serif}
+.colh{font-size:14px;font-weight:500;fill:var(--soft)}
+.colh.on{fill:var(--accink);font-weight:700}
+.node{cursor:pointer}
+.node rect{fill:var(--card);stroke:var(--line);stroke-width:1.5;transition:fill .2s,stroke .2s}
+.node .t{font-size:15px;font-weight:700;fill:var(--ink)}
+.node .s{font:12px "Geist Mono",monospace;fill:var(--soft)}
+.node .n{font:500 17px "Geist",sans-serif;fill:var(--ink)}
+.node:hover rect{stroke:var(--ink)}
+.node.done rect{stroke:var(--ink);stroke-width:2}
+.node.on rect{fill:var(--tint);stroke:var(--acc);stroke-width:3}
+.node.on .n{fill:var(--accink)}
+.node.gate rect{stroke-dasharray:none}
+.edge{fill:none;stroke:var(--line);stroke-width:2;transition:stroke .2s}
+.edge.lit{stroke:var(--ink);stroke-width:2.4;marker-end:url(#arl)}
+.edge.hot{stroke:var(--acc);stroke-width:3;marker-end:url(#arh)}
+.side{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:5 5}
+.sidet{font-size:13px;fill:var(--soft)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--soft);padding:6px 10px 2px}
+/* detail panel */
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:clamp(18px,3vw,32px);margin-top:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.meta span{font-size:14px;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:2px 10px}
+.meta .sec{background:var(--tint);border-color:var(--acc);color:var(--accink);font-weight:500}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px 32px;align-items:start}
+.nums{display:flex;flex-wrap:wrap;gap:14px 30px;margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
+.nums div{font:500 clamp(26px,3.4vw,36px)/1 "Geist",sans-serif}
+.nums div:first-child{color:var(--accink)}
+.nums small{display:block;font:14px/1.45 "IBM Plex Sans Arabic",sans-serif;color:var(--soft);margin-top:6px;max-width:15em}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.cmd{display:grid;gap:4px;margin-bottom:14px}
+.cmd .row{display:flex;gap:8px;align-items:stretch}
+.cmd pre{flex:1}
+.cmd button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--soft)}
+.foot{font-size:14px;color:var(--soft);margin-top:18px}
+.navhint{font-size:14px;color:var(--soft);margin-top:6px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.ctl{margin-inline-start:0}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<span class="tag">Project 13 · Arab World Cities · الـ pipeline كامل</span>
+<h1>من 3 مصادر متفرقة لجدول واحد موثوق لأكبر 46 مدينة عربية</h1>
+<p class="lead">اضغط على أي مرحلة في الرسمة تشوف عملنا فيها إيه وليه، والأرقام والملفات. أو اضغط "ابدأ العرض" وامشي خطوة خطوة بالأسهم.</p>
+
+<div class="bar">
+  <button class="chip" id="c-problem" data-id="problem">المشكلة والسؤال</button>
+  <button class="chip" id="c-run" data-id="run">التشغيل بأمر واحد</button>
+  <div class="ctl">
+    <button id="prev" aria-label="الخطوة اللي فاتت">السابق</button>
+    <output id="count">1 / 16</output>
+    <button id="next" class="go">ابدأ العرض</button>
+  </div>
+</div>
+
+<div class="board">
+  <div class="scroll">
+    <svg id="dia" viewBox="0 0 1240 540" role="img" aria-label="ثلاث مصادر تدخل Discovery، وكل مصدر يتنضف لوحده، وبعدين التحويل، والمطابقة والدمج، والفحص، والنشر في data/final والرسومات"></svg>
+  </div>
+  <div class="legend"><span>الخط الأسود الغامق: المسار لحد المرحلة اللي إنت فيها</span><span>الخط المتقطع: اللي بيخرج من المسار (المرفوض، ووقف التشغيل)</span></div>
+</div>
+
+<article class="panel" id="panel" aria-live="polite"></article>
+<p class="navhint">في وضع العرض: السهم الشمال للخطوة الجاية، واليمين للي فاتت.</p>
+
+<p class="foot">كل رقم هنا من مخرجات تشغيل الـ pipeline على فرع <code>final-solution</code>: <code>row_counts.csv</code> و<code>cleaning_changelog.csv</code> و<code>integration_report.md</code> و<code>validation_report.md</code> و<code>visualization_notes.md</code>.</p>
+</div>
+</section>
+
+<script>
+{
+const W=1240;
+const colX=i=>20+i*178, CW=132;
+/* boxes in left-to-right coordinates; mirrored for right-to-left reading */
+const N={
+  wiki:{c:0,y:52,h:96,t:"Wikipedia",s:"scrape page",n:"46 مدينة"},
+  geonames:{c:0,y:192,h:96,t:"GeoNames",s:"cities15000.zip",n:"34,248 صف"},
+  meteo:{c:0,y:352,h:96,t:"Open-Meteo",s:"API / city",n:"16,790 يوم"},
+  discovery:{c:1,y:52,h:396,t:"الخام سليم؟",s:"sha256+MANIFEST",n:"49 ملف"},
+  "clean-wiki":{c:2,y:52,h:96,t:"تنضيف Wikipedia",s:"W1–W5",n:"0 مرفوض"},
+  "clean-geo":{c:2,y:192,h:96,t:"تنضيف GeoNames",s:"G1–G9",n:"1,538 نضيف"},
+  "clean-wx":{c:2,y:352,h:96,t:"تنضيف الطقس",s:"D1–D8",n:"0 مرفوض"},
+  "tr-names":{c:3,y:236,h:84,t:"اسم عربي واحد",s:"arabic_aliases",n:"971 اسم"},
+  "tr-weather":{c:3,y:356,h:92,t:"يومي ← شهري",s:"dates+transform",n:"552 شهر"},
+  match:{c:4,y:52,h:150,t:"مطابقة الأسماء",s:"rapidfuzz ≥ 80",n:"46 / 46"},
+  merge:{c:4,y:262,h:186,t:"الدمج",s:"merge(validate=)",n:"46 × 27"},
+  validate:{c:5,y:52,h:396,t:"19 فحص",s:"quality gate",n:"19 / 19"},
+  publish:{c:6,y:52,h:156,t:"data/final",s:"4 CSV files",n:"46 × 27"},
+  figures:{c:6,y:292,h:156,t:"الرسومات",s:"figures.py",n:"6 رسومات"}
+};
+for(const k in N){const b=N[k];b.w=CW;b.X=W-colX(b.c)-CW;b.cy=b.y+b.h/2;}
+const heads=[["المصادر",[]],["1 · Discovery",["discovery"]],["2 · Cleaning",["clean-wiki","clean-geo","clean-wx"]],["3 · Transformation",["tr-names","tr-weather"]],["4 · Integration",["match","merge"]],["5 · Validation",["validate"]],["6 · Publishing",["publish","figures"]]];
+heads[0][1]=["wiki","geonames","meteo"];
+const E=[["wiki","discovery"],["geonames","discovery"],["meteo","discovery"],["discovery","clean-wiki"],["discovery","clean-geo"],["discovery","clean-wx"],["clean-wiki","match"],["clean-geo","match"],["clean-geo","tr-names"],["clean-wx","tr-weather"],["match","merge","v"],["tr-names","merge"],["tr-weather","merge"],["merge","validate"],["validate","publish"],["publish","figures","v"]];
+const steps=["problem","geonames","wiki","meteo","discovery","clean-geo","clean-wiki","clean-wx","tr-weather","tr-names","match","merge","validate","publish","figures","run"];
+const AR=/[\u0600-\u06FF]/;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const svg=document.getElementById("dia");
+
+function path(a,b,v){
+  const A=N[a],B=N[b];
+  if(v){const x=A.X+A.w/2;return `M${x} ${A.y+A.h} L${x} ${B.y-8}`;}
+  const ya=clamp(B.cy,A.y+16,A.y+A.h-16), yb=clamp(A.cy,B.y+16,B.y+B.h-16);
+  const x1=A.X, x2=B.X+B.w+8, m=(x1+x2)/2;
+  return `M${x1} ${ya} C${m} ${ya} ${m} ${yb} ${x2} ${yb}`;
+}
+let s=`<defs>${[["ar","var(--line)"],["arl","var(--ink)"],["arh","var(--acc)"]].map(([i,f])=>`<marker id="${i}" viewBox="0 0 10 10" refX="1" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:${f}"/></marker>`).join("")}</defs>`;
+s+=heads.map((h,i)=>`<text class="colh" data-col="${i}" x="${W-colX(i)-CW/2}" y="28" text-anchor="middle" direction="ltr">${h[0]}</text>`).join("");
+s+=E.map(([a,b,v])=>`<path class="edge" data-a="${a}" data-b="${b}" d="${path(a,b,v)}" marker-end="url(#ar)"/>`).join("");
+/* side exits: rejected rows and the stop on a failed check */
+const cx2=W-colX(2)-CW/2, cx5=W-colX(5)-CW/2;
+s+=`<path class="side" d="M${cx2} 448 L${cx2} 486"/><text class="sidet" x="${cx2}" y="508" text-anchor="middle">data/rejected: 32,710 صف بسببه</text>`;
+s+=`<path class="side" d="M${cx5} 448 L${cx5} 486"/><text class="sidet" x="${cx5}" y="508" text-anchor="middle">فحص فشل؟ مفيش نشر</text>`;
+s+=Object.entries(N).map(([k,b])=>{
+  const c=b.X+b.w/2, y=b.cy;
+  return `<g class="node" id="n-${k}" data-id="${k}" tabindex="0" role="button" aria-label="${b.t}">
+<rect x="${b.X}" y="${b.y}" width="${b.w}" height="${b.h}" rx="12"/>
+<text class="t" x="${c}" y="${y-14}" text-anchor="middle">${b.t}</text>
+<text class="s" x="${c}" y="${y+6}" text-anchor="middle" direction="ltr">${b.s}</text>
+<text class="n" x="${c}" y="${y+32}" text-anchor="middle" direction="${AR.test(b.n)?"rtl":"ltr"}">${b.n}</text></g>`;}).join("");
+svg.innerHTML=s;
+
+/* stage details: only numbers from the project's own pages */
+const D={
+problem:{h:"المشكلة: مفيش جدول واحد يقارن المدن العربية",m:["البداية","ورقة المشروع، Project 13"],sec:"",
+ cols:[["السيناريو","<p>طلبة ومخططين عاوزين جدول واحد قابل للمقارنة لأكبر المدن العربية، فيه السكان والارتفاع والـ time zone والمناخ الأخير. المعلومة موجودة بس متفرقة على 3 مصادر، وكل واحد بيكتبها بطريقة وفيه عيوب. فالشغل الحقيقي مش التحميل: الشغل إن التلاتة يتكلموا نفس اللغة من غير ما نخترع أو نضيّع معلومة.</p>"],
+ ["سؤالنا","<p>إزاي الحرارة والمطر في أكبر المدن العربية بيرتبطوا بالارتفاع وحجم المدينة؟</p>"],
+ ["المبدأ","<ul><li>الخام ما بيتعدلش أبداً.</li><li>كل قرار مكتوب في <code>config.yaml</code> ومتسجل في changelog.</li><li>كل صف اترفض محفوظ بسببه.</li></ul>"],
+ ["ليه الترتيب ده","<p>كل مصدر بيتنضف ويتحول لوحده الأول، فالدمج يبقى صف لكل مدينة قصاد صف لكل مدينة. والفحص قبل النشر، عشان داتا غلط عمرها ما توصل لـ <code>data/final</code>.</p>"]],
+ nums:[["46","مدينة في 20 دولة، كل مدينة صف واحد"],["552","صف شهري = 46 × 12"],["2025","سنة كاملة من الطقس اليومي"]],files:[]},
+geonames:{h:"GeoNames: الإحداثيات والارتفاع والـ time zone",m:["المصدر 1","تحميل ملف zip"],sec:"",
+ cols:[["بناخد منه","<p>الإحداثيات، والارتفاع، والـ time zone، والأسماء البديلة لكل مدينة.</p>"],
+ ["عيوبه","<ul><li>مالوش header، فبنقرا بـ <code>read_csv(header=None, names=...)</code> وأسماء الأعمدة من الـ readme.</li><li><code>elevation</code> فاضي في 98.5% من المدن العربية.</li><li><code>dem</code> فيه -9999 يعني \"مفيش داتا\".</li><li>الأسماء البديلة كلها محشورة في خانة واحدة.</li></ul>"],
+ ["تفصيلة مهمة","<p><code>keep_default_na=False</code> عشان كود ناميبيا \"NA\" ما يتحسبش قيمة ناقصة.</p>"]],
+ nums:[["34,248","صف في الملف الخام"],["98.5%","من <code>elevation</code> فاضي في المدن العربية"]],files:["data/raw/","MANIFEST.csv"]},
+wiki:{h:"Wikipedia: قايمة الـ 46 مدينة وسكانها",m:["المصدر 2","scraping لصفحة واحدة","extract_cities · عمرو"],sec:"",
+ cols:[["بناخد منه","<p>قايمة المدن نفسها (هي اللي بتحدد الـ 46) وعدد السكان.</p>"],
+ ["عيوبه","<ul><li>الأرقام نص بفواصل: \"23,200,000\".</li><li>علامات مراجع زي <code>[4]</code> في 32 تاريخ تأسيس.</li><li>مفيش سنة للسكان، ومخلوط بين المدينة نفسها والمدينة بضواحيها.</li><li>الأسماء مكتوبة غير GeoNames: Mecca و Makkah.</li></ul>"],
+ ["اتعمل إيه قبل التنضيف","<p><code>extract_cities</code> بتشيل علامات المراجع، وبعدين regex واحد بيقرا الرقم والسنة لو موجودة. ولو الشكل مش معروف الكود بيطلع error بدل ما يخمن.</p>"]],
+ nums:[["46","مدينة"],["32","تاريخ تأسيس فيهم علامة مرجع"]],files:["data/raw/","MANIFEST.csv"]},
+meteo:{h:"Open-Meteo: الحرارة والمطر اليومي لسنة 2025",m:["المصدر 3","API، طلب لكل مدينة"],sec:"",
+ cols:[["بناخد منه","<p>الحرارة (المتوسط والعظمى والصغرى) والمطر لكل يوم في 2025، لكل مدينة من الـ 46.</p>"],
+ ["عيوبه","<ul><li>الرد قوايم متوازية مش صفوف: كل مفتاح في <code>daily</code> قايمة 365 قيمة.</li><li>بيرجع UTC offset واحد ثابت بيتجاهل التوقيت الصيفي.</li><li>القيمة من نقطة grid قريبة من المدينة (أقل من 0.25 درجة)، مش محطة جوه المدينة.</li></ul>"],
+ ["التحميل","<p>الخام محفوظ زي ما هو كـ JSON لكل مدينة. والتشغيل العادي ما بيحتاجش نت. <code>--sample 10</code> بس هي اللي بتحمّل عينة من النت.</p>"]],
+ nums:[["16,790","يوم = 46 × 365"],["46","ملف JSON، واحد لكل مدينة"]],files:["data/raw/","MANIFEST.csv"]},
+discovery:{h:"Discovery: نتأكد إن الخام سليم ونعرف عيوبه",m:["المرحلة 1","src/profiling.py · سلمى"],sec:"",
+ cols:[["المشكلة","<p>مينفعش ننضف حاجة قبل ما نعرف فيها إيه. ولو ملف خام اتغير من غير ما نعرف، النتيجة هتتغير ومش هنعرف ليه.</p>"],
+ ["عملنا إيه","<ul><li>كل ملف خام متسجل في <code>MANIFEST.csv</code> بمصدره وتاريخ تحميله وبصمته (sha256).</li><li>كل تشغيل بيعيد حساب الـ sha256 ويقارن. لو ملف ناقص أو اتغير، التشغيل بيقف.</li><li><code>data_quality_report.md</code> من الخام: الناقص والمكرر والمدى، بـ <code>isna().mean()</code>.</li></ul>"],
+ ["ليه هنا","<p>أول حاجة لأن كل اللي بعدها مبني على الخام. وتقرير الجودة هو اللي طلّع إن <code>elevation</code> ناقص 98.45%، فقررنا نملاه من <code>dem</code> في التنضيف.</p>"]],
+ nums:[["49","ملف خام، كلهم بيتطابقوا في كل تشغيل"],["98.45%","ناقص في elevation، والقرار اتاخد من هنا"]],files:["data/raw/MANIFEST.csv","reports/data_quality_report.md"]},
+"clean-geo":{h:"تنضيف GeoNames: 9 قواعد، ومفيش صف بيتمسح ساكت",m:["المرحلة 2","src/clean.py · أميرة"],sec:"",
+ cols:[["القواعد","<div class='tw'><table><tbody><tr><td>G1</td><td>بره الدول العربية</td><td class='en'>32,630</td></tr><tr><td>G2</td><td>إحداثيات ناقصة</td><td class='en'>0</td></tr><tr><td>G3</td><td>السكان 0 ← ناقص</td><td class='en'>0</td></tr><tr><td>G4</td><td>-9999 ← ناقص</td><td class='en'>2</td></tr><tr><td>G5</td><td>elevation من dem</td><td class='en'>1,591</td></tr><tr><td>G6</td><td>شيل cc2 و admin4_code</td><td>عمودين</td></tr><tr><td>G7</td><td>أحياء ومهجور (PPLX…)</td><td class='en'>79</td></tr><tr><td>G8</td><td>نفس الـ id، الأحدث يكسب</td><td class='en'>0</td></tr><tr><td>G9</td><td>نفس المكان بـ id تاني</td><td class='en'>1</td></tr></tbody></table></div>"],
+ ["أهم قرارين","<ul><li>السكان 0 ← ناقص: الملف أصلاً فيه أماكن فوق 15,000 بس، فـ 0 معناها \"مش معروف\".</li><li><code>elevation</code> اتملا من <code>dem</code> (قياس لنفس النقطة، مش تخمين)، والناقص نزل من 98.5% لـ 0.13%. وعمود <code>elevation_source</code> بيقول القيمة جت منين.</li></ul>"],
+ ["ليه قبل الدمج","<p>كل مصدر ليه عيوبه. لو دمجنا الأول، العيوب هتتخلط ومش هنعرف جت منين. وفي الآخر فحص: الخام = النضيف + المرفوض، وإلا التشغيل يقف.</p>"]],
+ nums:[["1,538","مدينة عربية نضيفة"],["32,710","مرفوض ومحفوظ في data/rejected بعمود reject_reason"],["34,248","= 1,538 + 32,710"]],files:["data/interim/geonames_clean.csv","data/rejected/","reports/cleaning_changelog.csv"]},
+"clean-wiki":{h:"تنضيف Wikipedia: 5 قواعد، و0 مرفوض",m:["المرحلة 2","src/clean.py · أميرة"],sec:"",
+ cols:[["القواعد","<ul><li>W1: النص \"23,200,000\" بقى رقم.</li><li>W2: علامات المراجع في 32 تاريخ اتنقلت لعمود لوحدها.</li><li>W3: السكان 0 أو سالب ← ناقص.</li><li>W4: <code>map</code> من اسم الدولة للكود، وأي دولة مش معروفة تبقى NaN فتترفض.</li><li>W5: نفس المدينة في نفس الدولة مرتين.</li></ul>"],
+ ["ليه map","<p><code>map</code> بيحوّل أي دولة مش في القاموس لـ NaN. إحنا بنستخدم ده عن قصد: الـ NaN معناه دولة مش معروفة، والقاعدة W4 بتمسكها وترفض الصف بسببه.</p>"]],
+ nums:[["46","مدينة نضيفة"],["0","مرفوض"]],files:["data/interim/","reports/cleaning_changelog.csv"]},
+"clean-wx":{h:"تنضيف الطقس: من قوايم متوازية لصف لكل يوم، و8 قواعد",m:["المرحلة 2","src/clean.py · أميرة"],sec:"",
+ cols:[["الأول","<p><code>read_weather</code> بتحول كل رد لجدول بـ <code>pd.DataFrame(reply[\"daily\"])</code>. ولو القوايم مش نفس الطول التشغيل يقف، لأن الأيام هتتلخبط.</p>"],
+ ["القواعد","<ul><li>D1–D3: شكل التاريخ <code>YYYY-MM-DD</code> بس، والـ timezone، وجوه السنة (دالة <code>invalid_date_reason</code> بتاعة علي).</li><li>D4: نفس المدينة ونفس اليوم مرتين.</li><li>D5: حرارة بره -30 لـ 60.</li><li>D6: مطر بره 0 لـ 500 مم.</li><li>D7: الصغرى أكبر من العظمى.</li><li>D8: الناقص بيفضل ناقص.</li></ul>"],
+ ["ليه بنرفض مش بنعمل clip","<p>لو حرارة 999، الـ clip هيخليها 60، ودي قيمة مخترعة. 999 مش قيمة متطرفة، دي غلط. فبنرفض اليوم، وفحص \"كل يوم ليه طقس\" هو اللي بيوقف النشر.</p>"]],
+ nums:[["16,790","يوم نضيف"],["0","مرفوض"],["22","قاعدة في التنضيف كله، متسجلة حتى لو صفر"]],files:["data/interim/weather_clean.csv","reports/cleaning_changelog.csv"]},
+"tr-weather":{h:"Transformation: من أيام لشهور، ومن محلي لـ UTC",m:["المرحلة 3","src/dates.py و src/transform.py · علي"],sec:"",
+ cols:[["المشكلة","<p>الطقس 16,790 صف يومي، والسؤال عن المناخ مش عن يوم. والتاريخ محلي، والـ offset اللي جاي من الـ API غلط في أيام التوقيت الصيفي.</p>"],
+ ["عملنا إيه","<ul><li>لكل يوم: بدايته ونهايته بالـ UTC من اسم الـ IANA (<code>Africa/Cairo</code>): <code>day_start_utc</code> و<code>day_end_utc</code>.</li><li><code>groupby</code> بالمدينة والشهر المحلي ← 552 صف، وبالمدينة ← 46 صف سنوي.</li><li><code>pivot</code> ← جدول مدينة × شهر (46 × 13).</li><li>فحص: مجموع أيام الشهور لازم = 16,790، وإلا يقف.</li></ul>"],
+ ["اكتشاف","<p>4 من 20 timezone غيروا الساعة في 2025: بيروت وغزة والقاهرة وكازابلانكا. يوم 2025-04-25 في القاهرة كان 23 ساعة، و2025-10-30 كان 25. والـ API قال UTC+2 للقاهرة طول السنة، وده غلط في 189 يوم.</p>"],
+ ["ليه قبل الدمج","<p>عشان لما ندمج تبقى المدينة صف واحد. لو دمجنا اليومي، المدينة هتتكرر 365 مرة.</p>"]],
+ nums:[["552","صف شهري = 46 × 12"],["46","صف سنوي"],["4 / 20","timezone غيّروا الساعة"]],files:["data/interim/weather_dates.csv","weather_monthly.csv","weather_yearly.csv","reports/dst_report.md"]},
+"tr-names":{h:"اسم عربي واحد لكل مدينة",m:["المرحلة 3","src/arabic_aliases.py · عمرو"],sec:"",
+ cols:[["المشكلة","<p>الاسم العربي مستخبي وسط عشرات الأسماء في خانة واحدة، ومكتوب بأكتر من شكل.</p>"],
+ ["عملنا إيه","<ul><li><code>str.split(\",\")</code> و<code>explode</code>: الخانة اللي فيها 50 اسم تبقى 50 صف.</li><li>شيل التشكيل والتطويل، وتوحيد أ إ آ ٱ ← ا، وة ← ه، ومن غير \"ال\" في المفتاح.</li><li>الحروف العربي بس، فالكتابة الفارسية والكردية بتترفض.</li><li>الاسم اللي ليه أكتر كتابات يكسب.</li></ul>"]],
+ nums:[["971","مدينة ليها اسم عربي"],["7","من الـ 46 اتصلحوا بإيدنا في config.yaml بالسبب"]],files:["data/interim/geonames_arabic_names.csv","config.yaml"]},
+match:{h:"مطابقة الأسماء: Mecca تلاقي Makkah، وطرابلس ما تتلخبطش",m:["المرحلة 4","src/city_match.py · أميرة"],sec:"",
+ cols:[["المشكلة","<p>مفيش id مشترك بين Wikipedia و GeoNames، والأسماء مكتوبة مختلف، وطرابلس موجودة في ليبيا ولبنان.</p>"],
+ ["عملنا إيه","<ul><li>توحيد الاسم: Fès ← fes، ومن غير \"Al\" و\"City\".</li><li>كل أسماء المدينة البديلة تحت بعض بـ <code>melt</code> و<code>explode</code>.</li><li>المقارنة جوه نفس الدولة بس، بـ <code>token_sort_ratio</code> من <code>rapidfuzz</code>.</li><li>القبول من 80، وتحت 90 \"check by hand\". أحسن 3 مرشحين بالإحداثيات والسكان في <code>city_match_review.csv</code>.</li></ul>"],
+ ["الـ 6 اللي اتطابقوا باسم بديل","<p>Mecca ← <span class='en'>Makkah</span>، Medina ← <span class='en'>Madinah</span>، Basra ← <span class='en'>Basrah</span>، Fez ← <span class='en'>Fes</span>، Hargeisa ← <span class='en'>Hargeysa</span>، Hofuf ← <span class='en'>Al Hufūf</span>.</p>"]],
+ nums:[["46 / 46","اتطابقوا"],["40 + 6","بالاسم الأساسي، وباسم بديل"],["45","نفس الـ id في Wikidata (الحفوف مالهاش id هناك)"]],files:["reports/city_match_review.csv","config.yaml → matching"]},
+merge:{h:"الدمج: كل merge محمي بـ <code>validate=</code>",m:["المرحلة 4","src/integrate.py · عمر"],sec:"",
+ cols:[["عملنا إيه","<ul><li>5 عمليات merge بتبني الجداول، ومعاهم 2 جوه المطابقة نفسها.</li><li>كلهم بيعدوا على <code>checked_merge()</code> في <code>common.py</code>: فيها <code>validate=</code>، فلو مفتاح اتكرر التشغيل يقف بدل ما الصفوف تتضاعف.</li><li>بتسجل المتطابق والصفوف قبل وبعد في <code>integration_report.md</code>.</li></ul>"],
+ ["السكان من أنهي مصدر؟","<p>Wikipedia الأول لأنها اللي بتحدد قايمة المدن، و GeoNames لو Wikipedia فاضي. والاتنين فاضلين في الجدول: <code>wiki_population</code> و<code>geo_population</code>. القاهرة: 23.2 مليون (بضواحيها) و9.6 مليون (المدينة نفسها).</p>"]],
+ nums:[["46","متطابقين"],["1,492","في GeoNames بس"],["0","في Wikipedia بس"]],files:["reports/integration_report.md","src/common.py"]},
+validate:{h:"Validation: 19 فحص، ولو واحد فشل مفيش نشر",m:["المرحلة 5","src/validate.py · زينب"],sec:"",
+ cols:[["الفحوص","<ul><li>التلاتة اللي في ورقة المشروع: الإحداثيات جوه العالم العربي (عرض -13 لـ 38، طول -18 لـ 60)، والسكان فوق صفر لو موجود، وصف واحد لكل مدينة.</li><li>كل يوم في السنة ليه طقس، و12 شهر لكل مدينة.</li><li>الخام = النضيف + المرفوض.</li></ul>"],
+ ["جربناها","<p>حطينا حرارة 999 في يوم: التنضيف رفض اليوم، فالمدينة بقت 364 يوم، والفحص فشل، و<code>data/final</code> ما اتلمسش.</p>"]],
+ nums:[["19 / 19","فحص ناجح"],["52","اختبار"]],files:["reports/validation_report.md","tests/"]},
+publish:{h:"Publishing: الجداول النهائية في data/final",m:["المرحلة 6","src/publish.py · زينب"],sec:"",
+ cols:[["عملنا إيه","<p>بنفحص تاني، وبعدين بس ننسخ لـ <code>data/final</code>. وقاموس البيانات معمول من الجداول نفسها، مش مكتوب بالإيد.</p>"],
+ ["الملفات","<div class='tw'><table><tbody><tr><td><code>arab_world_cities.csv</code></td><td class='en'>46 × 27</td></tr><tr><td><code>monthly_climate.csv</code></td><td class='en'>552 × 11</td></tr><tr><td><code>city_month_temperature.csv</code></td><td class='en'>46 × 15</td></tr><tr><td><code>data_dictionary.csv</code></td><td>من الجداول</td></tr></tbody></table></div>"]],
+ nums:[["46 × 27","الجدول النهائي: صف لكل مدينة"],["552 × 11","الجدول الشهري"]],files:["data/final/"]},
+figures:{h:"الـ 6 رسومات، وكل رسمة ليها جملة نتيجة محسوبة",m:["المرحلة 6","src/figures.py · علي"],sec:"",
+ cols:[["النتايج","<div class='tw'><table class='stack'><thead><tr><th>الرسمة</th><th>بتقول إيه</th></tr></thead><tbody><tr><td>1. حرارة الشهور، 6 مدن</td><td>بغداد أسخن شهر (39.7 يوليو) وأكبر فرق (27.8). الخرطوم أعلى متوسط وأقل فرق (11.0).</td></tr><tr><td>2. سكان أكبر 20</td><td>القاهرة 23.2 مليون، 2.9 مرة بغداد (8.0).</td></tr><tr><td>3. الارتفاع والحرارة</td><td>بتنزل 2.3 درجة لكل 1000 متر، بس R² = 0.09. الخرطوم أسخن بـ 7.1 من الخط.</td></tr><tr><td>4. الناقص قبل وبعد</td><td><code>elevation</code> من 98.5% لـ 0.13%.</td></tr><tr><td>5. dem قبل وبعد</td><td>بعد شيل -9999: من -366 لـ 2,626 م، والوسيط 121.</td></tr><tr><td>6. نتيجة الدمج</td><td>46 متطابقين، و1,492 في GeoNames بس، و0 في Wikipedia بس.</td></tr></tbody></table></div>"],
+ ["ليه بعد النشر","<p>مرحلة publishing بتنادي <code>publish.main()</code> الأول وبعدين <code>figures.main()</code>، فالرسومات دايماً من الداتا المنشورة. والجمل في <code>visualization_notes.md</code> أرقامها محسوبة مش مكتوبة بالإيد.</p>"]],
+ nums:[["6","رسومات اللي ورقة المشروع طالباها"],["R² = 0.09","الارتفاع لوحده بيفسر 9% بس"]],files:["reports/figures/","reports/visualization_notes.md"]},
+run:{h:"التشغيل: أمر واحد بيعمل الـ 6 مراحل",m:["في الآخر","src/pipeline.py"],sec:"",
+ cols:[["الأوامر",`<div class="cmd">${[["python src/pipeline.py","الـ 6 مراحل من غير نت في ثواني."],["python src/pipeline.py --stage cleaning","مرحلة واحدة بس. ينفع كمان integration و transformation و publishing."],["python src/pipeline.py --sample 10","يحمّل عينة 10 مدن من النت."],["python -m pytest -q","الاختبارات (52)."]].map(([c,d])=>`<p style="margin:6px 0 2px">${d}</p><div class="row"><pre><code>${c}</code></pre><button class="copy" data-c="${c}">انسخ</button></div>`).join("")}</div>`],
+ ["افتح بعدها","<ul><li><code>data/final/arab_world_cities.csv</code></li><li><code>reports/validation_report.md</code></li><li><code>reports/figures/fig3_elevation_vs_temperature.png</code></li></ul><p>وكل قرار (الحدود، الدول، قايمة المدن في الرسمة) في <code>config.yaml</code>، فتغيير قاعدة مش محتاج تعديل كود.</p>"]],
+ nums:[["6","مراحل بالترتيب"],["0","نت محتاجينه في التشغيل العادي"]],files:["src/pipeline.py","config.yaml"]}
+};
+
+const panel=document.getElementById("panel"), count=document.getElementById("count"), next=document.getElementById("next");
+let cur=-1;
+function show(i,scroll){
+  cur=i; const id=steps[i], d=D[id];
+  document.querySelectorAll(".node").forEach(g=>{const j=steps.indexOf(g.dataset.id);g.classList.toggle("on",j===i);g.classList.toggle("done",j<i);});
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.id===id));
+  document.querySelectorAll(".edge").forEach(e=>{const a=steps.indexOf(e.dataset.a),b=steps.indexOf(e.dataset.b);e.classList.toggle("lit",a<=i&&b<=i);e.classList.toggle("hot",b===i&&a<i);});
+  const onCol=heads.findIndex(h=>h[1].includes(id));
+  document.querySelectorAll(".colh").forEach(t=>t.classList.toggle("on",+t.dataset.col===onCol));
+  panel.innerHTML=`<h2>${d.h}</h2><div class="meta">${d.m.map(x=>`<span>${x}</span>`).join("")}</div>
+<div class="cols">${d.cols.map(([t,b])=>`<div><h3>${t}</h3>${b}</div>`).join("")}</div>
+<div class="nums">${d.nums.map(([v,l])=>`<div><span dir="${AR.test(v)?"rtl":"ltr"}">${v}</span><small>${l}</small></div>`).join("")}</div>
+${d.files.length?`<div class="files">${d.files.map(f=>`<code>${f}</code>`).join("")}</div>`:""}`;
+  count.textContent=`${i+1} / ${steps.length}`;
+  next.textContent=i===steps.length-1?"من الأول":"التالي";
+  if(scroll)panel.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"nearest"});
+}
+const go=id=>show(steps.indexOf(id),true);
+svg.addEventListener("click",e=>{const g=e.target.closest(".node");if(g)go(g.dataset.id);});
+svg.addEventListener("keydown",e=>{const g=e.target.closest(".node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go(g.dataset.id);}});
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>go(c.dataset.id)));
+next.addEventListener("click",()=>show(cur>=steps.length-1?0:cur+1,false));
+document.getElementById("prev").addEventListener("click",()=>show(Math.max(0,cur-1),false));
+document.addEventListener("keydown",e=>{
+  if(e.target.closest("input,textarea"))return;
+  if(e.key==="ArrowLeft"){e.preventDefault();show(Math.min(steps.length-1,cur+1),false);}
+  if(e.key==="ArrowRight"){e.preventDefault();show(Math.max(0,cur-1),false);}
+});
+panel.addEventListener("click",e=>{const b=e.target.closest(".copy");if(!b)return;
+  navigator.clipboard.writeText(b.dataset.c).then(()=>{b.textContent="اتنسخ";setTimeout(()=>b.textContent="انسخ",1500);}).catch(()=>{b.textContent="انسخ بإيدك";});});
+show(0,false);
+next.textContent="ابدأ العرض";
+}
+</script>
+</body>
+</html>
