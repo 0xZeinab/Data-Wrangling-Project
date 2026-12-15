@@ -37,4 +37,4 @@ Before cleaning, 2 cities carry the -9999 'no data' code, which stretches the sc
 
 ![Rows matched in the main merge and rows in only one source](figures/fig6_main_merge_match.png)
 
-46 cities are in both sources and 0 Wikipedia cities were left without a match, while 1,492 smaller GeoNames places are not in the Wikipedia list.
+46 cities are in both sources and 0 Wikipedia cities were left without a match, while 1,492 GeoNames places are not listed as separate cities on the Wikipedia page.

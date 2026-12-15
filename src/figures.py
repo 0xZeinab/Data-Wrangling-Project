@@ -174,7 +174,7 @@ def fig6_merge(merges: pd.DataFrame):
     ax.margins(y=0.1)
     note = (f"{counts['Matched (both sources)']} cities are in both sources and "
             f"{counts['Wikipedia only']} Wikipedia cities were left without a match, while "
-            f"{counts['GeoNames only']:,} smaller GeoNames places are not in the Wikipedia list.")
+            f"{counts['GeoNames only']:,} GeoNames places are not listed as separate cities on the Wikipedia page.")
     return finish(ax, "fig6_main_merge_match.png",
                   "Main merge: GeoNames Arab cities and Wikipedia largest cities",
                   "Merge result", "Rows", grid="y"), note
